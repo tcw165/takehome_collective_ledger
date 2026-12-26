@@ -7,9 +7,9 @@ os.environ.setdefault("DYNAMODB_ENDPOINT_URL", "http://127.0.0.1:8002")
 from decoy import Decoy
 from fastapi.testclient import TestClient
 
-from agent_di.container import AppContainer
+from agent_api.app import create_app
+from agent_api.di.container import AppContainer
 from agent_job.agent_job import AgentJob, AgentJobStatus
-from app import create_app
 from chat_manager.protocol import ChatManager
 from clients.dynamo_db.protocol import DynamoDb
 from conversation.conversation import Conversation

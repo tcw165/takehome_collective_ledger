@@ -1,6 +1,6 @@
 """Process composition root for the agent worker.
 
-This container must not import ``agent_api.agent_di.container`` or
+This container must not import ``agent_api.di.container`` or
 ``ledger_api.di.container``.
 """
 

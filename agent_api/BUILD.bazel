@@ -3,10 +3,10 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "agent_api",
     srcs = ["app.py"],
-    imports = ["."],  # keep
+    imports = [".."],
     visibility = ["//:__subpackages__"],
     deps = [
-        "//agent_api/agent_di",
+        "//agent_api/di",
         "//models/agent_job",
         "//models/conversation",
         "//models/message",
@@ -19,10 +19,10 @@ py_library(
 py_test(
     name = "app_test",
     srcs = ["app_test.py"],
-    imports = ["."],  # keep
+    imports = [".."],
     deps = [
-        "//agent_api",
-        "//agent_api/agent_di",
+        ":agent_api",
+        "//agent_api/di",
         "//agents_platform/chat_manager",
         "//agents_platform/clients/dynamo_db",
         "//agents_platform/stores/agent_user_store",

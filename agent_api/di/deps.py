@@ -7,7 +7,7 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from agent_di.container import AppContainer
+from agent_api.di.container import AppContainer
 
 
 def get_app_container() -> AppContainer:

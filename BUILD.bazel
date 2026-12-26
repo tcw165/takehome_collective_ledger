@@ -93,10 +93,6 @@ load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
 # gazelle:resolve py stores.agent_job_store.ddb.ddb_agent_job_store //agents_platform/stores/agent_job_store/ddb:ddb
 # gazelle:resolve py agent_runner.protocol //agents_platform/agent_runner:agent_runner
 # gazelle:resolve py agents.in_code.dummy.agent //agents_platform/agents/in_code/dummy:dummy
-# gazelle:resolve py agent_di //agent_api/agent_di:agent_di
-# gazelle:resolve py agent_di.container //agent_api/agent_di:agent_di
-# gazelle:resolve py agent_di.deps //agent_api/agent_di:agent_di
-# gazelle:resolve py agent_di.container.AppContainer //agent_api/agent_di:agent_di
 # gazelle:resolve py app //agent_api:agent_api
 # gazelle:resolve py worker_di //workers/worker_di:worker_di
 # gazelle:resolve py worker_di.container //workers/worker_di:worker_di

@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from agent_di.container import AppContainer, prepare_app
-from agent_di.deps import AppContainerDep, get_app_container
+from agent_api.di.container import AppContainer, prepare_app
+from agent_api.di.deps import AppContainerDep, get_app_container
 from agent_job.agent_job import AgentJob
 from conversation.conversation import Conversation
 from message.message import Message
