@@ -25,3 +25,7 @@ class AgentJobStore(Protocol):
     def get_job_by_conversation(self, *, conversation_id: str) -> AgentJob | None:
         """Load the pointer, then the job it names. None when either is absent."""
         ...
+
+    def list_queued_jobs(self) -> list[AgentJob]:
+        """Jobs waiting for a worker. Pointer rows are omitted."""
+        ...

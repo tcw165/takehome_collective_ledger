@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 
-type Page = "transactions" | "month" | "inbox" | "safe";
+type Page = "transactions" | "month" | "inbox" | "safe" | "chat";
+
+type ChatMessage = {
+  message_id: string;
+  role: "user" | "ai_agent" | "system";
+  text: string;
+};
+
+type ChatJob = {
+  job_id: string;
+  status: string;
+};
 
 type Transaction = {
   id: string;
@@ -107,6 +118,10 @@ export function App() {
   const [notice, set_notice] = useState<string | null>(null);
   const [loading, set_loading] = useState(false);
   const [reload_token, set_reload_token] = useState(0);
+  const [conversation_id, set_conversation_id] = useState<string | null>(null);
+  const [chat_messages, set_chat_messages] = useState<ChatMessage[]>([]);
+  const [chat_text, set_chat_text] = useState("");
+  const [chat_busy, set_chat_busy] = useState(false);
 
   const query = useMemo(() => {
     const params = new URLSearchParams();
@@ -245,6 +260,68 @@ export function App() {
     }
   }
 
+  useEffect(() => {
+    if (page !== "chat" || conversation_id) return;
+    let cancelled = false;
+    read_json("/agent-api/conversations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "Money" }),
+    })
+      .then((body) => {
+        if (cancelled) return;
+        set_conversation_id((body as { conversation_id: string }).conversation_id);
+      })
+      .catch((caught: unknown) => {
+        if (!cancelled) set_error(String(caught));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [page, conversation_id]);
+
+  async function refresh_chat(next_conversation_id: string) {
+    const body = (await read_json(
+      `/agent-api/conversations/${next_conversation_id}/messages?limit=50`,
+    )) as { messages: ChatMessage[] };
+    set_chat_messages(body.messages);
+  }
+
+  async function send_chat() {
+    if (!conversation_id || !chat_text.trim()) return;
+    set_error(null);
+    set_notice(null);
+    set_chat_busy(true);
+    const text = chat_text.trim();
+    set_chat_text("");
+    try {
+      await read_json(`/agent-api/conversations/${conversation_id}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        try {
+          const job = (await read_json(
+            `/agent-api/conversations/${conversation_id}/job`,
+          )) as ChatJob;
+          if (job.status === "completed" || job.status === "failed") {
+            break;
+          }
+        } catch {
+          // The job row can lag the message write by a moment.
+        }
+      }
+      await refresh_chat(conversation_id);
+      set_reload_token((value) => value + 1);
+    } catch (caught) {
+      set_error(String(caught));
+    } finally {
+      set_chat_busy(false);
+    }
+  }
+
   async function sync_ledgerly() {
     set_error(null);
     set_notice(null);
@@ -277,6 +354,7 @@ export function App() {
                 ["month", "Month"],
                 ["inbox", "Inbox"],
                 ["safe", "Safe to spend"],
+                ["chat", "Chat"],
               ] as [Page, string][]
             ).map(([id, label]) => (
               <button
@@ -524,6 +602,49 @@ export function App() {
           </article>
         </section>
       ) : null}
+
+      {page === "chat" ? (
+        <section className="card">
+          <h2>Ask about your money</h2>
+          <p>
+            Ask what is safe to spend, what is unsettled, or recategorize a row
+            such as <code>Recategorize txn_000004 as travel</code>.
+          </p>
+          {chat_messages.length === 0 ? (
+            <p className="empty">No messages yet. Ask for the October summary.</p>
+          ) : (
+            <ul className="list">
+              {chat_messages.map((message) => (
+                <li key={message.message_id} className="txn">
+                  <div>
+                    <strong>{message.role === "user" ? "You" : "Money guide"}</strong>
+                    <p className="chat-text">{message.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <form
+            className="chat-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void send_chat();
+            }}
+          >
+            <label>
+              Message
+              <input
+                value={chat_text}
+                onChange={(event) => set_chat_text(event.target.value)}
+                placeholder="What is my October summary?"
+              />
+            </label>
+            <button type="submit" disabled={chat_busy || !conversation_id}>
+              {chat_busy ? "Waiting…" : "Send"}
+            </button>
+          </form>
+        </section>
+      ) : null}
     </main>
   );
 }
@@ -625,6 +746,9 @@ const css = `
   .empty { font-style: italic; }
   .big { font-size: 32px; margin: 8px 0; }
   .pager { display: flex; gap: 8px; }
+  .chat-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 16px; }
+  .chat-form input { min-width: 280px; padding: 8px; }
+  .chat-text { white-space: pre-wrap; }
   @media (max-width: 640px) {
     .txn { flex-direction: column; }
     .page { padding: 16px; }

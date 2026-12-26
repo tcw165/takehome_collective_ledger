@@ -14,6 +14,7 @@ docker compose up --build
 | db | localhost:5433 | Postgres 16, user/password/db `ledger` |
 | dynamodb | localhost:8002 | DynamoDB Local for the Agent Database |
 | agent_api | http://localhost:8010/health | FastAPI agent process |
+| workers | (no port) | Runs queued money-guide jobs |
 
 On Windows, ask your AI assistant to adapt any command for PowerShell.
 

@@ -39,6 +39,15 @@ class DdbAgentJobStore(AgentJobStore):
         pointer = AgentJobPointer.from_dynamodb(item)
         return self.get_job(job_id=pointer.target_job_id)
 
+    @override
+    def list_queued_jobs(self) -> list[AgentJob]:
+        response = self._table.scan(
+            FilterExpression="#status = :queued AND NOT begins_with(job_id, :ptr)",
+            ExpressionAttributeNames={"#status": "status"},
+            ExpressionAttributeValues={":queued": "queued", ":ptr": "ptr#"},
+        )
+        return [AgentJob.from_dynamodb(item) for item in response.get("Items", [])]
+
 
 def provide_ddb_agent_job_store(*, table: Any) -> AgentJobStore:
     """An agent job store on the DynamoDB agent_job table."""

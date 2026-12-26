@@ -43,6 +43,7 @@ services:
     build: ./web
     environment:
       API_URL: http://ledger_api:8000
+      AGENT_API_URL: http://agent_api:8010
     ports:
       - "5173:5173"
     volumes:
@@ -50,6 +51,7 @@ services:
       - /app/node_modules
     depends_on:
       - ledger_api
+      - agent_api
 
   agent_api:
     build:
@@ -57,6 +59,8 @@ services:
       dockerfile: agent_api/Dockerfile
     environment:
       DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
+      LEDGER_API_URL: http://ledger_api:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       PYTHONPATH: /app:/agents_platform:/models
     ports:
       - "8010:8010"
@@ -67,6 +71,8 @@ services:
     depends_on:
       dynamodb_init:
         condition: service_completed_successfully
+      ledger_api:
+        condition: service_started
 
   workers:
     build:
@@ -74,6 +80,8 @@ services:
       dockerfile: workers/Dockerfile
     environment:
       DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
+      LEDGER_API_URL: http://ledger_api:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       PYTHONPATH: /app:/agents_platform:/models
     volumes:
       - ./workers:/app
@@ -82,6 +90,8 @@ services:
     depends_on:
       dynamodb_init:
         condition: service_completed_successfully
+      ledger_api:
+        condition: service_started
 
   dynamodb:
     image: amazon/dynamodb-local:latest

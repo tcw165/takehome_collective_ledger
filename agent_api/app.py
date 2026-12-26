@@ -2,11 +2,27 @@
 
 from datetime import datetime, timezone
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 from agent_di.container import AppContainer, prepare_app
 from agent_di.deps import AppContainerDep, get_app_container
+from agent_job.agent_job import AgentJob
+from conversation.conversation import Conversation
+from message.message import Message
 from user.user import User
+
+
+class CreateConversationBody(BaseModel):
+    """Optional title for a new conversation."""
+
+    title: str = "Money"
+
+
+class PostMessageBody(BaseModel):
+    """User text for one chat turn."""
+
+    text: str = Field(min_length=1)
 
 
 def create_app(*, container: AppContainer | None = None) -> FastAPI:
@@ -19,6 +35,89 @@ def create_app(*, container: AppContainer | None = None) -> FastAPI:
     def health(container: AppContainerDep) -> dict[str, str]:
         container.dynamo_db().ping()
         return {"dynamodb": "ok"}
+
+    @app.post("/conversations")
+    def create_conversation(
+        container: AppContainerDep,
+        body: CreateConversationBody | None = None,
+    ) -> dict[str, object]:
+        user = container.agent_user_store().get_seeded_user()
+        title = "Money" if body is None else body.title
+        conversation = container.chat_manager().create_conversation(
+            user_id=user.user_id,
+            title=title,
+        )
+        return _conversation_body(conversation)
+
+    @app.get("/conversations")
+    def list_conversations(container: AppContainerDep) -> dict[str, object]:
+        user = container.agent_user_store().get_seeded_user()
+        rows = container.chat_manager().list_conversations(user_id=user.user_id)
+        return {"conversations": [_conversation_body(row) for row in rows]}
+
+    @app.get("/conversations/{conversation_id}/messages")
+    def list_messages(
+        conversation_id: str,
+        container: AppContainerDep,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> dict[str, object]:
+        user = container.agent_user_store().get_seeded_user()
+        conversation = container.chat_manager().get_conversation(
+            user_id=user.user_id,
+            conversation_id=conversation_id,
+        )
+        if conversation is None:
+            raise HTTPException(status_code=404, detail="conversation not found")
+        page = container.chat_manager().list_messages(
+            user_id=user.user_id,
+            conversation_id=conversation_id,
+            limit=limit,
+            cursor=cursor,
+        )
+        return {
+            "messages": [_message_body(row) for row in page.messages],
+            "next_cursor": page.next_cursor,
+        }
+
+    @app.post("/conversations/{conversation_id}/messages")
+    def post_message(
+        conversation_id: str,
+        body: PostMessageBody,
+        container: AppContainerDep,
+    ) -> dict[str, object]:
+        user = container.agent_user_store().get_seeded_user()
+        try:
+            message, job = container.chat_manager().post_user_message(
+                user_id=user.user_id,
+                conversation_id=conversation_id,
+                text=body.text,
+            )
+        except LookupError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        return {
+            "message": _message_body(message),
+            "job": _job_body(job),
+        }
+
+    @app.get("/conversations/{conversation_id}/job")
+    def get_job(
+        conversation_id: str,
+        container: AppContainerDep,
+    ) -> dict[str, object]:
+        user = container.agent_user_store().get_seeded_user()
+        conversation = container.chat_manager().get_conversation(
+            user_id=user.user_id,
+            conversation_id=conversation_id,
+        )
+        if conversation is None:
+            raise HTTPException(status_code=404, detail="conversation not found")
+        job = container.chat_manager().get_job_by_conversation(
+            conversation_id=conversation_id,
+        )
+        if job is None:
+            raise HTTPException(status_code=404, detail="job not found")
+        return _job_body(job)
 
     @app.on_event("startup")
     def seed_user() -> None:
@@ -35,3 +134,32 @@ def create_app(*, container: AppContainer | None = None) -> FastAPI:
     return app
 
 
+def _conversation_body(conversation: Conversation) -> dict[str, object]:
+    return {
+        "conversation_id": conversation.conversation_id,
+        "user_id": conversation.user_id,
+        "title": conversation.title,
+        "status": conversation.status.value,
+        "created_at": conversation.created_at.isoformat(),
+    }
+
+
+def _message_body(message: Message) -> dict[str, object]:
+    return {
+        "message_id": message.message_id,
+        "conversation_id": message.conversation_id,
+        "user_id": message.user_id,
+        "role": message.role.value,
+        "text": message.text,
+        "created_at": message.created_at.isoformat(),
+    }
+
+
+def _job_body(job: AgentJob) -> dict[str, object]:
+    return {
+        "job_id": job.job_id,
+        "conversation_id": job.conversation_id,
+        "user_id": job.user_id,
+        "status": job.status.value,
+        "from_message": job.from_message,
+    }

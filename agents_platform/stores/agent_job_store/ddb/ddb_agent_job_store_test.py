@@ -18,6 +18,10 @@ class _Table:
         del Key
         return {}
 
+    def scan(self, **kwargs: object) -> dict:
+        del kwargs
+        return {"Items": []}
+
 
 class DdbAgentJobStoreTest(unittest.TestCase):
     def test_get_job_by_conversation_follows_pointer(self) -> None:
