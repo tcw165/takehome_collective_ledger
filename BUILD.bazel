@@ -19,6 +19,10 @@ load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
 # gazelle:resolve py ledgerly.protocol //api/ledgerly:ledgerly
 # gazelle:resolve py ledger_db //api/ledger_db:ledger_db
 # gazelle:resolve py ledger_db.protocol //api/ledger_db:ledger_db
+# gazelle:resolve py ledgerly.http //api/ledgerly/http:http
+# gazelle:resolve py ledgerly.http.http_ledgerly //api/ledgerly/http:http
+# gazelle:resolve py ledger_db.django //api/ledger_db/django:django
+# gazelle:resolve py ledger_db.django.django_ledger_db //api/ledger_db/django:django
 
 modules_mapping(
     name = "modules_map",

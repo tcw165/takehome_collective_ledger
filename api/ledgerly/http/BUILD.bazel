@@ -1,0 +1,19 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "http",
+    srcs = ["http_ledgerly.py"],
+    imports = ["../.."],
+    visibility = ["//:__subpackages__"],
+    deps = ["//api/ledgerly"],
+)
+
+py_test(
+    name = "http_ledgerly_test",
+    srcs = ["http_ledgerly_test.py"],
+    imports = ["../.."],
+    deps = [
+        "//api/ledgerly",
+        "//api/ledgerly/http",
+    ],
+)
