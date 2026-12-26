@@ -89,6 +89,11 @@ If `/graphite` skill files are missing, use the Graphite CLI (`gt`) with the com
 - Strongly recommend Dependency Injection.
 - Variable naming follows snake-style regardless of the language and its convention.
 
+### Unit tests
+
+- Tests are Decoy-based. Use Decoy for test doubles in unit tests.
+- Do not use `MagicMock`, `unittest.mock.Mock`, or `monkeypatch` in unit tests. Keep `monkeypatch` only where a Decoy cannot stand in.
+
 This take-home ships as Docker Compose + Django + React. Keep `docker compose up --build` working.
 
 ### PR checks
