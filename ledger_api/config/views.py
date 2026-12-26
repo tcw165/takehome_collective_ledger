@@ -22,3 +22,12 @@ def transactions(request):
         cursor=None,
     )
     return Response({"results": page["data"]})
+
+
+@api_view(["POST"])
+def sync(request):
+    del request
+    container = get_app_container()
+    user = container.user_store().get_seeded_user()
+    synced_count = container.ledgerly_sync().sync_user(user_id=user.user_id)
+    return Response({"user_id": user.user_id, "synced_count": synced_count})
