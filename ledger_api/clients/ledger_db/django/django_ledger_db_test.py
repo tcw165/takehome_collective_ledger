@@ -4,6 +4,7 @@ import unittest
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
 import django
+from decoy import Decoy
 
 django.setup()
 
@@ -11,48 +12,28 @@ from clients.ledger_db.django.django_ledger_db import DjangoLedgerDb, provide_dj
 from clients.ledger_db.protocol import LedgerDb
 
 
-class _FakeCursor:
-    def __init__(self) -> None:
-        self.statements: list[str] = []
-
-    def execute(self, sql: str) -> None:
-        self.statements.append(sql)
-
-    def fetchone(self) -> tuple[int]:
-        return (1,)
-
-    def __enter__(self) -> "_FakeCursor":
-        return self
-
-    def __exit__(
-        self,
-        exc_type: object,
-        exc: object,
-        traceback: object,
-    ) -> None:
-        del exc_type, exc, traceback
-
-
-class _FakeConnection:
-    def __init__(self) -> None:
-        self.cursor_obj = _FakeCursor()
-
-    def cursor(self) -> _FakeCursor:
-        return self.cursor_obj
-
-
 class DjangoLedgerDbTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._decoy = Decoy()
+
+    def tearDown(self) -> None:
+        self._decoy.reset()
+
     def test_django_db_matches_protocol(self) -> None:
-        fake = _FakeConnection()
-        db = DjangoLedgerDb(db_connection=fake)
+        connection = self._decoy.mock(name="db_connection")
+        db = DjangoLedgerDb(db_connection=connection)
         self.assertIsInstance(db, LedgerDb)
         self.assertIsInstance(provide_django_ledger_db(), LedgerDb)
 
     def test_ping_runs_select_one(self) -> None:
-        fake = _FakeConnection()
-        db = DjangoLedgerDb(db_connection=fake)
+        cursor = self._decoy.mock(name="cursor")
+        connection = self._decoy.mock(name="db_connection")
+        self._decoy.when(connection.cursor()).then_return(cursor)
+        self._decoy.when(cursor.__enter__()).then_return(cursor)
+        self._decoy.when(cursor.fetchone()).then_return((1,))
+        db = DjangoLedgerDb(db_connection=connection)
         db.ping()
-        self.assertEqual(fake.cursor_obj.statements, ["SELECT 1"])
+        self._decoy.verify(cursor.execute("SELECT 1"), times=1)
 
 
 if __name__ == "__main__":

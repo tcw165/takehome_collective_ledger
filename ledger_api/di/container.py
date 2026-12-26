@@ -6,6 +6,11 @@ from dependency_injector import containers, providers
 
 from clients.ledger_db.django.django_ledger_db import provide_django_ledger_db
 from clients.ledgerly.http.http_ledgerly import provide_http_ledgerly
+from stores.account_store.django.django_account_store import provide_django_account_store
+from stores.transaction_store.django.django_transaction_store import (
+    provide_django_transaction_store,
+)
+from stores.user_store.django.django_user_store import provide_django_user_store
 
 
 class AppContainer(containers.DeclarativeContainer):
@@ -18,6 +23,18 @@ class AppContainer(containers.DeclarativeContainer):
         vendor_url=config.vendor_url,
     )
     ledger_db = providers.Singleton(provide_django_ledger_db)
+    transaction_store = providers.Singleton(
+        provide_django_transaction_store,
+        ledger_db=ledger_db,
+    )
+    account_store = providers.Singleton(
+        provide_django_account_store,
+        ledger_db=ledger_db,
+    )
+    user_store = providers.Singleton(
+        provide_django_user_store,
+        ledger_db=ledger_db,
+    )
 
 
 def prepare_app() -> AppContainer:
