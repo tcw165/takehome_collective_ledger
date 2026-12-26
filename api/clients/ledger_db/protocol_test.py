@@ -1,6 +1,6 @@
 import unittest
 
-from ledger_db.protocol import LedgerDb
+from clients.ledger_db.protocol import LedgerDb
 
 
 class _PingDb:

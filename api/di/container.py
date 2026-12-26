@@ -4,8 +4,8 @@ import os
 
 from dependency_injector import containers, providers
 
-from ledger_db.django.django_ledger_db import provide_django_ledger_db
-from ledgerly.http.http_ledgerly import provide_http_ledgerly
+from clients.ledger_db.django.django_ledger_db import provide_django_ledger_db
+from clients.ledgerly.http.http_ledgerly import provide_http_ledgerly
 
 
 class AppContainer(containers.DeclarativeContainer):

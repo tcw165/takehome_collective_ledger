@@ -4,7 +4,7 @@ from typing import override
 
 from django.db import connection
 
-from ledger_db.protocol import LedgerDb
+from clients.ledger_db.protocol import LedgerDb
 
 
 class DjangoLedgerDb(LedgerDb):

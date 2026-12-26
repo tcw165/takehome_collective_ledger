@@ -7,8 +7,8 @@ import django
 
 django.setup()
 
-from ledger_db.django.django_ledger_db import DjangoLedgerDb, provide_django_ledger_db
-from ledger_db.protocol import LedgerDb
+from clients.ledger_db.django.django_ledger_db import DjangoLedgerDb, provide_django_ledger_db
+from clients.ledger_db.protocol import LedgerDb
 
 
 class _FakeCursor:
