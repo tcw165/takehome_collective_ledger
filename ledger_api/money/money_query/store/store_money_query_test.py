@@ -149,6 +149,40 @@ class StoreMoneyQueryTest(unittest.TestCase):
         self.assertEqual(series[0].merchant, "Figma")
         self.assertEqual(series[0].amount_cents, 2400)
 
+    def test_link_detected_fields_links_figma_refund_even_when_credit_is_earlier(
+        self,
+    ) -> None:
+        figma_debit = next(row for row in _SEED if row.transaction_id == "txn_000003")
+        self._decoy.when(
+            self._transactions.get_transaction(
+                user_id="user_seed",
+                transaction_id="txn_000003",
+            )
+        ).then_return(figma_debit)
+        self._decoy.when(
+            self._transactions.set_refund_of_id(
+                user_id="user_seed",
+                transaction_id="txn_000005",
+                refund_of_id="txn_000003",
+            )
+        ).then_return(None)
+        self._decoy.when(
+            self._transactions.set_recurring_series_id(
+                user_id="user_seed",
+                transaction_id="txn_000003",
+                recurring_series_id="series_acc_card_Figma_2400",
+            )
+        ).then_return(None)
+        self._query.link_detected_fields(user_id="user_seed")
+        self._decoy.verify(
+            self._transactions.set_refund_of_id(
+                user_id="user_seed",
+                transaction_id="txn_000005",
+                refund_of_id="txn_000003",
+            ),
+            times=1,
+        )
+
     def test_parse_month_rejects_bad_value(self) -> None:
         with self.assertRaises(ValueError):
             parse_month("2026-13")

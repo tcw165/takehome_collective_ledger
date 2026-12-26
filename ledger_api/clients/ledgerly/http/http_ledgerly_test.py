@@ -99,6 +99,12 @@ class HttpLedgerlyTest(unittest.TestCase):
         self.assertEqual(page["cursor"], "abc")
         self.assertEqual(len(page["data"]), 1)
 
+    def test_unavailable_vendor_raises_runtime_error(self) -> None:
+        client = HttpLedgerly(vendor_url="http://127.0.0.1:1", timeout_seconds=0.2)
+        with self.assertRaises(RuntimeError) as raised:
+            client.health()
+        self.assertIn("unavailable", str(raised.exception))
+
     def test_get_and_update_transaction(self) -> None:
         row = self._client.get_transaction(transaction_id="txn_000001")
         self.assertEqual(row["id"], "txn_000001")

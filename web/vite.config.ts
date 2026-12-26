@@ -6,6 +6,18 @@ export default defineConfig({
   server: {
     port: 5173,
     watch: { usePolling: true }, // file events don't reach the container from Windows drives
-    proxy: { "/api": process.env.API_URL ?? "http://ledger_api:8000" },
+    proxy: {
+      "/api": {
+        target: process.env.API_URL ?? "http://ledger_api:8000",
+        changeOrigin: true,
+        configure(proxy) {
+          proxy.on("proxyReq", (proxy_req) => {
+            // Django rejects Host values with underscores, and the Compose
+            // service name ledger_api is not a valid HTTP host.
+            proxy_req.setHeader("host", "localhost:8000");
+          });
+        },
+      },
+    },
   },
 });
