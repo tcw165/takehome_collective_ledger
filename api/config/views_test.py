@@ -16,8 +16,8 @@ from di.deps import (
     get_app_container,
     reset_app_container_for_tests,
 )
-from ledger_db.protocol import LedgerDb
-from ledgerly.protocol import LedgerlyClient
+from clients.ledger_db.protocol import LedgerDb
+from clients.ledgerly.protocol import LedgerlyClient
 
 
 class _FakeLedgerly(LedgerlyClient):

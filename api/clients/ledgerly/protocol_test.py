@@ -1,6 +1,6 @@
 import unittest
 
-from ledgerly.protocol import LedgerlyClient
+from clients.ledgerly.protocol import LedgerlyClient
 
 
 class _FullClient:

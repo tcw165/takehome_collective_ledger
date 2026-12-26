@@ -9,8 +9,8 @@ py_library(
     imports = [".."],
     visibility = ["//:__subpackages__"],
     deps = [
-        "//api/ledger_db/django",
-        "//api/ledgerly/http",
+        "//api/clients/ledger_db/django",
+        "//api/clients/ledgerly/http",
         "@pip//dependency_injector",
     ],
 )
@@ -27,10 +27,10 @@ py_test(
     srcs = ["container_test.py"],
     imports = [".."],
     deps = [
+        "//api/clients/ledger_db",
+        "//api/clients/ledgerly",
         "//api/config",  # keep
         "//api/di",
-        "//api/ledger_db",
-        "//api/ledgerly",
         "@pip//django",
     ],
 )

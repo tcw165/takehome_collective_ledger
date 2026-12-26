@@ -37,9 +37,9 @@ py_test(
     imports = [".."],
     deps = [
         ":config",  # keep
+        "//api/clients/ledger_db",
+        "//api/clients/ledgerly",
         "//api/di",
-        "//api/ledger_db",
-        "//api/ledgerly",
         "@pip//dependency_injector",
         "@pip//django",
     ],
