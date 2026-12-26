@@ -1,0 +1,15 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "direction",
+    srcs = ["direction.py"],
+    imports = [".."],
+    visibility = ["//:__subpackages__"],
+)
+
+py_test(
+    name = "direction_test",
+    srcs = ["direction_test.py"],
+    imports = [".."],
+    deps = ["//models/direction"],
+)

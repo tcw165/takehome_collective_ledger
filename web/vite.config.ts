@@ -6,6 +6,6 @@ export default defineConfig({
   server: {
     port: 5173,
     watch: { usePolling: true }, // file events don't reach the container from Windows drives
-    proxy: { "/api": process.env.API_URL ?? "http://api:8000" },
+    proxy: { "/api": process.env.API_URL ?? "http://ledger_api:8000" },
   },
 });

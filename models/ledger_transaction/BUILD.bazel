@@ -1,0 +1,27 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "ledger_transaction",
+    srcs = ["ledger_transaction.py"],
+    imports = [".."],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//models/business_purpose",
+        "//models/category",
+        "//models/direction",
+        "//models/transaction_status",
+    ],
+)
+
+py_test(
+    name = "ledger_transaction_test",
+    srcs = ["ledger_transaction_test.py"],
+    imports = [".."],
+    deps = [
+        "//models/business_purpose",
+        "//models/category",
+        "//models/direction",
+        "//models/ledger_transaction",
+        "//models/transaction_status",
+    ],
+)

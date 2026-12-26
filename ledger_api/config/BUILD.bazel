@@ -1,0 +1,48 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "config",
+    srcs = [
+        "__init__.py",
+        "apps.py",
+        "settings.py",
+        "settings_sqlite.py",  # keep
+        "urls.py",
+        "views.py",
+        "wsgi.py",
+    ],
+    imports = [".."],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//ledger_api/di",
+        "//ledger_api/ledger",  # keep
+        "@pip//django",
+        "@pip//djangorestframework",
+        "@pip//psycopg",  # keep
+        "@pip//psycopg_binary",  # keep
+    ],
+)
+
+py_test(
+    name = "settings_test",
+    srcs = ["settings_test.py"],
+    imports = [".."],
+    deps = [
+        ":config",  # keep
+        "@pip//django",
+    ],
+)
+
+py_test(
+    name = "views_test",
+    srcs = ["views_test.py"],
+    imports = [".."],
+    deps = [
+        ":config",  # keep
+        "//ledger_api/clients/ledger_db",
+        "//ledger_api/clients/ledgerly",
+        "//ledger_api/di",
+        "@pip//dependency_injector",
+        "@pip//django",
+    ],
+)
