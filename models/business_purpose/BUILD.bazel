@@ -1,0 +1,15 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "business_purpose",
+    srcs = ["business_purpose.py"],
+    imports = [".."],
+    visibility = ["//:__subpackages__"],
+)
+
+py_test(
+    name = "business_purpose_test",
+    srcs = ["business_purpose_test.py"],
+    imports = [".."],
+    deps = ["//models/business_purpose"],
+)

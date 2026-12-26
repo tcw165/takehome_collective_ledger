@@ -1,0 +1,24 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "django",
+    srcs = ["django_ledger_db.py"],
+    imports = ["../../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//ledger_api/clients/ledger_db",
+        "@pip//django",
+    ],
+)
+
+py_test(
+    name = "django_ledger_db_test",
+    srcs = ["django_ledger_db_test.py"],
+    imports = ["../../.."],  # keep
+    deps = [
+        "//ledger_api/clients/ledger_db",
+        "//ledger_api/clients/ledger_db/django",
+        "//ledger_api/config",  # keep
+        "@pip//django",
+    ],
+)

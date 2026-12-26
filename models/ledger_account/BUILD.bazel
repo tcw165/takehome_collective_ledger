@@ -1,0 +1,9 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "ledger_account",
+    srcs = ["ledger_account.py"],
+    imports = [".."],
+    visibility = ["//:__subpackages__"],
+    deps = ["//models/account_kind"],
+)

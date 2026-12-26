@@ -1,0 +1,1 @@
+# Shared data models. Each child folder is its own Bazel module.
