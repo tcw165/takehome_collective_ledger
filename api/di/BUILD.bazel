@@ -1,0 +1,36 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "di",
+    srcs = [
+        "container.py",
+        "deps.py",
+    ],
+    imports = [".."],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//api/ledger_db/django",
+        "//api/ledgerly/http",
+        "@pip//dependency_injector",
+    ],
+)
+
+py_test(
+    name = "deps_test",
+    srcs = ["deps_test.py"],
+    imports = [".."],
+    deps = ["//api/di"],
+)
+
+py_test(
+    name = "container_test",
+    srcs = ["container_test.py"],
+    imports = [".."],
+    deps = [
+        "//api/config",  # keep
+        "//api/di",
+        "//api/ledger_db",
+        "//api/ledgerly",
+        "@pip//django",
+    ],
+)

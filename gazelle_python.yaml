@@ -7,6 +7,7 @@
 manifest:
   modules_mapping:
     asgiref: asgiref
+    dependency_injector: dependency_injector
     django: Django
     psycopg: psycopg
     psycopg_binary: psycopg_binary
@@ -16,4 +17,4 @@ manifest:
     typing_extensions: typing_extensions
   pip_repository:
     name: pip
-integrity: 1b4d151d164b2ba9937b9d44ab2c21a6c27a2f3b6894aa495a2ce3a5be0d1991
+integrity: 9a6f6a52bdc855b0ecce91564b660b8670a5672dcaeec46897de2fefb5fee9ac

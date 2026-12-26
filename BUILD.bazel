@@ -23,6 +23,10 @@ load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
 # gazelle:resolve py ledgerly.http.http_ledgerly //api/ledgerly/http:http
 # gazelle:resolve py ledger_db.django //api/ledger_db/django:django
 # gazelle:resolve py ledger_db.django.django_ledger_db //api/ledger_db/django:django
+# gazelle:resolve py di //api/di:di
+# gazelle:resolve py di.container //api/di:di
+# gazelle:resolve py di.deps //api/di:di
+# gazelle:resolve py di.container.AppContainer //api/di:di
 
 modules_mapping(
     name = "modules_map",
