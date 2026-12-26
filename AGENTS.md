@@ -74,4 +74,14 @@ If `/graphite` skill files are missing, use the Graphite CLI (`gt`) with the com
 - Strongly recommend Dependency Injection.
 - Variable naming follows snake-style regardless of the language and its convention.
 
-This take-home ships as Docker Compose + Django + React. Keep `docker compose up --build` working. Bazel is not required here.
+This take-home ships as Docker Compose + Django + React. Keep `docker compose up --build` working.
+
+### PR checks
+
+Every PR must pass:
+
+```
+bazel test //...
+```
+
+Every PR must also pass Gazelle lint and format. Run Gazelle until BUILD files and sources are clean, then re-run `bazel test //...`. A PR is not ready while either check fails.
