@@ -250,7 +250,6 @@ def _detect_refunds(
                 debit.account_id == credit.account_id
                 and debit.merchant == credit.merchant
                 and debit.amount_cents == credit.amount_cents
-                and debit.posted_on <= credit.posted_on
             ):
                 match = debit
                 break

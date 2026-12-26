@@ -103,6 +103,10 @@ class HttpLedgerly(LedgerlyClient):
             raise RuntimeError(
                 f"Ledgerly {method} {path} failed with {error.code}"
             ) from error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            raise RuntimeError(
+                f"Ledgerly {method} {path} is unavailable"
+            ) from error
         parsed = json.loads(raw)
         if not isinstance(parsed, dict):
             raise TypeError("Ledgerly body is not an object")
