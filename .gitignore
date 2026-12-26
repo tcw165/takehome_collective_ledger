@@ -46,3 +46,7 @@ pnpm-debug.log*
 # Local Docker / database data
 pgdata/
 postgres-data/
+
+# Bazel
+bazel-*
+.bazeliskrc
