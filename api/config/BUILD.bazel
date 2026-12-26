@@ -30,3 +30,17 @@ py_test(
         "@pip//django",
     ],
 )
+
+py_test(
+    name = "views_test",
+    srcs = ["views_test.py"],
+    imports = [".."],
+    deps = [
+        ":config",  # keep
+        "//api/di",
+        "//api/ledger_db",
+        "//api/ledgerly",
+        "@pip//dependency_injector",
+        "@pip//django",
+    ],
+)
