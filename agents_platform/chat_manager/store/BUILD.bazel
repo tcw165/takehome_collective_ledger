@@ -1,0 +1,37 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "store",
+    srcs = ["store_chat_manager.py"],
+    imports = ["../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/agent_runner",
+        "//agents_platform/chat_manager",
+        "//agents_platform/stores/agent_job_store",
+        "//agents_platform/stores/messaging_store",
+        "//models/agent_job",
+        "//models/agent_job_pointer",
+        "//models/conversation",
+        "//models/conversation_status",
+        "//models/message",
+    ],
+)
+
+py_test(
+    name = "store_chat_manager_test",
+    srcs = ["store_chat_manager_test.py"],
+    imports = ["../.."],  # keep
+    deps = [
+        "//agents_platform/agent_runner",
+        "//agents_platform/chat_manager/store",
+        "//agents_platform/stores/agent_job_store",
+        "//agents_platform/stores/messaging_store",
+        "//models/agent_job",
+        "//models/agent_job_pointer",
+        "//models/conversation",
+        "//models/conversation_status",
+        "//models/message",
+        "@pip//decoy",
+    ],
+)

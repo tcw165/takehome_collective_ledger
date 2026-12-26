@@ -1,0 +1,29 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "money_guide",
+    srcs = ["agent.py"],
+    data = ["//agents_platform/agents/in_code/money_guide/prompts:money_guide.md"],  # keep
+    imports = ["../../../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/agent_runner",
+        "//agents_platform/agent_tools/ledger_tools",
+        "//agents_platform/clients/openai",
+    ],
+)
+
+py_test(
+    name = "agent_test",
+    srcs = ["agent_test.py"],
+    data = ["//agents_platform/agents/in_code/money_guide/prompts:money_guide.md"],  # keep
+    imports = ["../../../.."],  # keep
+    deps = [
+        "//agents_platform/agent_runner",
+        "//agents_platform/agent_tools/ledger_tools",
+        "//agents_platform/agents/in_code/money_guide",
+        "//agents_platform/clients/ledger_api",
+        "//agents_platform/clients/openai",
+        "@pip//decoy",
+    ],
+)

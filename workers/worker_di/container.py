@@ -1,6 +1,6 @@
 """Process composition root for the agent worker.
 
-This container must not import ``agent_api.di.container`` or
+This container must not import ``agent_api.agent_di.container`` or
 ``ledger_api.di.container``.
 """
 
@@ -8,8 +8,12 @@ import os
 
 from dependency_injector import containers, providers
 
-from agents.in_code.dummy.agent import provide_dummy_agent
+from agent_tools.ledger_tools.ledger_tools import provide_ledger_tools
+from agents.in_code.money_guide.agent import provide_money_guide
+from chat_manager.store.store_chat_manager import provide_store_chat_manager
 from clients.dynamo_db.boto.boto_dynamo_db import provide_boto_dynamo_db
+from clients.ledger_api.http.http_ledger_api import provide_http_ledger_api
+from clients.openai.http.http_openai import provide_http_openai
 from stores.agent_job_store.ddb.ddb_agent_job_store import provide_ddb_agent_job_store
 from stores.messaging_store.ddb.ddb_messaging_store import provide_ddb_messaging_store
 
@@ -37,7 +41,29 @@ class WorkerContainer(containers.DeclarativeContainer):
             dynamo_db,
         ),
     )
-    agent_runner = providers.Singleton(provide_dummy_agent)
+    ledger_api = providers.Singleton(
+        provide_http_ledger_api,
+        ledger_api_url=config.ledger_api_url,
+    )
+    ledger_tools = providers.Singleton(
+        provide_ledger_tools,
+        ledger_api=ledger_api,
+    )
+    openai_chat = providers.Singleton(
+        provide_http_openai,
+        api_key=config.openai_api_key,
+    )
+    agent_runner = providers.Singleton(
+        provide_money_guide,
+        ledger_tools=ledger_tools,
+        openai_chat=openai_chat,
+    )
+    chat_manager = providers.Singleton(
+        provide_store_chat_manager,
+        messaging_store=messaging_store,
+        agent_job_store=agent_job_store,
+        agent_runner=agent_runner,
+    )
 
 
 def prepare_worker() -> WorkerContainer:
@@ -46,5 +72,13 @@ def prepare_worker() -> WorkerContainer:
     container.config.dynamodb_endpoint_url.from_value(
         os.environ.get("DYNAMODB_ENDPOINT_URL", "http://dynamodb:8000")
     )
+    container.config.ledger_api_url.from_value(
+        os.environ.get("LEDGER_API_URL", "http://ledger_api:8000")
+    )
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if api_key:
+        container.config.openai_api_key.from_value(api_key)
+    else:
+        container.openai_chat.override(None)
     container.check_dependencies()
     return container

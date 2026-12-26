@@ -5,17 +5,21 @@ import time
 from worker_di.container import prepare_worker
 
 
-def run_once() -> None:
-    """Ping DynamoDB so the worker fails closed when the Agent Database is down."""
+def run_once() -> int:
+    """Ping DynamoDB, then run queued conversation jobs."""
     container = prepare_worker()
     container.dynamo_db().ping()
+    return container.chat_manager().run_queued_jobs()
 
 
 def main() -> None:
-    """Keep the worker alive and ping the Agent Database."""
+    """Keep the worker alive and drain queued agent jobs."""
     while True:
-        run_once()
-        time.sleep(5)
+        try:
+            run_once()
+        except Exception as error:
+            print(f"worker loop error: {error}", flush=True)
+        time.sleep(1)
 
 
 if __name__ == "__main__":

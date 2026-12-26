@@ -1,0 +1,20 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "ledger_tools",
+    srcs = ["ledger_tools.py"],
+    imports = ["../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = ["//agents_platform/clients/ledger_api"],
+)
+
+py_test(
+    name = "ledger_tools_test",
+    srcs = ["ledger_tools_test.py"],
+    imports = ["../.."],  # keep
+    deps = [
+        "//agents_platform/agent_tools/ledger_tools",
+        "//agents_platform/clients/ledger_api",
+        "@pip//decoy",
+    ],
+)

@@ -18,6 +18,11 @@ export default defineConfig({
           });
         },
       },
+      "/agent-api": {
+        target: process.env.AGENT_API_URL ?? "http://agent_api:8010",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/agent-api/, ""),
+      },
     },
   },
 });
