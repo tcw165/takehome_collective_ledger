@@ -22,12 +22,15 @@ def _regularize_namespace_package(module_name: str) -> None:
     except ModuleNotFoundError:
         return
     if getattr(module, "__file__", None) is None and hasattr(module, "__path__"):
-        module.__file__ = next(iter(module.__path__))
+        package_dir = next(iter(module.__path__))
+        module.__file__ = str(Path(package_dir) / "__init__.py")
         module.__path__ = list(module.__path__)
 
 
 _regularize_namespace_package("ledger")
 _regularize_namespace_package("ledger.migrations")
+_regularize_namespace_package("ledger.management")
+_regularize_namespace_package("ledger.management.commands")
 
 SECRET_KEY = "exercise-only-not-a-secret"
 DEBUG = True

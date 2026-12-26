@@ -15,6 +15,7 @@ from di.deps import (
 )
 from clients.ledger_db.protocol import LedgerDb
 from clients.ledgerly.protocol import LedgerlyClient
+from sync.ledgerly_sync.protocol import LedgerlySync
 
 
 class ContainerTest(unittest.TestCase):
@@ -35,6 +36,7 @@ class ContainerTest(unittest.TestCase):
         self.assertIs(first_db, second_db)
         self.assertIsInstance(first_client, LedgerlyClient)
         self.assertIsInstance(first_db, LedgerDb)
+        self.assertIsInstance(container.ledgerly_sync(), LedgerlySync)
 
     def test_django_ready_binds_container(self) -> None:
         container = get_app_container()

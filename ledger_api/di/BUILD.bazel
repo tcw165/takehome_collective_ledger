@@ -14,6 +14,7 @@ py_library(
         "//ledger_api/stores/account_store/django",
         "//ledger_api/stores/transaction_store/django",
         "//ledger_api/stores/user_store/django",
+        "//ledger_api/sync/ledgerly_sync/http",
         "@pip//dependency_injector",
     ],
 )
@@ -34,6 +35,7 @@ py_test(
         "//ledger_api/clients/ledgerly",
         "//ledger_api/config",  # keep
         "//ledger_api/di",
+        "//ledger_api/sync/ledgerly_sync",
         "@pip//django",
     ],
 )
