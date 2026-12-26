@@ -10,6 +10,7 @@ from stores.account_store.django.django_account_store import provide_django_acco
 from stores.transaction_store.django.django_transaction_store import (
     provide_django_transaction_store,
 )
+from money.money_query.store.store_money_query import provide_store_money_query
 from stores.user_store.django.django_user_store import provide_django_user_store
 from sync.ledgerly_sync.http.http_ledgerly_sync import provide_http_ledgerly_sync
 
@@ -40,6 +41,11 @@ class AppContainer(containers.DeclarativeContainer):
         provide_http_ledgerly_sync,
         ledgerly_client=ledgerly_client,
         transaction_store=transaction_store,
+    )
+    money_query = providers.Singleton(
+        provide_store_money_query,
+        transaction_store=transaction_store,
+        account_store=account_store,
     )
 
 

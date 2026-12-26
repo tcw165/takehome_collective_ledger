@@ -1,0 +1,43 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "store",
+    srcs = ["store_money_query.py"],
+    imports = ["../../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//ledger_api/money/money_query",
+        "//ledger_api/stores/account_store",
+        "//ledger_api/stores/transaction_store",
+        "//models/account_month",
+        "//models/business_purpose",
+        "//models/category",
+        "//models/direction",
+        "//models/ledger_transaction",
+        "//models/month_summary",
+        "//models/repeat_series",
+        "//models/safe_to_spend",
+        "//models/transaction_status",
+    ],
+)
+
+py_test(
+    name = "store_money_query_test",
+    srcs = ["store_money_query_test.py"],
+    imports = ["../../.."],  # keep
+    deps = [
+        "//ledger_api/money/money_query",
+        "//ledger_api/money/money_query/store",
+        "//ledger_api/stores/account_store",
+        "//ledger_api/stores/transaction_store",
+        "//models/account_kind",
+        "//models/business_purpose",
+        "//models/category",
+        "//models/direction",
+        "//models/ledger_account",
+        "//models/ledger_transaction",
+        "//models/month_summary",
+        "//models/transaction_status",
+        "@pip//decoy",
+    ],
+)

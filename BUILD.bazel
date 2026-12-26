@@ -59,6 +59,17 @@ load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
 # gazelle:resolve py sync.ledgerly_sync.protocol //ledger_api/sync/ledgerly_sync:ledgerly_sync
 # gazelle:resolve py sync.ledgerly_sync.http.http_ledgerly_sync //ledger_api/sync/ledgerly_sync/http:http
 # gazelle:resolve py ledger.management.commands.sync_ledgerly //ledger_api/ledger/management/commands:commands
+# gazelle:resolve py month_summary //models/month_summary:month_summary
+# gazelle:resolve py month_summary.month_summary //models/month_summary:month_summary
+# gazelle:resolve py month_summary.month_summary.parse_month //models/month_summary:month_summary
+# gazelle:resolve py account_month //models/account_month:account_month
+# gazelle:resolve py account_month.account_month //models/account_month:account_month
+# gazelle:resolve py repeat_series //models/repeat_series:repeat_series
+# gazelle:resolve py repeat_series.repeat_series //models/repeat_series:repeat_series
+# gazelle:resolve py safe_to_spend //models/safe_to_spend:safe_to_spend
+# gazelle:resolve py safe_to_spend.safe_to_spend //models/safe_to_spend:safe_to_spend
+# gazelle:resolve py money.money_query.protocol //ledger_api/money/money_query:money_query
+# gazelle:resolve py money.money_query.store.store_money_query //ledger_api/money/money_query/store:store
 
 modules_mapping(
     name = "modules_map",

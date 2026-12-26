@@ -1,0 +1,25 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "money_query",
+    srcs = ["protocol.py"],
+    imports = ["../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//models/account_month",
+        "//models/month_summary",
+        "//models/repeat_series",
+        "//models/safe_to_spend",
+    ],
+)
+
+py_test(
+    name = "protocol_test",
+    srcs = ["protocol_test.py"],
+    imports = ["../.."],  # keep
+    deps = [
+        "//ledger_api/money/money_query",
+        "//models/month_summary",
+        "@pip//decoy",
+    ],
+)
