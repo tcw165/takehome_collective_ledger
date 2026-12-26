@@ -42,6 +42,7 @@ py_test(
         "//ledger_api/clients/ledger_db",
         "//ledger_api/clients/ledgerly",
         "//ledger_api/di",
+        "@pip//decoy",
         "@pip//dependency_injector",
         "@pip//django",
     ],

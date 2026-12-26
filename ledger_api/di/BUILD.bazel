@@ -11,6 +11,9 @@ py_library(
     deps = [
         "//ledger_api/clients/ledger_db/django",
         "//ledger_api/clients/ledgerly/http",
+        "//ledger_api/stores/account_store/django",
+        "//ledger_api/stores/transaction_store/django",
+        "//ledger_api/stores/user_store/django",
         "@pip//dependency_injector",
     ],
 )

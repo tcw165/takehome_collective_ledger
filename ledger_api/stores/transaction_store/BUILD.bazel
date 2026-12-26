@@ -1,0 +1,26 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "transaction_store",
+    srcs = ["protocol.py"],
+    imports = ["../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//models/business_purpose",
+        "//models/category",
+        "//models/ledger_transaction",
+        "//models/transaction_page",
+        "//models/transaction_status",
+    ],
+)
+
+py_test(
+    name = "protocol_test",
+    srcs = ["protocol_test.py"],
+    imports = ["../.."],  # keep
+    deps = [
+        "//ledger_api/stores/transaction_store",
+        "//models/transaction_page",
+        "@pip//decoy",
+    ],
+)
