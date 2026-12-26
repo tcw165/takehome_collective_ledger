@@ -1,0 +1,15 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "worker_di",
+    srcs = ["container.py"],
+    imports = [".."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/agents/in_code/dummy",
+        "//agents_platform/clients/dynamo_db/boto",
+        "//agents_platform/stores/agent_job_store/ddb",
+        "//agents_platform/stores/messaging_store/ddb",
+        "@pip//dependency_injector",
+    ],
+)

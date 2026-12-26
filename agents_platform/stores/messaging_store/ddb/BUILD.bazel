@@ -1,0 +1,26 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "ddb",
+    srcs = ["ddb_messaging_store.py"],
+    imports = ["../../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/stores/messaging_store",
+        "//models/conversation",
+        "//models/message",
+    ],
+)
+
+py_test(
+    name = "ddb_messaging_store_test",
+    srcs = ["ddb_messaging_store_test.py"],
+    imports = ["../../.."],  # keep
+    deps = [
+        "//agents_platform/stores/messaging_store",
+        "//agents_platform/stores/messaging_store/ddb",
+        "//models/conversation",
+        "//models/conversation_status",
+        "@pip//decoy",
+    ],
+)

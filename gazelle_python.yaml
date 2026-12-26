@@ -6,23 +6,37 @@
 ---
 manifest:
   modules_mapping:
+    annotated_types: annotated_types
+    anyio: anyio
     asgiref: asgiref
     boto3: boto3
     botocore: botocore
+    certifi: certifi
+    click: click
     dateutil: python_dateutil
     decoy: decoy
     dependency_injector: dependency_injector
     django: Django
+    fastapi: fastapi
+    h11: h11
+    httpcore: httpcore
+    httpx: httpx
+    idna: idna
     jmespath: jmespath
     psycopg: psycopg
     psycopg_binary: psycopg_binary
+    pydantic: pydantic
+    pydantic_core: pydantic_core
     rest_framework: djangorestframework
     s3transfer: s3transfer
     six: six
     sqlparse: sqlparse
+    starlette: starlette
     tutorial: djangorestframework
     typing_extensions: typing_extensions
+    typing_inspection: typing_inspection
     urllib3: urllib3
+    uvicorn: uvicorn
   pip_repository:
     name: pip
-integrity: 128a44addfbf79239f67e33b7448d293f692f4fed625a023541773df99b348f5
+integrity: b02f50947e41abf3eb784a2ff237f7084fcead9cbe062993e354f2a7a53f0394

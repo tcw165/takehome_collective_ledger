@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY ledger_api/requirements.txt /tmp/ledger_requirements.txt
+COPY agent_api/requirements.txt /tmp/agent_requirements.txt
+RUN pip install --no-cache-dir -r /tmp/ledger_requirements.txt -r /tmp/agent_requirements.txt
+COPY agent_api/ .
+COPY agents_platform/ /agents_platform/
+COPY models/ /models/
+ENV PYTHONPATH=/app:/agents_platform:/models
+EXPOSE 8010
+CMD ["uvicorn", "app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8010"]
