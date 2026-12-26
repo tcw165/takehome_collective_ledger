@@ -1,0 +1,60 @@
+load("@bazel_gazelle//:def.bzl", "gazelle", "gazelle_test")
+load("@pip//:requirements.bzl", "all_whl_requirements")
+load("@rules_python//python:py_test.bzl", "py_test")
+load("@rules_python_gazelle_plugin//manifest:defs.bzl", "gazelle_python_manifest")
+load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
+
+# gazelle:exclude vendor
+# gazelle:exclude web
+# gazelle:python_root api
+# gazelle:map_kind py_library py_library @rules_python//python:defs.bzl
+# gazelle:map_kind py_binary py_binary @rules_python//python:defs.bzl
+# gazelle:map_kind py_test py_test @rules_python//python:defs.bzl
+# gazelle:resolve py config //api/config:config
+# gazelle:resolve py config.settings //api/config:config
+# gazelle:resolve py config.urls //api/config:config
+# gazelle:resolve py config.views //api/config:config
+# gazelle:resolve py config.wsgi //api/config:config
+
+modules_mapping(
+    name = "modules_map",
+    wheels = all_whl_requirements,
+)
+
+gazelle_python_manifest(
+    name = "gazelle_python_manifest",
+    modules_mapping = ":modules_map",
+    pip_repository_name = "pip",
+    requirements = ["//:requirements_lock.txt"],
+)
+
+gazelle(
+    name = "gazelle",
+    gazelle = "@rules_python_gazelle_plugin//python:gazelle_binary",
+)
+
+gazelle_test(
+    name = "gazelle_lint",
+    gazelle = "@rules_python_gazelle_plugin//python:gazelle_binary",
+    workspace = "//:BUILD.bazel",
+)
+
+exports_files([
+    "requirements_lock.txt",
+    "CONTRACT.md",
+])
+
+filegroup(
+    name = "vendor_seed",
+    srcs = ["vendor/seed.json"],
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "seed_contract_test",
+    srcs = ["seed_contract_test.py"],
+    data = [
+        "//:CONTRACT.md",
+        "//:vendor_seed",
+    ],
+)

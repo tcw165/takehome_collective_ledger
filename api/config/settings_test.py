@@ -1,0 +1,21 @@
+import os
+import unittest
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+
+import django
+from django.conf import settings
+
+django.setup()
+
+
+class SettingsTest(unittest.TestCase):
+    def test_rest_framework_is_installed(self):
+        self.assertIn("rest_framework", settings.INSTALLED_APPS)
+
+    def test_vendor_url_default(self):
+        self.assertTrue(settings.VENDOR_URL)
+
+
+if __name__ == "__main__":
+    unittest.main()

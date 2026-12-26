@@ -16,3 +16,14 @@ docker compose up --build
 On Windows, ask your AI assistant to adapt any command for PowerShell.
 
 Run Django commands: `docker compose exec api python manage.py <command>`.
+
+Bazel:
+
+```
+bazel test //...
+bazel run //:gazelle
+bazel run //:gazelle -- -mode=diff
+bazel run //:gazelle_python_manifest.update
+```
+
+Every PR must pass `bazel test //...` and Gazelle lint / format. `vendor/` stays unmodified.
