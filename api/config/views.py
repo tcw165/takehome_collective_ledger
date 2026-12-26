@@ -1,31 +1,24 @@
-"""Starter views. Replace these with your own design.
+"""API views. Each request reads services from the process container."""
 
-`transactions` only proxies the first vendor page so you can see the wiring
-work end to end. It is not a solution.
-"""
-
-import json
-import urllib.request
-
-from django.conf import settings
-from django.db import connection
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-
-def _vendor_get(path: str) -> dict:
-    with urllib.request.urlopen(f"{settings.VENDOR_URL}{path}", timeout=5) as resp:
-        return json.loads(resp.read())
+from di.deps import get_app_container
 
 
 @api_view(["GET"])
 def ping(request):
-    with connection.cursor() as cur:
-        cur.execute("SELECT 1")
-    return Response({"db": "ok", "vendor": _vendor_get("/health")["status"]})
+    container = get_app_container()
+    container.ledger_db().ping()
+    vendor = container.ledgerly_client().health()
+    return Response({"db": "ok", "vendor": vendor["status"]})
 
 
 @api_view(["GET"])
 def transactions(request):
-    page = _vendor_get("/v1/transactions?limit=50")
+    container = get_app_container()
+    page = container.ledgerly_client().list_transactions(
+        limit=50,
+        cursor=None,
+    )
     return Response({"results": page["data"]})
