@@ -68,16 +68,10 @@ If `/graphite` skill files are missing, use the Graphite CLI (`gt`) with the com
 
 ### General engineering
 
-- Every folder must be a Bazel module.
 - Models, contracts, and other pure data or protocol should be their own module.
 - Separate interface / protocol and implementation in different modules.
 - Dependency orientation is child -> parent.
 - Strongly recommend Dependency Injection.
 - Variable naming follows snake-style regardless of the language and its convention.
 
-This take-home currently ships as Docker Compose + Django + React. Keep `docker compose up --build` working. Apply the Bazel and module rules to new code unless that would break the exercise runtime.
-
-### Python
-
-- For new Python code, use Bazel and do not include `__init__.py` files.
-- Never use a `test_tuit` target. Targets with empty code are fine.
+This take-home ships as Docker Compose + Django + React. Keep `docker compose up --build` working. Bazel is not required here.
