@@ -12,6 +12,7 @@ docker compose up --build
 | ledger_api | http://localhost:8000/api/ping | Django + DRF |
 | vendor | http://localhost:8080/v1/transactions | Ledgerly (do not edit) |
 | db | localhost:5433 | Postgres 16, user/password/db `ledger` |
+| dynamodb | localhost:8002 | DynamoDB Local for the Agent Database |
 
 On Windows, ask your AI assistant to adapt any command for PowerShell.
 

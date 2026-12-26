@@ -1,0 +1,23 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "agent_job_store",
+    srcs = ["protocol.py"],
+    imports = ["../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//models/agent_job",
+        "//models/agent_job_pointer",
+    ],
+)
+
+py_test(
+    name = "protocol_test",
+    srcs = ["protocol_test.py"],
+    imports = ["../.."],  # keep
+    deps = [
+        "//agents_platform/stores/agent_job_store",
+        "//models/agent_job",
+        "@pip//decoy",
+    ],
+)

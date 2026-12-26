@@ -3,3 +3,4 @@ djangorestframework==3.15.2
 psycopg[binary]==3.2.3
 dependency-injector==4.49.1
 decoy==2.0.2
+boto3==1.35.76

@@ -7,15 +7,22 @@
 manifest:
   modules_mapping:
     asgiref: asgiref
+    boto3: boto3
+    botocore: botocore
+    dateutil: python_dateutil
     decoy: decoy
     dependency_injector: dependency_injector
     django: Django
+    jmespath: jmespath
     psycopg: psycopg
     psycopg_binary: psycopg_binary
     rest_framework: djangorestframework
+    s3transfer: s3transfer
+    six: six
     sqlparse: sqlparse
     tutorial: djangorestframework
     typing_extensions: typing_extensions
+    urllib3: urllib3
   pip_repository:
     name: pip
-integrity: 10b1a827e0ce41a5d56650c5ee7e750a94d18441522e2fd8594d72f0d7b043ad
+integrity: 128a44addfbf79239f67e33b7448d293f692f4fed625a023541773df99b348f5
