@@ -1,0 +1,28 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+py_binary(
+    name = "main",
+    srcs = ["main.py"],
+    imports = ["."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = ["//workers/worker_di"],
+)
+
+py_library(
+    name = "workers",
+    srcs = ["main.py"],
+    imports = ["."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = ["//workers/worker_di"],
+)
+
+py_test(
+    name = "main_test",
+    srcs = ["main_test.py"],
+    imports = ["."],  # keep
+    deps = [
+        "//agents_platform/clients/dynamo_db",
+        "//workers/worker_di",
+        "@pip//decoy",
+    ],
+)

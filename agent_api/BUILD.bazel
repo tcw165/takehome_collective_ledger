@@ -1,0 +1,29 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "agent_api",
+    srcs = ["app.py"],
+    imports = ["."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agent_api/agent_di",
+        "//models/user",
+        "@pip//fastapi",
+    ],
+)
+
+py_test(
+    name = "app_test",
+    srcs = ["app_test.py"],
+    imports = ["."],  # keep
+    deps = [
+        "//agent_api",
+        "//agent_api/agent_di",
+        "//agents_platform/clients/dynamo_db",
+        "//agents_platform/stores/agent_user_store",
+        "//models/user",
+        "@pip//decoy",
+        "@pip//fastapi",
+        "@pip//httpx",  # keep
+    ],
+)

@@ -51,6 +51,38 @@ services:
     depends_on:
       - ledger_api
 
+  agent_api:
+    build:
+      context: .
+      dockerfile: agent_api/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
+      PYTHONPATH: /app:/agents_platform:/models
+    ports:
+      - "8010:8010"
+    volumes:
+      - ./agent_api:/app
+      - ./agents_platform:/agents_platform
+      - ./models:/models
+    depends_on:
+      dynamodb_init:
+        condition: service_completed_successfully
+
+  workers:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
+      PYTHONPATH: /app:/agents_platform:/models
+    volumes:
+      - ./workers:/app
+      - ./agents_platform:/agents_platform
+      - ./models:/models
+    depends_on:
+      dynamodb_init:
+        condition: service_completed_successfully
+
   dynamodb:
     image: amazon/dynamodb-local:latest
     command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
