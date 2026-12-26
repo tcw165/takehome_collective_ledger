@@ -55,6 +55,21 @@ If no browser tools are available, verify through the closest substitute (tests,
 - Never add changes to branches named `dev/wt*`. Always build the first PR on top of stable. `dev/wt*` branches are the worktree pool's default branch placeholder.
 - Always `gt sync` before creating the first PR.
 - Share Graphite PR links after submit.
+- Write every PR description with this boilerplate:
+
+```
+# Why
+...
+
+# Before
+...
+
+# After
+...
+
+# Test
+...
+```
 
 Graphite commands for this repo:
 
