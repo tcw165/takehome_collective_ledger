@@ -82,9 +82,9 @@ services:
       DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
       LEDGER_API_URL: http://ledger_api:8000
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      PYTHONPATH: /app:/agents_platform:/models
+      PYTHONPATH: /src:/agents_platform:/models
     volumes:
-      - ./workers:/app
+      - ./workers:/src/workers
       - ./agents_platform:/agents_platform
       - ./models:/models
     depends_on:

@@ -66,7 +66,7 @@ class WorkerContainer(containers.DeclarativeContainer):
     )
 
 
-def prepare_worker() -> WorkerContainer:
+def prepare_app() -> WorkerContainer:
     """Build the worker container from the environment."""
     container = WorkerContainer()
     container.config.dynamodb_endpoint_url.from_value(
