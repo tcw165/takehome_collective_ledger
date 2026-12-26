@@ -1,0 +1,22 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "messaging_store",
+    srcs = ["protocol.py"],
+    imports = ["../.."],  # keep
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//models/conversation",
+        "//models/message",
+    ],
+)
+
+py_test(
+    name = "protocol_test",
+    srcs = ["protocol_test.py"],
+    imports = ["../.."],  # keep
+    deps = [
+        "//agents_platform/stores/messaging_store",
+        "@pip//decoy",
+    ],
+)

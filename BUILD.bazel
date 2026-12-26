@@ -70,6 +70,22 @@ load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
 # gazelle:resolve py safe_to_spend.safe_to_spend //models/safe_to_spend:safe_to_spend
 # gazelle:resolve py money.money_query.protocol //ledger_api/money/money_query:money_query
 # gazelle:resolve py money.money_query.store.store_money_query //ledger_api/money/money_query/store:store
+# gazelle:resolve py user //models/user:user
+# gazelle:resolve py user.user //models/user:user
+# gazelle:resolve py conversation_status //models/conversation_status:conversation_status
+# gazelle:resolve py conversation_status.conversation_status //models/conversation_status:conversation_status
+# gazelle:resolve py conversation //models/conversation:conversation
+# gazelle:resolve py conversation.conversation //models/conversation:conversation
+# gazelle:resolve py message //models/message:message
+# gazelle:resolve py message.message //models/message:message
+# gazelle:resolve py agent_job //models/agent_job:agent_job
+# gazelle:resolve py agent_job.agent_job //models/agent_job:agent_job
+# gazelle:resolve py agent_job_pointer //models/agent_job_pointer:agent_job_pointer
+# gazelle:resolve py agent_job_pointer.agent_job_pointer //models/agent_job_pointer:agent_job_pointer
+# gazelle:resolve py stores.agent_user_store.protocol //agents_platform/stores/agent_user_store:agent_user_store
+# gazelle:resolve py stores.messaging_store.protocol //agents_platform/stores/messaging_store:messaging_store
+# gazelle:resolve py stores.agent_job_store.protocol //agents_platform/stores/agent_job_store:agent_job_store
+# gazelle:resolve py schema.tables //agents_platform/schema:schema
 
 modules_mapping(
     name = "modules_map",
