@@ -1,6 +1,6 @@
 import unittest
 
-from business_purpose.business_purpose import BusinessPurpose, parse_business_purpose
+from models.business_purpose.business_purpose import BusinessPurpose, parse_business_purpose
 
 
 class BusinessPurposeTest(unittest.TestCase):

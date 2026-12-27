@@ -10,18 +10,18 @@ from django.core.management import call_command
 
 django.setup()
 
-from business_purpose.business_purpose import BusinessPurpose
-from category.category import Category
+from models.business_purpose.business_purpose import BusinessPurpose
+from models.category.category import Category
 from clients.ledger_db.protocol import LedgerDb
-from direction.direction import Direction
+from models.direction.direction import Direction
 from ledger.models import LedgerTransactionRow
-from ledger_transaction.ledger_transaction import LedgerTransaction
+from models.ledger_transaction.ledger_transaction import LedgerTransaction
 from stores.transaction_store.django.django_transaction_store import (
     DjangoTransactionStore,
     provide_django_transaction_store,
 )
 from stores.transaction_store.protocol import TransactionStore
-from transaction_status.transaction_status import TransactionStatus
+from models.transaction_status.transaction_status import TransactionStatus
 
 
 def _row(

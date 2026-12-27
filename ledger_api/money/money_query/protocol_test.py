@@ -3,7 +3,7 @@ import unittest
 from decoy import Decoy
 
 from money.money_query.protocol import MoneyQuery
-from month_summary.month_summary import MonthSummary
+from models.month_summary.month_summary import MonthSummary
 
 
 class MoneyQueryProtocolTest(unittest.TestCase):

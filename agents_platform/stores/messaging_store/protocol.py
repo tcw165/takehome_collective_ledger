@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
-from conversation.conversation import Conversation
-from message.message import Message
+from models.conversation.conversation import Conversation
+from models.message.message import Message
 
 
 @dataclass(frozen=True)

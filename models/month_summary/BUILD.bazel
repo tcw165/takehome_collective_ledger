@@ -17,5 +17,5 @@ py_test(
         "..",
         "../..",
     ],  # keep
-    deps = ["//models/month_summary"],
+    deps = [":month_summary"],
 )

@@ -10,11 +10,11 @@ from django.core.management import call_command
 
 django.setup()
 
-from business_purpose.business_purpose import BusinessPurpose
-from category.category import Category
+from models.business_purpose.business_purpose import BusinessPurpose
+from models.category.category import Category
 from clients.ledger_db.protocol import LedgerDb
 from clients.ledgerly.protocol import LedgerlyClient
-from direction.direction import Direction
+from models.direction.direction import Direction
 from ledger.models import LedgerTransactionRow
 from stores.transaction_store.django.django_transaction_store import (
     DjangoTransactionStore,
@@ -24,7 +24,7 @@ from sync.ledgerly_sync.http.http_ledgerly_sync import (
     provide_http_ledgerly_sync,
 )
 from sync.ledgerly_sync.protocol import LedgerlySync
-from transaction_status.transaction_status import TransactionStatus
+from models.transaction_status.transaction_status import TransactionStatus
 
 
 def _vendor_row(

@@ -2,9 +2,9 @@
 
 from typing import Protocol, runtime_checkable
 
-from agent_job.agent_job import AgentJob
-from conversation.conversation import Conversation
-from message.message import Message
+from models.agent_job.agent_job import AgentJob
+from models.conversation.conversation import Conversation
+from models.message.message import Message
 from stores.messaging_store.protocol import MessagePage
 
 

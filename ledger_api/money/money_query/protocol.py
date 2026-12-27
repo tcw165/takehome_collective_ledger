@@ -6,10 +6,10 @@ views. Implementations live in child modules and depend on this protocol.
 
 from typing import Protocol, runtime_checkable
 
-from account_month.account_month import AccountMonth
-from month_summary.month_summary import MonthSummary
-from repeat_series.repeat_series import RepeatSeries
-from safe_to_spend.safe_to_spend import SafeToSpend
+from models.account_month.account_month import AccountMonth
+from models.month_summary.month_summary import MonthSummary
+from models.repeat_series.repeat_series import RepeatSeries
+from models.safe_to_spend.safe_to_spend import SafeToSpend
 
 
 @runtime_checkable

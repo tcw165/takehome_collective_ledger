@@ -6,13 +6,13 @@ from rest_framework.decorators import api_view
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from business_purpose.business_purpose import parse_business_purpose
-from category.category import parse_category
+from models.business_purpose.business_purpose import parse_business_purpose
+from models.category.category import parse_category
 from di.deps import get_app_container
-from ledger_transaction.ledger_transaction import parse_ledgerly_transaction
-from month_summary.month_summary import parse_month
-from transaction_page.transaction_page import DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT
-from transaction_status.transaction_status import parse_transaction_status
+from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
+from models.month_summary.month_summary import parse_month
+from models.transaction_page.transaction_page import DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT
+from models.transaction_status.transaction_status import parse_transaction_status
 
 
 @api_view(["GET"])

@@ -17,5 +17,5 @@ py_test(
         "..",
         "../..",
     ],  # keep
-    deps = ["//models/transaction_cursor"],
+    deps = [":transaction_cursor"],
 )

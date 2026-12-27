@@ -5,10 +5,10 @@ from datetime import datetime, timezone
 from typing import override
 
 from clients.ledgerly.protocol import LedgerlyClient
-from ledger_transaction.ledger_transaction import parse_ledgerly_transaction
+from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
 from stores.transaction_store.protocol import TransactionStore
 from sync.ledgerly_sync.protocol import LedgerlySync
-from transaction_page.transaction_page import MAX_PAGE_LIMIT
+from models.transaction_page.transaction_page import MAX_PAGE_LIMIT
 
 
 class HttpLedgerlySync(LedgerlySync):

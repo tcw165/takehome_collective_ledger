@@ -3,7 +3,7 @@
 from typing import Any, override
 
 from stores.agent_user_store.protocol import AgentUserStore
-from user.user import User
+from models.user.user import User
 
 
 class DdbAgentUserStore(AgentUserStore):

@@ -2,8 +2,8 @@
 
 from typing import Protocol, runtime_checkable
 
-from agent_job.agent_job import AgentJob
-from agent_job_pointer.agent_job_pointer import AgentJobPointer
+from models.agent_job.agent_job import AgentJob
+from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
 
 
 @runtime_checkable

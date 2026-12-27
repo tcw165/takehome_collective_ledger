@@ -4,7 +4,7 @@ from datetime import timezone
 from typing import override
 
 from clients.ledger_db.protocol import LedgerDb
-from ledger_user.ledger_user import SEEDED_USER_ID, LedgerUser
+from models.ledger_user.ledger_user import SEEDED_USER_ID, LedgerUser
 from stores.user_store.protocol import UserStore
 
 

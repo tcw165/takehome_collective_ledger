@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from transaction_cursor.transaction_cursor import (
+from models.transaction_cursor.transaction_cursor import (
     decode_transaction_cursor,
     encode_transaction_cursor,
 )

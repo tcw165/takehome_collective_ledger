@@ -2,7 +2,7 @@
 
 from typing import Protocol, runtime_checkable
 
-from ledger_account.ledger_account import LedgerAccount
+from models.ledger_account.ledger_account import LedgerAccount
 
 
 @runtime_checkable

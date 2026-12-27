@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from account_kind.account_kind import AccountKind
+from models.account_kind.account_kind import AccountKind
 
 
 SEEDED_CHECKING_ACCOUNT_ID = "acc_checking"

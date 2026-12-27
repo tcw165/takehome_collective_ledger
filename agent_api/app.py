@@ -7,10 +7,10 @@ from pydantic import BaseModel, Field
 
 from agent_api.di.container import AppContainer, prepare_app
 from agent_api.di.deps import AppContainerDep, get_app_container
-from agent_job.agent_job import AgentJob
-from conversation.conversation import Conversation
-from message.message import Message
-from user.user import User
+from models.agent_job.agent_job import AgentJob
+from models.conversation.conversation import Conversation
+from models.message.message import Message
+from models.user.user import User
 
 
 class CreateConversationBody(BaseModel):

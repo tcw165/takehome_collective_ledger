@@ -19,7 +19,7 @@ py_test(
         "../..",
     ],  # keep
     deps = [
-        "//models/conversation",
+        ":conversation",
         "//models/conversation_status",
     ],
 )

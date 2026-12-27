@@ -2,7 +2,7 @@
 
 from typing import Protocol, runtime_checkable
 
-from user.user import User
+from models.user.user import User
 
 
 @runtime_checkable

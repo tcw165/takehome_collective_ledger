@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from ledger_transaction.ledger_transaction import LedgerTransaction
+from models.ledger_transaction.ledger_transaction import LedgerTransaction
 
 
 DEFAULT_PAGE_LIMIT = 50

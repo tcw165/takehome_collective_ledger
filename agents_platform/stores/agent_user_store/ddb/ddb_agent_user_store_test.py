@@ -5,7 +5,7 @@ from decoy import Decoy
 
 from stores.agent_user_store.ddb.ddb_agent_user_store import DdbAgentUserStore
 from stores.agent_user_store.protocol import AgentUserStore
-from user.user import User
+from models.user.user import User
 
 
 class _Table:

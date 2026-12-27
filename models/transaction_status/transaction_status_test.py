@@ -1,6 +1,6 @@
 import unittest
 
-from transaction_status.transaction_status import (
+from models.transaction_status.transaction_status import (
     TransactionStatus,
     parse_transaction_status,
 )

@@ -1,6 +1,6 @@
 import unittest
 
-from category.category import Category, parse_category
+from models.category.category import Category, parse_category
 
 
 class CategoryTest(unittest.TestCase):
