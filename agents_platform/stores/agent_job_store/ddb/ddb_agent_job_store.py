@@ -4,7 +4,7 @@ from typing import Any, override
 
 from models.agent_job.agent_job import AgentJob
 from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
-from stores.agent_job_store.protocol import AgentJobStore
+from agents_platform.stores.agent_job_store.protocol import AgentJobStore
 
 
 class DdbAgentJobStore(AgentJobStore):

@@ -1,7 +1,7 @@
 import unittest
 
-from agent_runner.protocol import AgentRunner
-from agents.in_code.dummy.agent import DummyAgent, provide_dummy_agent
+from agents_platform.agent_runner.protocol import AgentRunner
+from agents_platform.agents.in_code.dummy.agent import DummyAgent, provide_dummy_agent
 
 
 class DummyAgentTest(unittest.TestCase):

@@ -13,7 +13,7 @@ py_test(
     srcs = ["agent_test.py"],
     imports = ["../../../.."],  # keep
     deps = [
+        ":dummy",
         "//agents_platform/agent_runner",
-        "//agents_platform/agents/in_code/dummy",
     ],
 )

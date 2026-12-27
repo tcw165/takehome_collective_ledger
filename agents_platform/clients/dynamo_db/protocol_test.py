@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from clients.dynamo_db.protocol import DynamoDb
+from agents_platform.clients.dynamo_db.protocol import DynamoDb
 
 
 class DynamoDbProtocolTest(unittest.TestCase):

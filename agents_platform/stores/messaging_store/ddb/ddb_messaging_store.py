@@ -4,7 +4,7 @@ from typing import Any, override
 
 from models.conversation.conversation import Conversation
 from models.message.message import Message
-from stores.messaging_store.protocol import MessagePage, MessagingStore
+from agents_platform.stores.messaging_store.protocol import MessagePage, MessagingStore
 
 
 class DdbMessagingStore(MessagingStore):

@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from clients.ledger_api.protocol import LedgerApi
+from agents_platform.clients.ledger_api.protocol import LedgerApi
 
 
 class LedgerApiProtocolTest(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 from typing import Any, override
 
-from stores.agent_user_store.protocol import AgentUserStore
+from agents_platform.stores.agent_user_store.protocol import AgentUserStore
 from models.user.user import User
 
 

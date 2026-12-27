@@ -24,7 +24,7 @@ py_test(
         "../..",
     ],  # keep
     deps = [
-        "//agents_platform/chat_manager",
+        ":chat_manager",
         "@pip//decoy",
     ],
 )

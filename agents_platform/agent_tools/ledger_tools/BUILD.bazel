@@ -19,7 +19,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//agents_platform/agent_tools/ledger_tools",
+        ":ledger_tools",
         "//agents_platform/clients/ledger_api",
         "@pip//decoy",
     ],

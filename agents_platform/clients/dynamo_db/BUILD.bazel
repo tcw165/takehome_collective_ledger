@@ -18,7 +18,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//agents_platform/clients/dynamo_db",
+        ":dynamo_db",
         "@pip//decoy",
     ],
 )

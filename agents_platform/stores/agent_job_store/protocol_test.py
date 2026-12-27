@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from decoy import Decoy
 
 from models.agent_job.agent_job import AgentJob, AgentJobStatus
-from stores.agent_job_store.protocol import AgentJobStore
+from agents_platform.stores.agent_job_store.protocol import AgentJobStore
 
 
 class AgentJobStoreProtocolTest(unittest.TestCase):

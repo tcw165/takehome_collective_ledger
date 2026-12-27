@@ -4,7 +4,7 @@ from typing import Any, override
 
 import boto3
 
-from clients.dynamo_db.protocol import DynamoDb
+from agents_platform.clients.dynamo_db.protocol import DynamoDb
 
 
 class BotoDynamoDb(DynamoDb):

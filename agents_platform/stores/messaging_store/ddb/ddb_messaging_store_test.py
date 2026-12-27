@@ -5,8 +5,8 @@ from decoy import Decoy
 
 from models.conversation.conversation import Conversation
 from models.conversation_status.conversation_status import ConversationStatus
-from stores.messaging_store.ddb.ddb_messaging_store import DdbMessagingStore
-from stores.messaging_store.protocol import MessagingStore
+from agents_platform.stores.messaging_store.ddb.ddb_messaging_store import DdbMessagingStore
+from agents_platform.stores.messaging_store.protocol import MessagingStore
 
 
 class _Table:

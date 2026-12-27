@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from chat_manager.protocol import ChatManager
+from agents_platform.chat_manager.protocol import ChatManager
 
 
 class ChatManagerProtocolTest(unittest.TestCase):

@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from stores.messaging_store.protocol import MessagePage, MessagingStore
+from agents_platform.stores.messaging_store.protocol import MessagePage, MessagingStore
 
 
 class MessagingStoreProtocolTest(unittest.TestCase):

@@ -5,9 +5,9 @@ import re
 from pathlib import Path
 from typing import override
 
-from agent_runner.protocol import AgentRunner
-from agent_tools.ledger_tools.ledger_tools import LedgerTools
-from clients.openai.protocol import OpenAiChat
+from agents_platform.agent_runner.protocol import AgentRunner
+from agents_platform.agent_tools.ledger_tools.ledger_tools import LedgerTools
+from agents_platform.clients.openai.protocol import OpenAiChat
 
 _CATEGORIES = ("meals", "income", "software", "travel")
 _TXN_ID = re.compile(r"txn_\d+")

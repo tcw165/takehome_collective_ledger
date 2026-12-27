@@ -19,9 +19,9 @@ py_test(
     data = ["//agents_platform/agents/in_code/money_guide/prompts:money_guide.md"],  # keep
     imports = ["../../../.."],  # keep
     deps = [
+        ":money_guide",
         "//agents_platform/agent_runner",
         "//agents_platform/agent_tools/ledger_tools",
-        "//agents_platform/agents/in_code/money_guide",
         "//agents_platform/clients/ledger_api",
         "//agents_platform/clients/openai",
         "@pip//decoy",

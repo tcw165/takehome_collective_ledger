@@ -2,8 +2,8 @@ import unittest
 
 from decoy import Decoy
 
-from chat_manager.protocol import ChatManager
-from clients.dynamo_db.protocol import DynamoDb
+from agents_platform.chat_manager.protocol import ChatManager
+from agents_platform.clients.dynamo_db.protocol import DynamoDb
 from workers.di.container import WorkerContainer, prepare_app
 from workers.main import run_once
 

@@ -22,8 +22,8 @@ py_test(
         "../../../..",
     ],  # keep
     deps = [
+        ":ddb",
         "//agents_platform/stores/agent_user_store",
-        "//agents_platform/stores/agent_user_store/ddb",
         "//models/user",
         "@pip//decoy",
     ],

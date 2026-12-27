@@ -23,8 +23,8 @@ py_test(
         "../../../..",
     ],  # keep
     deps = [
+        ":ddb",
         "//agents_platform/stores/messaging_store",
-        "//agents_platform/stores/messaging_store/ddb",
         "//models/conversation",
         "//models/conversation_status",
         "@pip//decoy",
