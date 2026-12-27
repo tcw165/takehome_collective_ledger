@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 from typing import override
 
-from clients.ledgerly.protocol import LedgerlyClient
+from ledger_api.clients.ledgerly.protocol import LedgerlyClient
 
 
 class HttpLedgerly(LedgerlyClient):

@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from money.money_query.protocol import MoneyQuery
+from ledger_api.money.money_query.protocol import MoneyQuery
 from models.month_summary.month_summary import MonthSummary
 
 

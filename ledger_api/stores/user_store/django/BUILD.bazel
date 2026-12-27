@@ -24,12 +24,12 @@ py_test(
         "../../../..",
     ],  # keep
     deps = [
+        ":django",
         "//ledger_api/clients/ledger_db",
         "//ledger_api/config",  # keep
         "//ledger_api/ledger",  # keep
         "//ledger_api/ledger/migrations",  # keep
         "//ledger_api/stores/user_store",
-        "//ledger_api/stores/user_store/django",
         "//models/ledger_user",
         "@pip//decoy",
         "@pip//django",

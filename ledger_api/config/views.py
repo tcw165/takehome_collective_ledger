@@ -8,7 +8,7 @@ from rest_framework.response import Response
 
 from models.business_purpose.business_purpose import parse_business_purpose
 from models.category.category import parse_category
-from di.deps import get_app_container
+from ledger_api.di.deps import get_app_container
 from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
 from models.month_summary.month_summary import parse_month
 from models.transaction_page.transaction_page import DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT

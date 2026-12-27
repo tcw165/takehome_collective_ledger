@@ -1,7 +1,7 @@
 import os
 import unittest
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings_sqlite"
+os.environ["DJANGO_SETTINGS_MODULE"] = "ledger_api.config.settings_sqlite"
 
 import django
 from django.core.management import call_command

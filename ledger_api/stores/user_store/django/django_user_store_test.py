@@ -1,7 +1,7 @@
 import os
 import unittest
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings_sqlite"
+os.environ["DJANGO_SETTINGS_MODULE"] = "ledger_api.config.settings_sqlite"
 
 import django
 from decoy import Decoy
@@ -9,10 +9,10 @@ from django.core.management import call_command
 
 django.setup()
 
-from clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledger_db.protocol import LedgerDb
 from models.ledger_user.ledger_user import SEEDED_USER_ID
-from stores.user_store.django.django_user_store import DjangoUserStore
-from stores.user_store.protocol import UserStore
+from ledger_api.stores.user_store.django.django_user_store import DjangoUserStore
+from ledger_api.stores.user_store.protocol import UserStore
 
 
 class DjangoUserStoreTest(unittest.TestCase):

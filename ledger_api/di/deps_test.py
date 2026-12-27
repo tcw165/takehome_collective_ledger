@@ -1,7 +1,7 @@
 import unittest
 
-from di.container import AppContainer
-from di.deps import (
+from ledger_api.di.container import AppContainer
+from ledger_api.di.deps import (
     bind_app_container,
     get_app_container,
     reset_app_container_for_tests,

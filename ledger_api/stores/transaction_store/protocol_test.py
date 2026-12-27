@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from stores.transaction_store.protocol import TransactionStore
+from ledger_api.stores.transaction_store.protocol import TransactionStore
 from models.transaction_page.transaction_page import TransactionPage
 
 

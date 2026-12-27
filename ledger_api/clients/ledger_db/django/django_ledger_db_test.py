@@ -1,15 +1,15 @@
 import os
 import unittest
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ledger_api.config.settings")
 
 import django
 from decoy import Decoy
 
 django.setup()
 
-from clients.ledger_db.django.django_ledger_db import DjangoLedgerDb, provide_django_ledger_db
-from clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledger_db.django.django_ledger_db import DjangoLedgerDb, provide_django_ledger_db
+from ledger_api.clients.ledger_db.protocol import LedgerDb
 
 
 class DjangoLedgerDbTest(unittest.TestCase):

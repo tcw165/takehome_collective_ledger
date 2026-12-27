@@ -26,7 +26,7 @@ services:
       dockerfile: ledger_api/Dockerfile
     environment:
       VENDOR_URL: http://vendor:8080
-      MODELS_DIR: /models
+      MODELS_DIR: /src/models
       PYTHONPATH: /src:/app:/models
     ports:
       - "8000:8000"

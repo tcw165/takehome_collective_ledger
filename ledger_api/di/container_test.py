@@ -1,22 +1,22 @@
 import os
 import unittest
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ledger_api.config.settings")
 
 import django
 
 django.setup()
 
-from di.container import prepare_app
-from di.deps import (
+from ledger_api.di.container import prepare_app
+from ledger_api.di.deps import (
     bind_app_container,
     get_app_container,
     reset_app_container_for_tests,
 )
-from clients.ledger_db.protocol import LedgerDb
-from clients.ledgerly.protocol import LedgerlyClient
-from money.money_query.protocol import MoneyQuery
-from sync.ledgerly_sync.protocol import LedgerlySync
+from ledger_api.clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledgerly.protocol import LedgerlyClient
+from ledger_api.money.money_query.protocol import MoneyQuery
+from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
 
 
 class ContainerTest(unittest.TestCase):

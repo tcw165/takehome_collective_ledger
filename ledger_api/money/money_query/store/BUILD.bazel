@@ -32,8 +32,8 @@ py_test(
         "../../../..",
     ],  # keep
     deps = [
+        ":store",
         "//ledger_api/money/money_query",
-        "//ledger_api/money/money_query/store",
         "//ledger_api/stores/account_store",
         "//ledger_api/stores/transaction_store",
         "//models/account_kind",

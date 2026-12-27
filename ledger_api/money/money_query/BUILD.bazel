@@ -24,7 +24,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//ledger_api/money/money_query",
+        ":money_query",
         "//models/month_summary",
         "@pip//decoy",
     ],

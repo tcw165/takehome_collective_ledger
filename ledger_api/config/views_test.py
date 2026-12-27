@@ -2,7 +2,7 @@ import os
 import unittest
 from datetime import date, datetime, timezone
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ledger_api.config.settings")
 
 import django
 from decoy import Decoy
@@ -13,10 +13,10 @@ django.setup()
 
 from models.business_purpose.business_purpose import BusinessPurpose
 from models.category.category import Category
-from clients.ledger_db.protocol import LedgerDb
-from clients.ledgerly.protocol import LedgerlyClient
-from di.container import prepare_app
-from di.deps import (
+from ledger_api.clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledgerly.protocol import LedgerlyClient
+from ledger_api.di.container import prepare_app
+from ledger_api.di.deps import (
     bind_app_container,
     get_app_container,
     reset_app_container_for_tests,
@@ -24,11 +24,11 @@ from di.deps import (
 from models.direction.direction import Direction
 from models.ledger_transaction.ledger_transaction import LedgerTransaction
 from models.ledger_user.ledger_user import LedgerUser
-from money.money_query.protocol import MoneyQuery
+from ledger_api.money.money_query.protocol import MoneyQuery
 from models.month_summary.month_summary import CategorySpend, MonthSummary
-from stores.transaction_store.protocol import TransactionStore
-from stores.user_store.protocol import UserStore
-from sync.ledgerly_sync.protocol import LedgerlySync
+from ledger_api.stores.transaction_store.protocol import TransactionStore
+from ledger_api.stores.user_store.protocol import UserStore
+from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
 from models.transaction_page.transaction_page import TransactionPage
 from models.transaction_status.transaction_status import TransactionStatus
 

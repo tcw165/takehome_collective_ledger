@@ -30,7 +30,7 @@ py_test(
         "..",
         "../..",
     ],  # keep
-    deps = ["//ledger_api/di"],
+    deps = [":di"],
 )
 
 py_test(
@@ -41,10 +41,10 @@ py_test(
         "../..",
     ],  # keep
     deps = [
+        ":di",
         "//ledger_api/clients/ledger_db",
         "//ledger_api/clients/ledgerly",
         "//ledger_api/config",  # keep
-        "//ledger_api/di",
         "//ledger_api/money/money_query",
         "//ledger_api/sync/ledgerly_sync",
         "@pip//django",

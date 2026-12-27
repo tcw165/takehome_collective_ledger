@@ -3,9 +3,9 @@
 from typing import override
 
 from models.account_kind.account_kind import parse_account_kind
-from clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledger_db.protocol import LedgerDb
 from models.ledger_account.ledger_account import LedgerAccount
-from stores.account_store.protocol import AccountStore
+from ledger_api.stores.account_store.protocol import AccountStore
 
 
 class DjangoAccountStore(AccountStore):
@@ -24,7 +24,7 @@ class DjangoAccountStore(AccountStore):
         *,
         user_id: str,
     ) -> list[LedgerAccount]:
-        from ledger.models import LedgerAccountRow
+        from ledger_api.ledger.models import LedgerAccountRow
 
         rows = LedgerAccountRow.objects.filter(user_id=user_id).order_by("account_id")
         return [_to_model(row) for row in rows]
@@ -35,7 +35,7 @@ class DjangoAccountStore(AccountStore):
         *,
         account_id: str,
     ) -> LedgerAccount | None:
-        from ledger.models import LedgerAccountRow
+        from ledger_api.ledger.models import LedgerAccountRow
 
         found = LedgerAccountRow.objects.filter(account_id=account_id).first()
         if found is None:

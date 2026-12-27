@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from sync.ledgerly_sync.protocol import LedgerlySync
+from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
 
 
 class LedgerlySyncProtocolTest(unittest.TestCase):

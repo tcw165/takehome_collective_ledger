@@ -1,6 +1,6 @@
 from django.urls import path
 
-from config import views
+from ledger_api.config import views
 
 urlpatterns = [
     path("api/ping", views.ping),

@@ -19,7 +19,7 @@ py_test(
         "../../../..",
     ],  # keep
     deps = [
+        ":http",
         "//ledger_api/clients/ledgerly",
-        "//ledger_api/clients/ledgerly/http",
     ],
 )

@@ -4,10 +4,10 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from typing import override
 
-from clients.ledgerly.protocol import LedgerlyClient
+from ledger_api.clients.ledgerly.protocol import LedgerlyClient
 from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
-from stores.transaction_store.protocol import TransactionStore
-from sync.ledgerly_sync.protocol import LedgerlySync
+from ledger_api.stores.transaction_store.protocol import TransactionStore
+from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
 from models.transaction_page.transaction_page import MAX_PAGE_LIMIT
 
 

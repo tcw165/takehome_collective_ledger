@@ -4,15 +4,15 @@ import os
 
 from dependency_injector import containers, providers
 
-from clients.ledger_db.django.django_ledger_db import provide_django_ledger_db
-from clients.ledgerly.http.http_ledgerly import provide_http_ledgerly
-from stores.account_store.django.django_account_store import provide_django_account_store
-from stores.transaction_store.django.django_transaction_store import (
+from ledger_api.clients.ledger_db.django.django_ledger_db import provide_django_ledger_db
+from ledger_api.clients.ledgerly.http.http_ledgerly import provide_http_ledgerly
+from ledger_api.stores.account_store.django.django_account_store import provide_django_account_store
+from ledger_api.stores.transaction_store.django.django_transaction_store import (
     provide_django_transaction_store,
 )
-from money.money_query.store.store_money_query import provide_store_money_query
-from stores.user_store.django.django_user_store import provide_django_user_store
-from sync.ledgerly_sync.http.http_ledgerly_sync import provide_http_ledgerly_sync
+from ledger_api.money.money_query.store.store_money_query import provide_store_money_query
+from ledger_api.stores.user_store.django.django_user_store import provide_django_user_store
+from ledger_api.sync.ledgerly_sync.http.http_ledgerly_sync import provide_http_ledgerly_sync
 
 
 class AppContainer(containers.DeclarativeContainer):

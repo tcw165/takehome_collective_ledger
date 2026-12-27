@@ -4,8 +4,8 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from clients.ledgerly.http.http_ledgerly import HttpLedgerly, provide_http_ledgerly
-from clients.ledgerly.protocol import LedgerlyClient
+from ledger_api.clients.ledgerly.http.http_ledgerly import HttpLedgerly, provide_http_ledgerly
+from ledger_api.clients.ledgerly.protocol import LedgerlyClient
 
 
 _ROWS = {
