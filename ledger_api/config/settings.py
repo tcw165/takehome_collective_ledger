@@ -4,12 +4,8 @@ import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-REPO_ROOT = BASE_DIR.parent if BASE_DIR.name == "ledger_api" else Path("/src")
+REPO_ROOT = BASE_DIR.parent
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", str(REPO_ROOT / "models")))
-if str(MODELS_DIR) not in sys.path:
-    sys.path.insert(0, str(MODELS_DIR))
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 

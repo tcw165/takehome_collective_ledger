@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "store",
     srcs = ["store_money_query.py"],
-    imports = [
-        "../../..",
-        "../../../..",
-    ],  # keep
+    imports = ["../../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/money/money_query",
@@ -27,10 +24,7 @@ py_library(
 py_test(
     name = "store_money_query_test",
     srcs = ["store_money_query_test.py"],
-    imports = [
-        "../../..",
-        "../../../..",
-    ],  # keep
+    imports = ["../../../.."],
     deps = [
         ":store",
         "//ledger_api/money/money_query",

@@ -3,20 +3,14 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "schema",
     srcs = ["tables.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
 )
 
 py_test(
     name = "tables_test",
     srcs = ["tables_test.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     deps = [
         ":schema",
         "@pip//boto3",

@@ -18,7 +18,7 @@ docker compose up --build
 
 On Windows, ask your AI assistant to adapt any command for PowerShell.
 
-Run Django commands: `docker compose exec ledger_api python manage.py <command>`.
+Run Django commands: `docker compose exec ledger_api python ledger_api/manage.py <command>`.
 
 Bazel:
 

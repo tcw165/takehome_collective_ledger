@@ -4,7 +4,7 @@ py_library(
     name = "money_guide",
     srcs = ["agent.py"],
     data = ["//agents_platform/agents/in_code/money_guide/prompts:money_guide.md"],  # keep
-    imports = ["../../../.."],  # keep
+    imports = ["../../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//agents_platform/agent_runner",
@@ -17,7 +17,7 @@ py_test(
     name = "agent_test",
     srcs = ["agent_test.py"],
     data = ["//agents_platform/agents/in_code/money_guide/prompts:money_guide.md"],  # keep
-    imports = ["../../../.."],  # keep
+    imports = ["../../../.."],
     deps = [
         ":money_guide",
         "//agents_platform/agent_runner",

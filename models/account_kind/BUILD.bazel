@@ -3,19 +3,13 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "account_kind",
     srcs = ["account_kind.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
 )
 
 py_test(
     name = "account_kind_test",
     srcs = ["account_kind_test.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     deps = [":account_kind"],
 )

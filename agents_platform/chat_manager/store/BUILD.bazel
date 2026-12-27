@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "store",
     srcs = ["store_chat_manager.py"],
-    imports = [
-        "../..",
-        "../../..",
-    ],  # keep
+    imports = ["../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//agents_platform/agent_runner",
@@ -24,10 +21,7 @@ py_library(
 py_test(
     name = "store_chat_manager_test",
     srcs = ["store_chat_manager_test.py"],
-    imports = [
-        "../..",
-        "../../..",
-    ],  # keep
+    imports = ["../../.."],
     deps = [
         ":store",
         "//agents_platform/agent_runner",

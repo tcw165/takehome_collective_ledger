@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 py_library(
     name = "manage_lib",
     srcs = ["manage.py"],
-    imports = [
-        ".",
-        "..",
-    ],  # keep
+    imports = [".."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/config",  # keep
