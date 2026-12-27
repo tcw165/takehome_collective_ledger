@@ -6,7 +6,7 @@ py_library(
         "container.py",
         "deps.py",
     ],
-    imports = ["../.."],
+    imports = ["../.."],  # keep
     visibility = ["//:__subpackages__"],
     deps = [
         "//agents_platform/agent_tools/ledger_tools",

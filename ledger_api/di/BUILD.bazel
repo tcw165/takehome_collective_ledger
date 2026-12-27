@@ -6,7 +6,10 @@ py_library(
         "container.py",
         "deps.py",
     ],
-    imports = [".."],
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/clients/ledger_db/django",
@@ -23,14 +26,20 @@ py_library(
 py_test(
     name = "deps_test",
     srcs = ["deps_test.py"],
-    imports = [".."],
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     deps = ["//ledger_api/di"],
 )
 
 py_test(
     name = "container_test",
     srcs = ["container_test.py"],
-    imports = [".."],
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     deps = [
         "//ledger_api/clients/ledger_db",
         "//ledger_api/clients/ledgerly",

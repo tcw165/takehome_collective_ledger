@@ -6,7 +6,10 @@ py_library(
         "0001_initial.py",
         "0002_seed_user_and_accounts.py",
     ],
-    imports = ["../.."],
+    imports = [
+        "../..",
+        "../../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = ["@pip//django"],
 )

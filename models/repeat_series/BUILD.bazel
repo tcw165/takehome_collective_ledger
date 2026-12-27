@@ -3,6 +3,9 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "repeat_series",
     srcs = ["repeat_series.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
 )

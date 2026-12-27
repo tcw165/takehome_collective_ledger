@@ -3,7 +3,10 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "django",
     srcs = ["django_account_store.py"],
-    imports = ["../../.."],  # keep
+    imports = [
+        "../../..",
+        "../../../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/clients/ledger_db",
@@ -17,7 +20,10 @@ py_library(
 py_test(
     name = "django_account_store_test",
     srcs = ["django_account_store_test.py"],
-    imports = ["../../.."],  # keep
+    imports = [
+        "../../..",
+        "../../../..",
+    ],  # keep
     deps = [
         "//ledger_api/clients/ledger_db",
         "//ledger_api/config",  # keep

@@ -3,7 +3,10 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "http",
     srcs = ["http_openai.py"],
-    imports = ["../../.."],  # keep
+    imports = [
+        "../../..",
+        "../../../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = ["//agents_platform/clients/openai"],
 )
