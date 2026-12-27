@@ -3,7 +3,10 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "ddb",
     srcs = ["ddb_agent_job_store.py"],
-    imports = ["../../.."],  # keep
+    imports = [
+        "../../..",
+        "../../../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = [
         "//agents_platform/stores/agent_job_store",
@@ -15,7 +18,10 @@ py_library(
 py_test(
     name = "ddb_agent_job_store_test",
     srcs = ["ddb_agent_job_store_test.py"],
-    imports = ["../../.."],  # keep
+    imports = [
+        "../../..",
+        "../../../..",
+    ],  # keep
     deps = [
         "//agents_platform/stores/agent_job_store",
         "//agents_platform/stores/agent_job_store/ddb",

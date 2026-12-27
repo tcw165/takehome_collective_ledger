@@ -3,6 +3,9 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "ledger_user",
     srcs = ["ledger_user.py"],
-    imports = [".."],
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
 )

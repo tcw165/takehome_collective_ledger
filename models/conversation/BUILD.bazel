@@ -3,7 +3,10 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "conversation",
     srcs = ["conversation.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = ["//models/conversation_status"],
 )
@@ -11,7 +14,10 @@ py_library(
 py_test(
     name = "conversation_test",
     srcs = ["conversation_test.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     deps = [
         "//models/conversation",
         "//models/conversation_status",

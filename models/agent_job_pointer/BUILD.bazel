@@ -3,13 +3,19 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "agent_job_pointer",
     srcs = ["agent_job_pointer.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
 )
 
 py_test(
     name = "agent_job_pointer_test",
     srcs = ["agent_job_pointer_test.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     deps = ["//models/agent_job_pointer"],
 )

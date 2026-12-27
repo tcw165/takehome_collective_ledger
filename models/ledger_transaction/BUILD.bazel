@@ -3,7 +3,10 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "ledger_transaction",
     srcs = ["ledger_transaction.py"],
-    imports = [".."],
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
     deps = [
         "//models/business_purpose",
@@ -16,7 +19,10 @@ py_library(
 py_test(
     name = "ledger_transaction_test",
     srcs = ["ledger_transaction_test.py"],
-    imports = [".."],
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     deps = [
         "//models/business_purpose",
         "//models/category",

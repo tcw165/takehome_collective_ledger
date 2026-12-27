@@ -3,14 +3,20 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "dynamo_db",
     srcs = ["protocol.py"],
-    imports = ["../.."],  # keep
+    imports = [
+        "../..",
+        "../../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
 )
 
 py_test(
     name = "protocol_test",
     srcs = ["protocol_test.py"],
-    imports = ["../.."],  # keep
+    imports = [
+        "../..",
+        "../../..",
+    ],  # keep
     deps = [
         "//agents_platform/clients/dynamo_db",
         "@pip//decoy",

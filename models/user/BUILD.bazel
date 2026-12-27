@@ -3,13 +3,19 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "user",
     srcs = ["user.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     visibility = ["//:__subpackages__"],
 )
 
 py_test(
     name = "user_test",
     srcs = ["user_test.py"],
-    imports = [".."],  # keep
+    imports = [
+        "..",
+        "../..",
+    ],  # keep
     deps = ["//models/user"],
 )

@@ -27,12 +27,14 @@ services:
     environment:
       VENDOR_URL: http://vendor:8080
       MODELS_DIR: /models
-      PYTHONPATH: /app:/models
+      PYTHONPATH: /src:/app:/models
     ports:
       - "8000:8000"
     volumes:
       - ./ledger_api:/app
+      - ./ledger_api:/src/ledger_api
       - ./models:/models
+      - ./models:/src/models
     depends_on:
       db:
         condition: service_healthy
@@ -67,7 +69,9 @@ services:
     volumes:
       - ./agent_api:/src/agent_api
       - ./agents_platform:/agents_platform
+      - ./agents_platform:/src/agents_platform
       - ./models:/models
+      - ./models:/src/models
     depends_on:
       dynamodb_init:
         condition: service_completed_successfully
@@ -86,7 +90,9 @@ services:
     volumes:
       - ./workers:/src/workers
       - ./agents_platform:/agents_platform
+      - ./agents_platform:/src/agents_platform
       - ./models:/models
+      - ./models:/src/models
     depends_on:
       dynamodb_init:
         condition: service_completed_successfully

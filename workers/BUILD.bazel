@@ -3,7 +3,7 @@ load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
 py_library(
     name = "workers",
     srcs = ["main.py"],
-    imports = [".."],
+    imports = [".."],  # keep
     visibility = ["//:__subpackages__"],
     deps = ["//workers/di"],
 )
@@ -11,7 +11,7 @@ py_library(
 py_test(
     name = "main_test",
     srcs = ["main_test.py"],
-    imports = [".."],
+    imports = [".."],  # keep
     deps = [
         ":workers",
         "//agents_platform/chat_manager",
