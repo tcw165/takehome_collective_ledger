@@ -2,9 +2,9 @@
 
 from typing import override
 
-from account_kind.account_kind import parse_account_kind
+from models.account_kind.account_kind import parse_account_kind
 from clients.ledger_db.protocol import LedgerDb
-from ledger_account.ledger_account import LedgerAccount
+from models.ledger_account.ledger_account import LedgerAccount
 from stores.account_store.protocol import AccountStore
 
 

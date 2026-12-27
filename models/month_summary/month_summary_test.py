@@ -1,6 +1,6 @@
 import unittest
 
-from month_summary.month_summary import CategorySpend, MonthSummary
+from models.month_summary.month_summary import CategorySpend, MonthSummary
 
 
 class MonthSummaryTest(unittest.TestCase):

@@ -7,11 +7,11 @@ modules and depend on this protocol.
 from datetime import date
 from typing import Protocol, runtime_checkable
 
-from business_purpose.business_purpose import BusinessPurpose
-from category.category import Category
-from ledger_transaction.ledger_transaction import LedgerTransaction
-from transaction_page.transaction_page import TransactionPage
-from transaction_status.transaction_status import TransactionStatus
+from models.business_purpose.business_purpose import BusinessPurpose
+from models.category.category import Category
+from models.ledger_transaction.ledger_transaction import LedgerTransaction
+from models.transaction_page.transaction_page import TransactionPage
+from models.transaction_status.transaction_status import TransactionStatus
 
 
 @runtime_checkable

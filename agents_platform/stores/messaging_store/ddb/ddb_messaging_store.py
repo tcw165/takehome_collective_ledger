@@ -2,8 +2,8 @@
 
 from typing import Any, override
 
-from conversation.conversation import Conversation
-from message.message import Message
+from models.conversation.conversation import Conversation
+from models.message.message import Message
 from stores.messaging_store.protocol import MessagePage, MessagingStore
 
 

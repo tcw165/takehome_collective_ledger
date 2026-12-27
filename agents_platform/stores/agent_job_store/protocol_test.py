@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from decoy import Decoy
 
-from agent_job.agent_job import AgentJob, AgentJobStatus
+from models.agent_job.agent_job import AgentJob, AgentJobStatus
 from stores.agent_job_store.protocol import AgentJobStore
 
 

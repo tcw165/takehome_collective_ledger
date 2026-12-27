@@ -1,6 +1,6 @@
 import unittest
 
-from agent_job_pointer.agent_job_pointer import AgentJobPointer
+from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
 
 
 class AgentJobPointerTest(unittest.TestCase):

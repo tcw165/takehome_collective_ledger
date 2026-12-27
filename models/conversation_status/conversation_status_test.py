@@ -1,6 +1,6 @@
 import unittest
 
-from conversation_status.conversation_status import (
+from models.conversation_status.conversation_status import (
     ConversationStatus,
     parse_conversation_status,
 )

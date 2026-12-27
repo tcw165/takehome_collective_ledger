@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 
 from decoy import Decoy
 
-from conversation.conversation import Conversation
-from conversation_status.conversation_status import ConversationStatus
+from models.conversation.conversation import Conversation
+from models.conversation_status.conversation_status import ConversationStatus
 from stores.messaging_store.ddb.ddb_messaging_store import DdbMessagingStore
 from stores.messaging_store.protocol import MessagingStore
 

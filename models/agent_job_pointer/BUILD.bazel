@@ -17,5 +17,5 @@ py_test(
         "..",
         "../..",
     ],  # keep
-    deps = ["//models/agent_job_pointer"],
+    deps = [":agent_job_pointer"],
 )

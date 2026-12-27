@@ -3,13 +3,13 @@ from datetime import datetime, timezone
 
 from decoy import Decoy
 
-from agent_job.agent_job import AgentJob, AgentJobStatus
-from agent_job_pointer.agent_job_pointer import AgentJobPointer
+from models.agent_job.agent_job import AgentJob, AgentJobStatus
+from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
 from agent_runner.protocol import AgentRunner
 from chat_manager.store.store_chat_manager import StoreChatManager
-from conversation.conversation import Conversation
-from conversation_status.conversation_status import ConversationStatus
-from message.message import Message, MessageRole
+from models.conversation.conversation import Conversation
+from models.conversation_status.conversation_status import ConversationStatus
+from models.message.message import Message, MessageRole
 from stores.agent_job_store.protocol import AgentJobStore
 from stores.messaging_store.protocol import MessagePage, MessagingStore
 

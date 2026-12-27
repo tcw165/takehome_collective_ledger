@@ -1,6 +1,6 @@
 import unittest
 
-from direction.direction import Direction, parse_direction
+from models.direction.direction import Direction, parse_direction
 
 
 class DirectionTest(unittest.TestCase):

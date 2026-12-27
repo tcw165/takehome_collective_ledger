@@ -3,7 +3,7 @@ import unittest
 from decoy import Decoy
 
 from stores.transaction_store.protocol import TransactionStore
-from transaction_page.transaction_page import TransactionPage
+from models.transaction_page.transaction_page import TransactionPage
 
 
 class TransactionStoreProtocolTest(unittest.TestCase):

@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 
 from decoy import Decoy
 
-from agent_job.agent_job import AgentJob, AgentJobStatus
-from agent_job_pointer.agent_job_pointer import AgentJobPointer
+from models.agent_job.agent_job import AgentJob, AgentJobStatus
+from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
 from stores.agent_job_store.ddb.ddb_agent_job_store import DdbAgentJobStore
 from stores.agent_job_store.protocol import AgentJobStore
 

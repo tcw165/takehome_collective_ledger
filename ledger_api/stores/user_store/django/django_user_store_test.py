@@ -10,7 +10,7 @@ from django.core.management import call_command
 django.setup()
 
 from clients.ledger_db.protocol import LedgerDb
-from ledger_user.ledger_user import SEEDED_USER_ID
+from models.ledger_user.ledger_user import SEEDED_USER_ID
 from stores.user_store.django.django_user_store import DjangoUserStore
 from stores.user_store.protocol import UserStore
 

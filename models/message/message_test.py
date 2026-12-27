@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from message.message import Message, MessageRole
+from models.message.message import Message, MessageRole
 
 
 class MessageTest(unittest.TestCase):

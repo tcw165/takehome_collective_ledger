@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from user.user import User
+from models.user.user import User
 
 
 class UserTest(unittest.TestCase):

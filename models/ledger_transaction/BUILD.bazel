@@ -24,10 +24,10 @@ py_test(
         "../..",
     ],  # keep
     deps = [
+        ":ledger_transaction",
         "//models/business_purpose",
         "//models/category",
         "//models/direction",
-        "//models/ledger_transaction",
         "//models/transaction_status",
     ],
 )

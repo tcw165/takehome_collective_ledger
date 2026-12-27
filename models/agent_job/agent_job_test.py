@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from agent_job.agent_job import AgentJob, AgentJobStatus
+from models.agent_job.agent_job import AgentJob, AgentJobStatus
 
 
 class AgentJobTest(unittest.TestCase):

@@ -11,8 +11,8 @@ from django.test import Client
 
 django.setup()
 
-from business_purpose.business_purpose import BusinessPurpose
-from category.category import Category
+from models.business_purpose.business_purpose import BusinessPurpose
+from models.category.category import Category
 from clients.ledger_db.protocol import LedgerDb
 from clients.ledgerly.protocol import LedgerlyClient
 from di.container import prepare_app
@@ -21,16 +21,16 @@ from di.deps import (
     get_app_container,
     reset_app_container_for_tests,
 )
-from direction.direction import Direction
-from ledger_transaction.ledger_transaction import LedgerTransaction
-from ledger_user.ledger_user import LedgerUser
+from models.direction.direction import Direction
+from models.ledger_transaction.ledger_transaction import LedgerTransaction
+from models.ledger_user.ledger_user import LedgerUser
 from money.money_query.protocol import MoneyQuery
-from month_summary.month_summary import CategorySpend, MonthSummary
+from models.month_summary.month_summary import CategorySpend, MonthSummary
 from stores.transaction_store.protocol import TransactionStore
 from stores.user_store.protocol import UserStore
 from sync.ledgerly_sync.protocol import LedgerlySync
-from transaction_page.transaction_page import TransactionPage
-from transaction_status.transaction_status import TransactionStatus
+from models.transaction_page.transaction_page import TransactionPage
+from models.transaction_status.transaction_status import TransactionStatus
 
 
 def _user() -> LedgerUser:

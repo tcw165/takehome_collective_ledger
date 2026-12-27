@@ -1,6 +1,6 @@
 import unittest
 
-from account_kind.account_kind import AccountKind, parse_account_kind
+from models.account_kind.account_kind import AccountKind, parse_account_kind
 
 
 class AccountKindTest(unittest.TestCase):

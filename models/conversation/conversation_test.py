@@ -1,8 +1,8 @@
 import unittest
 from datetime import datetime, timezone
 
-from conversation.conversation import Conversation
-from conversation_status.conversation_status import ConversationStatus
+from models.conversation.conversation import Conversation
+from models.conversation_status.conversation_status import ConversationStatus
 
 
 class ConversationTest(unittest.TestCase):

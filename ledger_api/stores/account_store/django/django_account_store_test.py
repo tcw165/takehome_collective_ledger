@@ -9,7 +9,7 @@ from django.core.management import call_command
 
 django.setup()
 
-from account_kind.account_kind import AccountKind
+from models.account_kind.account_kind import AccountKind
 from clients.ledger_db.protocol import LedgerDb
 from stores.account_store.django.django_account_store import DjangoAccountStore
 from stores.account_store.protocol import AccountStore

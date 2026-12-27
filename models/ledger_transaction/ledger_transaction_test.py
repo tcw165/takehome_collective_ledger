@@ -1,15 +1,15 @@
 import unittest
 from datetime import date, datetime, timezone
 
-from business_purpose.business_purpose import BusinessPurpose
-from category.category import Category
-from direction.direction import Direction
-from ledger_transaction.ledger_transaction import (
+from models.business_purpose.business_purpose import BusinessPurpose
+from models.category.category import Category
+from models.direction.direction import Direction
+from models.ledger_transaction.ledger_transaction import (
     parse_ledgerly_transaction,
     parse_posted_on,
     parse_updated_at,
 )
-from transaction_status.transaction_status import TransactionStatus
+from models.transaction_status.transaction_status import TransactionStatus
 
 
 class LedgerTransactionParseTest(unittest.TestCase):

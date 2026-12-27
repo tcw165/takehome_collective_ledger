@@ -3,10 +3,10 @@
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
-from business_purpose.business_purpose import BusinessPurpose
-from category.category import Category, parse_category
-from direction.direction import Direction, parse_direction
-from transaction_status.transaction_status import (
+from models.business_purpose.business_purpose import BusinessPurpose
+from models.category.category import Category, parse_category
+from models.direction.direction import Direction, parse_direction
+from models.transaction_status.transaction_status import (
     TransactionStatus,
     parse_transaction_status,
 )

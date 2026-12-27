@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from conversation_status.conversation_status import (
+from models.conversation_status.conversation_status import (
     ConversationStatus,
     parse_conversation_status,
 )
