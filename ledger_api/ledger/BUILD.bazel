@@ -6,10 +6,7 @@ py_library(
         "apps.py",
         "models.py",
     ],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
     deps = ["@pip//django"],
 )
@@ -17,10 +14,7 @@ py_library(
 py_test(
     name = "schema_test",
     srcs = ["schema_test.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     deps = [
         ":ledger",  # keep
         "//ledger_api/config",  # keep

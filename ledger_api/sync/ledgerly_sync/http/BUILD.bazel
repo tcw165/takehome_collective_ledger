@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "http",
     srcs = ["http_ledgerly_sync.py"],
-    imports = [
-        "../../..",
-        "../../../..",
-    ],  # keep
+    imports = ["../../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/clients/ledgerly",
@@ -20,10 +17,7 @@ py_library(
 py_test(
     name = "http_ledgerly_sync_test",
     srcs = ["http_ledgerly_sync_test.py"],
-    imports = [
-        "../../..",
-        "../../../..",
-    ],  # keep
+    imports = ["../../../.."],
     deps = [
         ":http",
         "//ledger_api/clients/ledger_db",

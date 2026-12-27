@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "commands",
     srcs = ["sync_ledgerly.py"],
-    imports = [
-        "../../..",
-        "../../../..",
-    ],  # keep
+    imports = ["../../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/di",

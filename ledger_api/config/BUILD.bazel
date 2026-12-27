@@ -11,10 +11,7 @@ py_library(
         "views.py",
         "wsgi.py",
     ],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/di",
@@ -35,10 +32,7 @@ py_library(
 py_test(
     name = "settings_test",
     srcs = ["settings_test.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     deps = [
         ":config",  # keep
         "@pip//django",
@@ -48,10 +42,7 @@ py_test(
 py_test(
     name = "views_test",
     srcs = ["views_test.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     deps = [
         ":config",  # keep
         "//ledger_api/clients/ledger_db",

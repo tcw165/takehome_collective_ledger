@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "boto",
     srcs = ["boto_dynamo_db.py"],
-    imports = [
-        "../../..",
-        "../../../..",
-    ],  # keep
+    imports = ["../../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//agents_platform/clients/dynamo_db",

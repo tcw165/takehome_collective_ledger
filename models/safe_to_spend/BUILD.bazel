@@ -3,9 +3,6 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "safe_to_spend",
     srcs = ["safe_to_spend.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
 )

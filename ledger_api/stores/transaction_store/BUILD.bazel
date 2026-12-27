@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "transaction_store",
     srcs = ["protocol.py"],
-    imports = [
-        "../..",
-        "../../..",
-    ],  # keep
+    imports = ["../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
         "//models/business_purpose",
@@ -20,10 +17,7 @@ py_library(
 py_test(
     name = "protocol_test",
     srcs = ["protocol_test.py"],
-    imports = [
-        "../..",
-        "../../..",
-    ],  # keep
+    imports = ["../../.."],
     deps = [
         ":transaction_store",
         "//models/transaction_page",

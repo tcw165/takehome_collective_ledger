@@ -3,19 +3,13 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "month_summary",
     srcs = ["month_summary.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
 )
 
 py_test(
     name = "month_summary_test",
     srcs = ["month_summary_test.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     deps = [":month_summary"],
 )

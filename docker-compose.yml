@@ -27,13 +27,11 @@ services:
     environment:
       VENDOR_URL: http://vendor:8080
       MODELS_DIR: /src/models
-      PYTHONPATH: /src:/app:/models
+      PYTHONPATH: /src
     ports:
       - "8000:8000"
     volumes:
-      - ./ledger_api:/app
       - ./ledger_api:/src/ledger_api
-      - ./models:/models
       - ./models:/src/models
     depends_on:
       db:
@@ -63,14 +61,12 @@ services:
       DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
       LEDGER_API_URL: http://ledger_api:8000
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      PYTHONPATH: /src:/agents_platform:/models
+      PYTHONPATH: /src
     ports:
       - "8010:8010"
     volumes:
       - ./agent_api:/src/agent_api
-      - ./agents_platform:/agents_platform
       - ./agents_platform:/src/agents_platform
-      - ./models:/models
       - ./models:/src/models
     depends_on:
       dynamodb_init:
@@ -86,12 +82,10 @@ services:
       DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
       LEDGER_API_URL: http://ledger_api:8000
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      PYTHONPATH: /src:/agents_platform:/models
+      PYTHONPATH: /src
     volumes:
       - ./workers:/src/workers
-      - ./agents_platform:/agents_platform
       - ./agents_platform:/src/agents_platform
-      - ./models:/models
       - ./models:/src/models
     depends_on:
       dynamodb_init:

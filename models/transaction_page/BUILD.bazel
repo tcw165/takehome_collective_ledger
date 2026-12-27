@@ -3,10 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library")
 py_library(
     name = "transaction_page",
     srcs = ["transaction_page.py"],
-    imports = [
-        "..",
-        "../..",
-    ],  # keep
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
     deps = ["//models/ledger_transaction"],
 )

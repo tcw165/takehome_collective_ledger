@@ -3,7 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library", "py_test")
 py_library(
     name = "dummy",
     srcs = ["agent.py"],
-    imports = ["../../../.."],  # keep
+    imports = ["../../../.."],
     visibility = ["//:__subpackages__"],
     deps = ["//agents_platform/agent_runner"],
 )
@@ -11,7 +11,7 @@ py_library(
 py_test(
     name = "agent_test",
     srcs = ["agent_test.py"],
-    imports = ["../../../.."],  # keep
+    imports = ["../../../.."],
     deps = [
         ":dummy",
         "//agents_platform/agent_runner",
