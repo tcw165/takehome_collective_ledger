@@ -86,8 +86,13 @@ If `/graphite` skill files are missing, use the Graphite CLI (`gt`) with the com
 - Models, contracts, and other pure data or protocol should be their own module.
 - Separate interface / protocol and implementation in different modules.
 - Dependency orientation is child -> parent.
-- Strongly recommend Dependency Injection.
 - Variable naming follows snake-style regardless of the language and its convention.
+
+### Dependency injection
+
+Any executable, process, or binary needs its own `di/container.py` module. That module defines the process container and `prepare_app()`. A server, worker, cron job, daemon, lab runner, or other binary must not import another process's container.
+
+The process container shares the lifespan of the host process. It may hold sub-containers, and those sub-containers may hold their own. Wire dependencies through the container. Do not construct clients inside a service that the container already provides.
 
 ### Unit tests
 
