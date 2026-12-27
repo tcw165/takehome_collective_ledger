@@ -1,6 +1,6 @@
 """SQLite settings used by the migrate schema test."""
 
-import config.settings as base_settings
+import ledger_api.config.settings as base_settings
 
 SECRET_KEY = base_settings.SECRET_KEY
 DEBUG = base_settings.DEBUG

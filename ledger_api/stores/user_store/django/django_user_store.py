@@ -3,9 +3,9 @@
 from datetime import timezone
 from typing import override
 
-from clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledger_db.protocol import LedgerDb
 from models.ledger_user.ledger_user import SEEDED_USER_ID, LedgerUser
-from stores.user_store.protocol import UserStore
+from ledger_api.stores.user_store.protocol import UserStore
 
 
 class DjangoUserStore(UserStore):
@@ -24,7 +24,7 @@ class DjangoUserStore(UserStore):
         *,
         user_id: str,
     ) -> LedgerUser | None:
-        from ledger.models import LedgerUserRow
+        from ledger_api.ledger.models import LedgerUserRow
 
         found = LedgerUserRow.objects.filter(user_id=user_id).first()
         if found is None:

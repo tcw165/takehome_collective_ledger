@@ -5,7 +5,7 @@ Views call ``get_app_container()``. The container is bound once in
 unless a test reset is explicit.
 """
 
-from di.container import AppContainer
+from ledger_api.di.container import AppContainer
 
 
 _app_container: AppContainer | None = None

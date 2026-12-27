@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-REPO_ROOT = BASE_DIR.parent
+REPO_ROOT = BASE_DIR.parent if BASE_DIR.name == "ledger_api" else Path("/src")
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", str(REPO_ROOT / "models")))
 if str(MODELS_DIR) not in sys.path:
     sys.path.insert(0, str(MODELS_DIR))
@@ -30,10 +30,11 @@ def _regularize_namespace_package(module_name: str) -> None:
         module.__path__ = list(module.__path__)
 
 
-_regularize_namespace_package("ledger")
-_regularize_namespace_package("ledger.migrations")
-_regularize_namespace_package("ledger.management")
-_regularize_namespace_package("ledger.management.commands")
+_regularize_namespace_package("ledger_api")
+_regularize_namespace_package("ledger_api.ledger")
+_regularize_namespace_package("ledger_api.ledger.migrations")
+_regularize_namespace_package("ledger_api.ledger.management")
+_regularize_namespace_package("ledger_api.ledger.management.commands")
 
 SECRET_KEY = "exercise-only-not-a-secret"
 DEBUG = True
@@ -45,16 +46,16 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
     "rest_framework",
-    "config.apps.LedgerConfig",
-    "ledger.apps.LedgerAppConfig",
+    "ledger_api.config.apps.LedgerConfig",
+    "ledger_api.ledger.apps.LedgerAppConfig",
 ]
 
 MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
 ]
 
-ROOT_URLCONF = "config.urls"
-WSGI_APPLICATION = "config.wsgi.application"
+ROOT_URLCONF = "ledger_api.config.urls"
+WSGI_APPLICATION = "ledger_api.config.wsgi.application"
 
 DATABASES = {
     "default": {

@@ -25,7 +25,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//ledger_api/stores/transaction_store",
+        ":transaction_store",
         "//models/transaction_page",
         "@pip//decoy",
     ],

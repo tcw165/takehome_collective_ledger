@@ -17,5 +17,5 @@ py_test(
         "../..",
         "../../..",
     ],  # keep
-    deps = ["//ledger_api/clients/ledger_db"],
+    deps = [":ledger_db"],
 )

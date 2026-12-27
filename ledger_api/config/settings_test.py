@@ -1,7 +1,7 @@
 import os
 import unittest
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ledger_api.config.settings")
 
 import django
 from django.conf import settings
@@ -17,7 +17,7 @@ class SettingsTest(unittest.TestCase):
         self.assertTrue(settings.VENDOR_URL)
 
     def test_ledger_app_is_installed(self):
-        self.assertIn("ledger.apps.LedgerAppConfig", settings.INSTALLED_APPS)
+        self.assertIn("ledger_api.ledger.apps.LedgerAppConfig", settings.INSTALLED_APPS)
 
     def test_ledger_app_path_is_the_ledger_package(self):
         from django.apps import apps

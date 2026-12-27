@@ -2,7 +2,7 @@
 
 from django.core.management.base import BaseCommand
 
-from di.deps import get_app_container
+from ledger_api.di.deps import get_app_container
 
 
 class Command(BaseCommand):

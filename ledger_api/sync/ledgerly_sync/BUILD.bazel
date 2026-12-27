@@ -18,7 +18,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//ledger_api/sync/ledgerly_sync",
+        ":ledgerly_sync",
         "@pip//decoy",
     ],
 )

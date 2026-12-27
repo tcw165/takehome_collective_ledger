@@ -2,7 +2,7 @@ import os
 import unittest
 from datetime import date, datetime, timedelta, timezone
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings_sqlite"
+os.environ["DJANGO_SETTINGS_MODULE"] = "ledger_api.config.settings_sqlite"
 
 import django
 from decoy import Decoy
@@ -12,15 +12,15 @@ django.setup()
 
 from models.business_purpose.business_purpose import BusinessPurpose
 from models.category.category import Category
-from clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledger_db.protocol import LedgerDb
 from models.direction.direction import Direction
-from ledger.models import LedgerTransactionRow
+from ledger_api.ledger.models import LedgerTransactionRow
 from models.ledger_transaction.ledger_transaction import LedgerTransaction
-from stores.transaction_store.django.django_transaction_store import (
+from ledger_api.stores.transaction_store.django.django_transaction_store import (
     DjangoTransactionStore,
     provide_django_transaction_store,
 )
-from stores.transaction_store.protocol import TransactionStore
+from ledger_api.stores.transaction_store.protocol import TransactionStore
 from models.transaction_status.transaction_status import TransactionStatus
 
 

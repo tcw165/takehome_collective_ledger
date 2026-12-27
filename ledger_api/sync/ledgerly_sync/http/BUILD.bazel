@@ -25,6 +25,7 @@ py_test(
         "../../../..",
     ],  # keep
     deps = [
+        ":http",
         "//ledger_api/clients/ledger_db",
         "//ledger_api/clients/ledgerly",
         "//ledger_api/config",  # keep
@@ -32,7 +33,6 @@ py_test(
         "//ledger_api/ledger/migrations",  # keep
         "//ledger_api/stores/transaction_store/django",
         "//ledger_api/sync/ledgerly_sync",
-        "//ledger_api/sync/ledgerly_sync/http",
         "//models/business_purpose",
         "//models/category",
         "//models/direction",

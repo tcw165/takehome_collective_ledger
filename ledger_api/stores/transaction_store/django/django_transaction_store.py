@@ -5,10 +5,10 @@ from typing import override
 
 from models.business_purpose.business_purpose import BusinessPurpose, parse_business_purpose
 from models.category.category import Category, parse_category
-from clients.ledger_db.protocol import LedgerDb
+from ledger_api.clients.ledger_db.protocol import LedgerDb
 from models.direction.direction import parse_direction
 from models.ledger_transaction.ledger_transaction import LedgerTransaction
-from stores.transaction_store.protocol import TransactionStore
+from ledger_api.stores.transaction_store.protocol import TransactionStore
 from models.transaction_cursor.transaction_cursor import (
     decode_transaction_cursor,
     encode_transaction_cursor,
@@ -41,7 +41,7 @@ class DjangoTransactionStore(TransactionStore):
         user_id: str,
         row: LedgerTransaction,
     ) -> None:
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         existing = LedgerTransactionRow.objects.filter(
             transaction_id=row.transaction_id
@@ -85,7 +85,7 @@ class DjangoTransactionStore(TransactionStore):
         user_id: str,
         transaction_id: str,
     ) -> LedgerTransaction | None:
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         found = LedgerTransactionRow.objects.filter(
             user_id=user_id,
@@ -109,7 +109,7 @@ class DjangoTransactionStore(TransactionStore):
         status: TransactionStatus | None,
     ) -> TransactionPage:
         from django.db.models import Q
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         page_limit = _clamp_limit(limit)
         query = LedgerTransactionRow.objects.filter(user_id=user_id)
@@ -151,7 +151,7 @@ class DjangoTransactionStore(TransactionStore):
         *,
         user_id: str,
     ) -> list[LedgerTransaction]:
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         rows = LedgerTransactionRow.objects.filter(user_id=user_id).order_by(
             "-posted_on",
@@ -167,7 +167,7 @@ class DjangoTransactionStore(TransactionStore):
         transaction_id: str,
         business_purpose: BusinessPurpose,
     ) -> LedgerTransaction | None:
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         updated = LedgerTransactionRow.objects.filter(
             user_id=user_id,
@@ -185,7 +185,7 @@ class DjangoTransactionStore(TransactionStore):
         transaction_id: str,
         refund_of_id: str,
     ) -> LedgerTransaction | None:
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         updated = LedgerTransactionRow.objects.filter(
             user_id=user_id,
@@ -203,7 +203,7 @@ class DjangoTransactionStore(TransactionStore):
         transaction_id: str,
         recurring_series_id: str | None,
     ) -> LedgerTransaction | None:
-        from ledger.models import LedgerTransactionRow
+        from ledger_api.ledger.models import LedgerTransactionRow
 
         updated = LedgerTransactionRow.objects.filter(
             user_id=user_id,
