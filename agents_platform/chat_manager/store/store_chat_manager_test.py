@@ -5,13 +5,13 @@ from decoy import Decoy
 
 from models.agent_job.agent_job import AgentJob, AgentJobStatus
 from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
-from agent_runner.protocol import AgentRunner
-from chat_manager.store.store_chat_manager import StoreChatManager
+from agents_platform.agent_runner.protocol import AgentRunner
+from agents_platform.chat_manager.store.store_chat_manager import StoreChatManager
 from models.conversation.conversation import Conversation
 from models.conversation_status.conversation_status import ConversationStatus
 from models.message.message import Message, MessageRole
-from stores.agent_job_store.protocol import AgentJobStore
-from stores.messaging_store.protocol import MessagePage, MessagingStore
+from agents_platform.stores.agent_job_store.protocol import AgentJobStore
+from agents_platform.stores.messaging_store.protocol import MessagePage, MessagingStore
 
 
 class _MemoryMessagingStore(MessagingStore):

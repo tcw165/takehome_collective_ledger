@@ -2,16 +2,16 @@ import unittest
 
 from decoy import Decoy
 
-from agent_runner.protocol import AgentRunner
-from agent_tools.ledger_tools.ledger_tools import LedgerTools
-from agents.in_code.money_guide.agent import (
+from agents_platform.agent_runner.protocol import AgentRunner
+from agents_platform.agent_tools.ledger_tools.ledger_tools import LedgerTools
+from agents_platform.agents.in_code.money_guide.agent import (
     MoneyGuideAgent,
     StubMoneyGuide,
     load_money_guide_prompt,
     provide_money_guide,
 )
-from clients.ledger_api.protocol import LedgerApi
-from clients.openai.protocol import OpenAiChat
+from agents_platform.clients.ledger_api.protocol import LedgerApi
+from agents_platform.clients.openai.protocol import OpenAiChat
 
 
 class MoneyGuideAgentTest(unittest.TestCase):

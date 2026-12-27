@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from decoy import Decoy
 
-from stores.agent_user_store.protocol import AgentUserStore
+from agents_platform.stores.agent_user_store.protocol import AgentUserStore
 from models.user.user import User
 
 

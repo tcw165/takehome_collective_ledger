@@ -22,7 +22,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//agents_platform/stores/messaging_store",
+        ":messaging_store",
         "@pip//decoy",
     ],
 )

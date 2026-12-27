@@ -5,7 +5,7 @@ from typing import Protocol, runtime_checkable
 from models.agent_job.agent_job import AgentJob
 from models.conversation.conversation import Conversation
 from models.message.message import Message
-from stores.messaging_store.protocol import MessagePage
+from agents_platform.stores.messaging_store.protocol import MessagePage
 
 
 @runtime_checkable

@@ -29,8 +29,8 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
+        ":store",
         "//agents_platform/agent_runner",
-        "//agents_platform/chat_manager/store",
         "//agents_platform/stores/agent_job_store",
         "//agents_platform/stores/messaging_store",
         "//models/agent_job",

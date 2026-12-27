@@ -10,12 +10,12 @@ from fastapi.testclient import TestClient
 from agent_api.app import create_app
 from agent_api.di.container import AppContainer
 from models.agent_job.agent_job import AgentJob, AgentJobStatus
-from chat_manager.protocol import ChatManager
-from clients.dynamo_db.protocol import DynamoDb
+from agents_platform.chat_manager.protocol import ChatManager
+from agents_platform.clients.dynamo_db.protocol import DynamoDb
 from models.conversation.conversation import Conversation
 from models.conversation_status.conversation_status import ConversationStatus
 from models.message.message import Message, MessageRole
-from stores.agent_user_store.protocol import AgentUserStore
+from agents_platform.stores.agent_user_store.protocol import AgentUserStore
 from models.user.user import User
 
 

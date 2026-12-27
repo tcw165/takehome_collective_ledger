@@ -2,7 +2,7 @@
 
 import json
 
-from clients.ledger_api.protocol import LedgerApi
+from agents_platform.clients.ledger_api.protocol import LedgerApi
 
 
 class LedgerTools:

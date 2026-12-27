@@ -3,8 +3,8 @@ import unittest
 
 from decoy import Decoy
 
-from agent_tools.ledger_tools.ledger_tools import LedgerTools
-from clients.ledger_api.protocol import LedgerApi
+from agents_platform.agent_tools.ledger_tools.ledger_tools import LedgerTools
+from agents_platform.clients.ledger_api.protocol import LedgerApi
 
 
 class LedgerToolsTest(unittest.TestCase):

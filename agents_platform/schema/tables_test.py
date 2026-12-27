@@ -3,7 +3,7 @@ import unittest
 
 import boto3
 
-from schema.tables import TABLE_NAMES, create_tables
+from agents_platform.schema.tables import TABLE_NAMES, create_tables
 
 
 class TablesTest(unittest.TestCase):

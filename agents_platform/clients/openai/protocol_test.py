@@ -2,7 +2,7 @@ import unittest
 
 from decoy import Decoy
 
-from clients.openai.protocol import OpenAiChat
+from agents_platform.clients.openai.protocol import OpenAiChat
 
 
 class OpenAiChatProtocolTest(unittest.TestCase):

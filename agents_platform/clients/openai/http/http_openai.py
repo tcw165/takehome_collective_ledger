@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 from typing import Any, override
 
-from clients.openai.protocol import OpenAiChat
+from agents_platform.clients.openai.protocol import OpenAiChat
 
 
 class HttpOpenAi(OpenAiChat):

@@ -8,14 +8,14 @@ import os
 
 from dependency_injector import containers, providers
 
-from agent_tools.ledger_tools.ledger_tools import provide_ledger_tools
-from agents.in_code.money_guide.agent import provide_money_guide
-from chat_manager.store.store_chat_manager import provide_store_chat_manager
-from clients.dynamo_db.boto.boto_dynamo_db import provide_boto_dynamo_db
-from clients.ledger_api.http.http_ledger_api import provide_http_ledger_api
-from clients.openai.http.http_openai import provide_http_openai
-from stores.agent_job_store.ddb.ddb_agent_job_store import provide_ddb_agent_job_store
-from stores.messaging_store.ddb.ddb_messaging_store import provide_ddb_messaging_store
+from agents_platform.agent_tools.ledger_tools.ledger_tools import provide_ledger_tools
+from agents_platform.agents.in_code.money_guide.agent import provide_money_guide
+from agents_platform.chat_manager.store.store_chat_manager import provide_store_chat_manager
+from agents_platform.clients.dynamo_db.boto.boto_dynamo_db import provide_boto_dynamo_db
+from agents_platform.clients.ledger_api.http.http_ledger_api import provide_http_ledger_api
+from agents_platform.clients.openai.http.http_openai import provide_http_openai
+from agents_platform.stores.agent_job_store.ddb.ddb_agent_job_store import provide_ddb_agent_job_store
+from agents_platform.stores.messaging_store.ddb.ddb_messaging_store import provide_ddb_messaging_store
 
 
 class WorkerContainer(containers.DeclarativeContainer):

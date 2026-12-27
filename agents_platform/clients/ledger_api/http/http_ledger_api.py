@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 from typing import override
 
-from clients.ledger_api.protocol import LedgerApi
+from agents_platform.clients.ledger_api.protocol import LedgerApi
 
 
 class HttpLedgerApi(LedgerApi):

@@ -2,7 +2,7 @@
 
 from typing import override
 
-from agent_runner.protocol import AgentRunner
+from agents_platform.agent_runner.protocol import AgentRunner
 
 
 class DummyAgent(AgentRunner):

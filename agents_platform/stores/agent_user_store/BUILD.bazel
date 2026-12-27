@@ -19,7 +19,7 @@ py_test(
         "../../..",
     ],  # keep
     deps = [
-        "//agents_platform/stores/agent_user_store",
+        ":agent_user_store",
         "//models/user",
         "@pip//decoy",
     ],

@@ -7,13 +7,13 @@ from typing import override
 
 from models.agent_job.agent_job import AgentJob, AgentJobStatus
 from models.agent_job_pointer.agent_job_pointer import AgentJobPointer
-from agent_runner.protocol import AgentRunner
-from chat_manager.protocol import ChatManager
+from agents_platform.agent_runner.protocol import AgentRunner
+from agents_platform.chat_manager.protocol import ChatManager
 from models.conversation.conversation import Conversation
 from models.conversation_status.conversation_status import ConversationStatus
 from models.message.message import Message, MessageRole
-from stores.agent_job_store.protocol import AgentJobStore
-from stores.messaging_store.protocol import MessagePage, MessagingStore
+from agents_platform.stores.agent_job_store.protocol import AgentJobStore
+from agents_platform.stores.messaging_store.protocol import MessagePage, MessagingStore
 
 _JOB_TTL_SECONDS = 7 * 24 * 3600
 
