@@ -82,10 +82,10 @@ services:
       temporal:
         condition: service_healthy
 
-  workers:
+  money_guide_workers:
     build:
       context: .
-      dockerfile: workers/Dockerfile
+      dockerfile: workers/money_guide_workers/Dockerfile
     environment:
       DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
       LEDGER_API_URL: http://ledger_api:8000
@@ -136,7 +136,7 @@ services:
     depends_on:
       temporal:
         condition: service_healthy
-      workers:
+      money_guide_workers:
         condition: service_healthy
 
   dynamodb:
