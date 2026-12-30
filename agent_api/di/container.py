@@ -10,6 +10,7 @@ from agents_platform.chat_manager.store.store_chat_manager import provide_store_
 from agents_platform.clients.dynamo_db.boto.boto_dynamo_db import provide_boto_dynamo_db
 from agents_platform.clients.ledger_api.http.http_ledger_api import provide_http_ledger_api
 from agents_platform.clients.openai.http.http_openai import provide_http_openai
+from agents_platform.clients.temporal.sdk.sdk_temporal_client import provide_sdk_temporal_client
 from agents_platform.stores.agent_job_store.ddb.ddb_agent_job_store import provide_ddb_agent_job_store
 from agents_platform.stores.agent_user_store.ddb.ddb_agent_user_store import provide_ddb_agent_user_store
 from agents_platform.stores.messaging_store.ddb.ddb_messaging_store import provide_ddb_messaging_store
@@ -57,6 +58,12 @@ class AppContainer(containers.DeclarativeContainer):
         provide_http_openai,
         api_key=config.openai_api_key,
     )
+    temporal_client = providers.Singleton(
+        provide_sdk_temporal_client,
+        address=config.temporal_address,
+        namespace=config.temporal_namespace,
+        api_key=config.temporal_api_key,
+    )
     agent_runner = providers.Singleton(
         provide_money_guide,
         ledger_tools=ledger_tools,
@@ -79,6 +86,11 @@ def prepare_app() -> AppContainer:
     container.config.ledger_api_url.from_value(
         os.environ.get("LEDGER_API_URL", "http://ledger_api:8000")
     )
+    container.config.temporal_address.from_value(os.environ.get("TEMPORAL_ADDRESS", ""))
+    container.config.temporal_namespace.from_value(
+        os.environ.get("TEMPORAL_NAMESPACE", "default")
+    )
+    container.config.temporal_api_key.from_value(os.environ.get("TEMPORAL_API_KEY", ""))
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if api_key:
         container.config.openai_api_key.from_value(api_key)

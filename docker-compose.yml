@@ -64,6 +64,10 @@ services:
       LEDGER_API_URL: http://ledger_api:8000
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       PYTHONPATH: /src
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      TEMPORAL_API_KEY: ""
+      TEMPORAL_AGENT_QUEUE: agent_run
     ports:
       - "8010:8010"
     volumes:
@@ -75,6 +79,8 @@ services:
         condition: service_completed_successfully
       ledger_api:
         condition: service_started
+      temporal:
+        condition: service_healthy
 
   workers:
     build:
@@ -85,6 +91,10 @@ services:
       LEDGER_API_URL: http://ledger_api:8000
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       PYTHONPATH: /src
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      TEMPORAL_API_KEY: ""
+      TEMPORAL_AGENT_QUEUE: agent_run
     volumes:
       - ./workers:/src/workers
       - ./agents_platform:/src/agents_platform
@@ -94,6 +104,8 @@ services:
         condition: service_completed_successfully
       ledger_api:
         condition: service_started
+      temporal:
+        condition: service_healthy
 
   dynamodb:
     image: amazon/dynamodb-local:latest
@@ -147,6 +159,19 @@ services:
         aws dynamodb update-time-to-live --endpoint-url http://dynamodb:8000 \
           --table-name agent_job \
           --time-to-live-specification "Enabled=true, AttributeName=ttl" || true
+
+  temporal:
+    image: temporalio/temporal:1.9.1
+    command: ["server", "start-dev", "--ip", "0.0.0.0"]
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "127.0.0.1:7233"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 
 volumes:
   pgdata:
