@@ -1,9 +1,10 @@
 """One chat message stored in the conversation table."""
 
-from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict
 
 
 SCHEMA_VERSION = 1
@@ -17,9 +18,10 @@ class MessageRole(str, Enum):
     system = "system"
 
 
-@dataclass(frozen=True)
-class Message:
+class Message(BaseModel):
     """One stored chat message."""
+
+    model_config = ConfigDict(frozen=True)
 
     message_id: str
     conversation_id: str

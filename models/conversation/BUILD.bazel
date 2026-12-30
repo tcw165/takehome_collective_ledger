@@ -5,7 +5,10 @@ py_library(
     srcs = ["conversation.py"],
     imports = ["../.."],
     visibility = ["//:__subpackages__"],
-    deps = ["//models/conversation_status"],
+    deps = [
+        "//models/conversation_status",
+        "@pip//pydantic",
+    ],
 )
 
 py_test(

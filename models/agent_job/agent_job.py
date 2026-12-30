@@ -1,9 +1,10 @@
 """One agent run for a conversation. Stored in the agent_job table."""
 
-from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict
 
 
 class AgentJobStatus(str, Enum):
@@ -26,9 +27,10 @@ class AgentJobStatus(str, Enum):
         }
 
 
-@dataclass(frozen=True)
-class AgentJob:
+class AgentJob(BaseModel):
     """One run of one conversation."""
+
+    model_config = ConfigDict(frozen=True)
 
     job_id: str
     conversation_id: str
