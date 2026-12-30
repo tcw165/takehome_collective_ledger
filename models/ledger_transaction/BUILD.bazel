@@ -10,6 +10,7 @@ py_library(
         "//models/category",
         "//models/direction",
         "//models/transaction_status",
+        "@pip//pydantic",
     ],
 )
 

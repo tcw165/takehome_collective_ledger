@@ -1,7 +1,8 @@
 """A Ledgerly row cached for a user, plus app-owned money fields."""
 
-from dataclasses import dataclass
 from datetime import date, datetime, timezone
+
+from pydantic import BaseModel, ConfigDict
 
 from models.business_purpose.business_purpose import BusinessPurpose
 from models.category.category import Category, parse_category
@@ -26,9 +27,10 @@ def parse_updated_at(value: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
-@dataclass(frozen=True)
-class LedgerTransaction:
+class LedgerTransaction(BaseModel):
     """One Ledgerly row cached for a user, plus app-owned money fields."""
+
+    model_config = ConfigDict(frozen=True)
 
     transaction_id: str
     user_id: str

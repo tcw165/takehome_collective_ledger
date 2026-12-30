@@ -5,5 +5,8 @@ py_library(
     srcs = ["transaction_page.py"],
     imports = ["../.."],
     visibility = ["//:__subpackages__"],
-    deps = ["//models/ledger_transaction"],
+    deps = [
+        "//models/ledger_transaction",
+        "@pip//pydantic",
+    ],
 )
