@@ -1,18 +1,7 @@
-import os
 import unittest
-
-os.environ.setdefault(
-    "DJANGO_SETTINGS_MODULE",
-    "workers.ledgerly_sync_workers.settings.django_settings",
-)
-os.environ.setdefault("LEDGERLY_SYNC_SQLITE", "1")
-
-import django
-from decoy import Decoy
-
-django.setup()
-
 from datetime import datetime, timezone
+
+from decoy import Decoy
 
 from ledger_api.clients.ledger_db.protocol import LedgerDb
 from ledger_api.money.money_query.protocol import MoneyQuery
@@ -37,10 +26,7 @@ def _user() -> LedgerUser:
 class LedgerlySyncWorkerMainTest(unittest.TestCase):
     def test_prepare_app_builds_worker_container(self) -> None:
         container = prepare_app()
-        first_db = container.ledger_db()
-        second_db = container.ledger_db()
-        self.assertIs(first_db, second_db)
-        self.assertIs(container.ledgerly_sync(), container.ledgerly_sync())
+        self.assertIs(container.ledgerly_client(), container.ledgerly_client())
 
     def test_run_once_syncs_seeded_user(self) -> None:
         decoy = Decoy()

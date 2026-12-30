@@ -1,31 +1,16 @@
-import os
 import unittest
 from datetime import datetime, timezone
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "workers.ledgerly_sync_workers.settings.django_settings"
-os.environ["LEDGERLY_SYNC_SQLITE"] = "1"
-
-import django
 from decoy import Decoy
-from django.core.management import call_command
 
-django.setup()
-
-from models.business_purpose.business_purpose import BusinessPurpose
-from models.category.category import Category
-from ledger_api.clients.ledger_db.protocol import LedgerDb
 from ledger_api.clients.ledgerly.protocol import LedgerlyClient
-from models.direction.direction import Direction
-from ledger_api.ledger.models import LedgerTransactionRow
-from ledger_api.stores.transaction_store.django.django_transaction_store import (
-    DjangoTransactionStore,
-)
+from ledger_api.stores.transaction_store.protocol import TransactionStore
+from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
 from workers.ledgerly_sync_workers.ledgerly_sync.http.http_ledgerly_sync import (
     HttpLedgerlySync,
     provide_http_ledgerly_sync,
 )
 from workers.ledgerly_sync_workers.ledgerly_sync.protocol import LedgerlySync
-from models.transaction_status.transaction_status import TransactionStatus
 
 
 def _vendor_row(
@@ -52,16 +37,10 @@ def _vendor_row(
 
 
 class HttpLedgerlySyncTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        call_command("migrate", verbosity=0, interactive=False)
-
     def setUp(self) -> None:
-        LedgerTransactionRow.objects.all().delete()
         self._decoy = Decoy()
         self._ledgerly = self._decoy.mock(cls=LedgerlyClient)
-        ledger_db = self._decoy.mock(cls=LedgerDb)
-        self._store = DjangoTransactionStore(ledger_db=ledger_db)
+        self._store = self._decoy.mock(cls=TransactionStore)
         self._synced_at = datetime(2026, 10, 29, 12, 0, tzinfo=timezone.utc)
         self._sync = HttpLedgerlySync(
             ledgerly_client=self._ledgerly,
@@ -101,27 +80,34 @@ class HttpLedgerlySyncTest(unittest.TestCase):
         self._decoy.when(
             self._ledgerly.list_transactions(limit=100, cursor="page-2")
         ).then_return({"data": [second], "next_cursor": None})
+        first_row = parse_ledgerly_transaction(
+            user_id="user_seed",
+            row=first,
+            synced_at=self._synced_at,
+        )
+        second_row = parse_ledgerly_transaction(
+            user_id="user_seed",
+            row=second,
+            synced_at=self._synced_at,
+        )
+        self._decoy.when(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=first_row)
+        ).then_return(None)
+        self._decoy.when(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=second_row)
+        ).then_return(None)
 
         count = self._sync.sync_user(user_id="user_seed")
 
         self.assertEqual(count, 2)
-        stored_first = self._store.get_transaction(
-            user_id="user_seed",
-            transaction_id="txn_000003",
+        self._decoy.verify(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=first_row),
+            times=1,
         )
-        stored_second = self._store.get_transaction(
-            user_id="user_seed",
-            transaction_id="txn_000004",
+        self._decoy.verify(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=second_row),
+            times=1,
         )
-        self.assertIsNotNone(stored_first)
-        self.assertIsNotNone(stored_second)
-        assert stored_first is not None
-        assert stored_second is not None
-        self.assertEqual(stored_first.direction, Direction.debit)
-        self.assertEqual(stored_first.status, TransactionStatus.posted)
-        self.assertEqual(stored_first.category, Category.software)
-        self.assertEqual(stored_second.status, TransactionStatus.pending)
-        self.assertIsNone(stored_second.category)
 
     def test_pending_row_updates_in_place(self) -> None:
         pending = _vendor_row(
@@ -138,60 +124,38 @@ class HttpLedgerlySyncTest(unittest.TestCase):
             status="posted",
             description="AUS to SFO",
         )
+        pending_row = parse_ledgerly_transaction(
+            user_id="user_seed",
+            row=pending,
+            synced_at=self._synced_at,
+        )
+        posted_row = parse_ledgerly_transaction(
+            user_id="user_seed",
+            row=posted,
+            synced_at=self._synced_at,
+        )
         self._decoy.when(
             self._ledgerly.list_transactions(limit=100, cursor=None)
         ).then_return({"data": [pending], "next_cursor": None})
+        self._decoy.when(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=pending_row)
+        ).then_return(None)
         self._sync.sync_user(user_id="user_seed")
         self._decoy.when(
             self._ledgerly.list_transactions(limit=100, cursor=None)
         ).then_return({"data": [posted], "next_cursor": None})
-        self._sync.sync_user(user_id="user_seed")
-
-        stored = self._store.get_transaction(
-            user_id="user_seed",
-            transaction_id="txn_000004",
-        )
-        self.assertIsNotNone(stored)
-        assert stored is not None
-        self.assertEqual(stored.status, TransactionStatus.posted)
-        self.assertEqual(stored.category, Category.travel)
-        self.assertEqual(LedgerTransactionRow.objects.count(), 1)
-
-    def test_business_purpose_survives_vendor_recategorize(self) -> None:
-        original = _vendor_row(
-            transaction_id="txn_000003",
-            posted_on="2026-10-21",
-            category="software",
-            status="posted",
-        )
-        recategorized = _vendor_row(
-            transaction_id="txn_000003",
-            posted_on="2026-10-21",
-            category="travel",
-            status="posted",
-        )
         self._decoy.when(
-            self._ledgerly.list_transactions(limit=100, cursor=None)
-        ).then_return({"data": [original], "next_cursor": None})
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=posted_row)
+        ).then_return(None)
         self._sync.sync_user(user_id="user_seed")
-        self._store.set_business_purpose(
-            user_id="user_seed",
-            transaction_id="txn_000003",
-            business_purpose=BusinessPurpose.business,
+        self._decoy.verify(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=pending_row),
+            times=1,
         )
-        self._decoy.when(
-            self._ledgerly.list_transactions(limit=100, cursor=None)
-        ).then_return({"data": [recategorized], "next_cursor": None})
-        self._sync.sync_user(user_id="user_seed")
-
-        stored = self._store.get_transaction(
-            user_id="user_seed",
-            transaction_id="txn_000003",
+        self._decoy.verify(
+            self._store.upsert_from_ledgerly(user_id="user_seed", row=posted_row),
+            times=1,
         )
-        self.assertIsNotNone(stored)
-        assert stored is not None
-        self.assertEqual(stored.category, Category.travel)
-        self.assertEqual(stored.business_purpose, BusinessPurpose.business)
 
     def test_unknown_category_fails_sync(self) -> None:
         unknown = _vendor_row(

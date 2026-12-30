@@ -7,8 +7,6 @@ py_library(
     visibility = ["//:__subpackages__"],
     deps = [
         "//workers/ledgerly_sync_workers/di",
-        "//workers/ledgerly_sync_workers/settings",  # keep
-        "@pip//django",
     ],
 )
 
@@ -24,9 +22,7 @@ py_test(
         "//models/ledger_user",
         "//workers/ledgerly_sync_workers/di",
         "//workers/ledgerly_sync_workers/ledgerly_sync",
-        "//workers/ledgerly_sync_workers/settings",  # keep
         "@pip//decoy",
-        "@pip//django",
     ],
 )
 

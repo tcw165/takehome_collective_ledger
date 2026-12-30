@@ -8,16 +8,21 @@ import os
 
 from dependency_injector import containers, providers
 
-from ledger_api.clients.ledger_db.django.django_ledger_db import provide_django_ledger_db
+from ledger_api.clients.ledger_db.psycopg.psycopg_ledger_db import (
+    provide_psycopg_connection,
+    provide_psycopg_ledger_db,
+)
 from ledger_api.clients.ledgerly.http.http_ledgerly import provide_http_ledgerly
 from ledger_api.money.money_query.store.store_money_query import provide_store_money_query
-from ledger_api.stores.account_store.django.django_account_store import (
-    provide_django_account_store,
+from ledger_api.stores.account_store.psycopg.psycopg_account_store import (
+    provide_psycopg_account_store,
 )
-from ledger_api.stores.transaction_store.django.django_transaction_store import (
-    provide_django_transaction_store,
+from ledger_api.stores.transaction_store.psycopg.psycopg_transaction_store import (
+    provide_psycopg_transaction_store,
 )
-from ledger_api.stores.user_store.django.django_user_store import provide_django_user_store
+from ledger_api.stores.user_store.psycopg.psycopg_user_store import (
+    provide_psycopg_user_store,
+)
 from workers.ledgerly_sync_workers.ledgerly_sync.http.http_ledgerly_sync import (
     provide_http_ledgerly_sync,
 )
@@ -32,18 +37,22 @@ class LedgerlySyncWorkerContainer(containers.DeclarativeContainer):
         provide_http_ledgerly,
         vendor_url=config.vendor_url,
     )
-    ledger_db = providers.Singleton(provide_django_ledger_db)
+    ledger_connection = providers.Singleton(provide_psycopg_connection)
+    ledger_db = providers.Singleton(
+        provide_psycopg_ledger_db,
+        db_connection=ledger_connection,
+    )
     transaction_store = providers.Singleton(
-        provide_django_transaction_store,
-        ledger_db=ledger_db,
+        provide_psycopg_transaction_store,
+        db_connection=ledger_connection,
     )
     account_store = providers.Singleton(
-        provide_django_account_store,
-        ledger_db=ledger_db,
+        provide_psycopg_account_store,
+        db_connection=ledger_connection,
     )
     user_store = providers.Singleton(
-        provide_django_user_store,
-        ledger_db=ledger_db,
+        provide_psycopg_user_store,
+        db_connection=ledger_connection,
     )
     ledgerly_sync = providers.Singleton(
         provide_http_ledgerly_sync,
