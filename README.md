@@ -11,7 +11,7 @@ docker compose up --build
 | web | http://localhost:5173 | React + TypeScript (Vite) |
 | ledger_api | http://localhost:8000/api/ping | Django + DRF |
 | vendor | http://localhost:8080/v1/transactions | Ledgerly (do not edit) |
-| db | localhost:5433 | Postgres 16, user/password/db `ledger` |
+| postgresdb | localhost:5433 | Postgres 16, user/password/db `ledger` |
 | dynamodb | localhost:8002 | DynamoDB Local for the Agent Database |
 | agent_api | http://localhost:8010/health | FastAPI agent process |
 | workers | (no port) | Runs queued money-guide jobs |
