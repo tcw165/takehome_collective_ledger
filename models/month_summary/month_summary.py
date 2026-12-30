@@ -1,8 +1,9 @@
 """Monthly spend, income, and unsettled counts for one user."""
 
 from calendar import monthrange
-from dataclasses import dataclass
 from datetime import date
+
+from pydantic import BaseModel, ConfigDict
 
 
 def parse_month(value: str) -> tuple[date, date]:
@@ -19,18 +20,20 @@ def parse_month(value: str) -> tuple[date, date]:
         raise ValueError("month must be YYYY-MM") from error
 
 
-@dataclass(frozen=True)
-class CategorySpend:
+class CategorySpend(BaseModel):
     """Posted spend for one category after refund credits are netted."""
+
+    model_config = ConfigDict(frozen=True)
 
     category: str
     spend_cents: int
     deductible_hint_cents: int | None
 
 
-@dataclass(frozen=True)
-class MonthSummary:
+class MonthSummary(BaseModel):
     """Trusted month totals plus unsettled counts."""
+
+    model_config = ConfigDict(frozen=True)
 
     user_id: str
     month: str

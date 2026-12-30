@@ -1,11 +1,12 @@
 """A detected recurring charge series."""
 
-from dataclasses import dataclass
+from pydantic import BaseModel, ConfigDict
 
 
-@dataclass(frozen=True)
-class RepeatSeries:
+class RepeatSeries(BaseModel):
     """Charges that look like the same repeating bill."""
+
+    model_config = ConfigDict(frozen=True)
 
     recurring_series_id: str
     account_id: str

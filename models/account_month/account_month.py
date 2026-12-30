@@ -1,13 +1,14 @@
 """Checking or card movement for one month."""
 
-from dataclasses import dataclass
+from pydantic import BaseModel, ConfigDict
 
 from models.account_kind.account_kind import AccountKind
 
 
-@dataclass(frozen=True)
-class AccountMonth:
+class AccountMonth(BaseModel):
     """Posted and pending movement on one account for one month."""
+
+    model_config = ConfigDict(frozen=True)
 
     account_id: str
     kind: AccountKind
