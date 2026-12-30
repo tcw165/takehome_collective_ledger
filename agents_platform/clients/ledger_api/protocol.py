@@ -46,3 +46,7 @@ class LedgerApi(Protocol):
     ) -> dict[str, object]:
         """Set the app-owned business purpose on one transaction."""
         ...
+
+    def sync(self) -> dict[str, object]:
+        """Ask the ledger API to page Ledgerly into the ledger database."""
+        ...

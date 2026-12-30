@@ -1,16 +1,24 @@
-"""Temporal worker process. Chat turns run from the agent_run task queue."""
+"""Temporal worker process. Chat turns and Ledgerly sync run from task queues."""
 
 import asyncio
 import os
 import signal
 from datetime import timedelta
+from pathlib import Path
 
 from temporalio.worker import Worker
 
+from agents_platform.clients.ledger_sync_schedule.contract.contract import (
+    TASK_QUEUE as SYNC_TASK_QUEUE,
+)
 from workers.activities.turn_activities import TurnActivities
 from workers.di.container import WorkerContainer, prepare_app
+from workers.ledger_sync.activities import LedgerlySyncActivities
+from workers.ledger_sync.workflow import LedgerlySyncWorkflow
 from workers.workflow.contract.contract import TASK_QUEUE
 from workers.workflow.workflow import AgentWorkflow
+
+READY_PATH = Path("/tmp/worker_ready")
 
 
 def temporal_endpoint(
@@ -36,19 +44,32 @@ async def run_worker(
     container: WorkerContainer,
     shutdown: asyncio.Event,
 ) -> None:
-    """Poll the agent task queue until the process stops."""
+    """Poll the chat and Ledgerly sync task queues until the process stops."""
     activities = TurnActivities(chat_manager=container.chat_manager())
+    sync_activities = LedgerlySyncActivities(ledger_api=container.ledger_api())
     temporal_client = await container.temporal_client().get()
     task_queue = os.environ.get("TEMPORAL_AGENT_QUEUE", TASK_QUEUE)
-    worker = Worker(
+    sync_queue = os.environ.get("TEMPORAL_SYNC_QUEUE", SYNC_TASK_QUEUE)
+    chat_worker = Worker(
         temporal_client,
         task_queue=task_queue,
         workflows=[AgentWorkflow],
         activities=[activities.run_job],
         graceful_shutdown_timeout=timedelta(seconds=30),
     )
-    async with worker:
-        await shutdown.wait()
+    sync_worker = Worker(
+        temporal_client,
+        task_queue=sync_queue,
+        workflows=[LedgerlySyncWorkflow],
+        activities=[sync_activities.sync],
+        graceful_shutdown_timeout=timedelta(seconds=30),
+    )
+    async with chat_worker, sync_worker:
+        READY_PATH.write_text("ready", encoding="utf-8")
+        try:
+            await shutdown.wait()
+        finally:
+            READY_PATH.unlink(missing_ok=True)
 
 
 def main() -> None:

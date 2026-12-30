@@ -1,0 +1,12 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "di",
+    srcs = ["container.py"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/clients/ledger_sync_schedule/temporal",
+        "//agents_platform/clients/temporal/sdk",
+        "@pip//dependency_injector",
+    ],
+)

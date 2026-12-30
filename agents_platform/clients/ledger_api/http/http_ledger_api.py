@@ -16,7 +16,7 @@ class HttpLedgerApi(LedgerApi):
         self,
         *,
         ledger_api_url: str,
-        timeout_seconds: float = 5,
+        timeout_seconds: float = 30,
     ) -> None:
         self._ledger_api_url = ledger_api_url.rstrip("/")
         self._timeout_seconds = timeout_seconds
@@ -86,6 +86,10 @@ class HttpLedgerApi(LedgerApi):
             path=f"/api/transactions/{encoded_id}/purpose",
             body={"business_purpose": business_purpose},
         )
+
+    @override
+    def sync(self) -> dict[str, object]:
+        return self._request(method="POST", path="/api/sync")
 
     def _request(
         self,
