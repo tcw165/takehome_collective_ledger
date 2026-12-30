@@ -14,12 +14,16 @@ def run_once(*, container: LedgerlySyncWorkerContainer) -> int:
     """Ping Postgres, sync the seeded user, then link detected money fields."""
     ledger_db = container.ledger_db()
     ledger_db.ping()
+
     user_store = container.user_store()
-    user = user_store.get_seeded_user()
     ledgerly_sync = container.ledgerly_sync()
-    synced_count = ledgerly_sync.sync_user(user_id=user.user_id)
     money_query = container.money_query()
+
+    user = user_store.get_seeded_user()
+    synced_count = ledgerly_sync.sync_user(user_id=user.user_id)
+
     money_query.link_detected_fields(user_id=user.user_id)
+
     return synced_count
 
 
