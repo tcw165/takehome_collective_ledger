@@ -1,11 +1,12 @@
 """Flow-based safe-to-spend for one month."""
 
-from dataclasses import dataclass
+from pydantic import BaseModel, ConfigDict
 
 
-@dataclass(frozen=True)
-class SafeToSpend:
+class SafeToSpend(BaseModel):
     """Income minus trusted spend, pending, and repeats, with caveats."""
+
+    model_config = ConfigDict(frozen=True)
 
     user_id: str
     month: str
