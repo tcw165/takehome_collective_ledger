@@ -59,7 +59,7 @@ DATABASES = {
         "NAME": os.environ.get("POSTGRES_DB", "ledger"),
         "USER": os.environ.get("POSTGRES_USER", "ledger"),
         "PASSWORD": os.environ.get("POSTGRES_PASSWORD", "ledger"),
-        "HOST": os.environ.get("POSTGRES_HOST", "db"),
+        "HOST": os.environ.get("POSTGRES_HOST", "postgresdb"),
         "PORT": os.environ.get("POSTGRES_PORT", "5432"),
     }
 }

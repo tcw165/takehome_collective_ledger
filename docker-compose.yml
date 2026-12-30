@@ -5,7 +5,7 @@ services:
     ports:
       - "8080:8080"
 
-  db:
+  postgresdb:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: ledger
@@ -34,7 +34,7 @@ services:
       - ./ledger_api:/src/ledger_api
       - ./models:/src/models
     depends_on:
-      db:
+      postgresdb:
         condition: service_healthy
       vendor:
         condition: service_started
