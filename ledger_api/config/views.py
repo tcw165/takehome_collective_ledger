@@ -19,15 +19,19 @@ from models.transaction_status.transaction_status import parse_transaction_statu
 def ping(request: Request) -> Response:
     del request
     container = get_app_container()
-    container.ledger_db().ping()
-    vendor = container.ledgerly_client().health()
+    ledger_db = container.ledger_db()
+    ledgerly_client = container.ledgerly_client()
+    ledger_db.ping()
+    vendor = ledgerly_client.health()
     return Response({"db": "ok", "vendor": vendor["status"]})
 
 
 @api_view(["GET"])
 def transactions(request: Request) -> Response:
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
+    user_store = container.user_store()
+    transaction_store = container.transaction_store()
+    user = user_store.get_seeded_user()
     try:
         limit = _parse_limit(request.query_params.get("limit"))
         category = _parse_optional_category(request.query_params.get("category"))
@@ -39,7 +43,7 @@ def transactions(request: Request) -> Response:
     cursor = request.query_params.get("cursor")
     account_id = request.query_params.get("account_id")
     try:
-        page = container.transaction_store().list_transactions(
+        page = transaction_store.list_transactions(
             user_id=user.user_id,
             limit=limit,
             cursor=cursor,
@@ -63,9 +67,12 @@ def transactions(request: Request) -> Response:
 @api_view(["GET", "PATCH"])
 def transaction_detail(request: Request, transaction_id: str) -> Response:
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
+    user_store = container.user_store()
+    transaction_store = container.transaction_store()
+    ledgerly_client = container.ledgerly_client()
+    user = user_store.get_seeded_user()
     if request.method == "GET":
-        row = container.transaction_store().get_transaction(
+        row = transaction_store.get_transaction(
             user_id=user.user_id,
             transaction_id=transaction_id,
         )
@@ -88,7 +95,7 @@ def transaction_detail(request: Request, transaction_id: str) -> Response:
     if description is not None and not isinstance(description, str):
         return Response({"error": "description must be a string"}, status=400)
     try:
-        updated = container.ledgerly_client().update_transaction(
+        updated = ledgerly_client.update_transaction(
             transaction_id=transaction_id,
             category=category_text,
             description=description,
@@ -100,11 +107,11 @@ def transaction_detail(request: Request, transaction_id: str) -> Response:
         row=updated,
         synced_at=datetime.now(timezone.utc),
     )
-    container.transaction_store().upsert_from_ledgerly(
+    transaction_store.upsert_from_ledgerly(
         user_id=user.user_id,
         row=row,
     )
-    stored = container.transaction_store().get_transaction(
+    stored = transaction_store.get_transaction(
         user_id=user.user_id,
         transaction_id=transaction_id,
     )
@@ -116,7 +123,9 @@ def transaction_detail(request: Request, transaction_id: str) -> Response:
 @api_view(["PATCH"])
 def transaction_purpose(request: Request, transaction_id: str) -> Response:
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
+    user_store = container.user_store()
+    transaction_store = container.transaction_store()
+    user = user_store.get_seeded_user()
     purpose_value = request.data.get("business_purpose")
     if not isinstance(purpose_value, str):
         return Response({"error": "business_purpose is required"}, status=400)
@@ -124,7 +133,7 @@ def transaction_purpose(request: Request, transaction_id: str) -> Response:
         purpose = parse_business_purpose(purpose_value)
     except ValueError:
         return Response({"error": "unknown business_purpose"}, status=400)
-    stored = container.transaction_store().set_business_purpose(
+    stored = transaction_store.set_business_purpose(
         user_id=user.user_id,
         transaction_id=transaction_id,
         business_purpose=purpose,
@@ -137,17 +146,19 @@ def transaction_purpose(request: Request, transaction_id: str) -> Response:
 @api_view(["POST"])
 def transaction_refund_of(request: Request, transaction_id: str) -> Response:
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
+    user_store = container.user_store()
+    transaction_store = container.transaction_store()
+    user = user_store.get_seeded_user()
     refund_of_id = request.data.get("refund_of_id")
     if not isinstance(refund_of_id, str) or not refund_of_id:
         return Response({"error": "refund_of_id is required"}, status=400)
-    original = container.transaction_store().get_transaction(
+    original = transaction_store.get_transaction(
         user_id=user.user_id,
         transaction_id=refund_of_id,
     )
     if original is None:
         return Response({"error": "original transaction not found"}, status=404)
-    stored = container.transaction_store().set_refund_of_id(
+    stored = transaction_store.set_refund_of_id(
         user_id=user.user_id,
         transaction_id=transaction_id,
         refund_of_id=refund_of_id,
@@ -165,7 +176,9 @@ def summary(request: Request) -> Response:
 @api_view(["GET"])
 def accounts(request: Request) -> Response:
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
+    user_store = container.user_store()
+    money_query = container.money_query()
+    user = user_store.get_seeded_user()
     month = request.query_params.get("month")
     if month is None:
         return Response({"error": "month is required"}, status=400)
@@ -173,8 +186,8 @@ def accounts(request: Request) -> Response:
         parse_month(month)
     except ValueError:
         return Response({"error": "month must be YYYY-MM"}, status=400)
-    container.money_query().link_detected_fields(user_id=user.user_id)
-    rows = container.money_query().account_months(user_id=user.user_id, month=month)
+    money_query.link_detected_fields(user_id=user.user_id)
+    rows = money_query.account_months(user_id=user.user_id, month=month)
     return Response(
         {
             "user_id": user.user_id,
@@ -188,9 +201,11 @@ def accounts(request: Request) -> Response:
 def repeats(request: Request) -> Response:
     del request
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
-    container.money_query().link_detected_fields(user_id=user.user_id)
-    series = container.money_query().repeats(user_id=user.user_id)
+    user_store = container.user_store()
+    money_query = container.money_query()
+    user = user_store.get_seeded_user()
+    money_query.link_detected_fields(user_id=user.user_id)
+    series = money_query.repeats(user_id=user.user_id)
     return Response(
         {
             "user_id": user.user_id,
@@ -206,7 +221,9 @@ def safe_to_spend(request: Request) -> Response:
 
 def _month_read(request: Request, *, kind: str) -> Response:
     container = get_app_container()
-    user = container.user_store().get_seeded_user()
+    user_store = container.user_store()
+    money_query = container.money_query()
+    user = user_store.get_seeded_user()
     month = request.query_params.get("month")
     if month is None:
         return Response({"error": "month is required"}, status=400)
@@ -214,14 +231,14 @@ def _month_read(request: Request, *, kind: str) -> Response:
         parse_month(month)
     except ValueError:
         return Response({"error": "month must be YYYY-MM"}, status=400)
-    container.money_query().link_detected_fields(user_id=user.user_id)
+    money_query.link_detected_fields(user_id=user.user_id)
     if kind == "summary":
-        body = container.money_query().month_summary(
+        body = money_query.month_summary(
             user_id=user.user_id,
             month=month,
         )
     else:
-        body = container.money_query().safe_to_spend(
+        body = money_query.safe_to_spend(
             user_id=user.user_id,
             month=month,
         )

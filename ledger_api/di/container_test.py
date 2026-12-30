@@ -36,12 +36,15 @@ class ContainerTest(unittest.TestCase):
         self.assertIs(first_db, second_db)
         self.assertIsInstance(first_client, LedgerlyClient)
         self.assertIsInstance(first_db, LedgerDb)
-        self.assertIsInstance(container.money_query(), MoneyQuery)
+        money_query = container.money_query()
+        self.assertIsInstance(money_query, MoneyQuery)
 
     def test_django_ready_binds_container(self) -> None:
         container = get_app_container()
-        self.assertIsInstance(container.ledgerly_client(), LedgerlyClient)
-        self.assertIsInstance(container.ledger_db(), LedgerDb)
+        ledgerly_client = container.ledgerly_client()
+        ledger_db = container.ledger_db()
+        self.assertIsInstance(ledgerly_client, LedgerlyClient)
+        self.assertIsInstance(ledger_db, LedgerDb)
 
 
 if __name__ == "__main__":
