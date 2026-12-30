@@ -26,7 +26,9 @@ def _user() -> LedgerUser:
 class LedgerlySyncWorkerMainTest(unittest.TestCase):
     def test_prepare_app_builds_worker_container(self) -> None:
         container = prepare_app()
-        self.assertIs(container.ledgerly_client(), container.ledgerly_client())
+        first_ledgerly_client = container.ledgerly_client()
+        second_ledgerly_client = container.ledgerly_client()
+        self.assertIs(first_ledgerly_client, second_ledgerly_client)
 
     def test_run_once_syncs_seeded_user(self) -> None:
         decoy = Decoy()

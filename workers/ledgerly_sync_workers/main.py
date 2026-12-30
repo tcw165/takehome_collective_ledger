@@ -12,10 +12,14 @@ _LOOP_SLEEP_SECONDS = 30
 
 def run_once(*, container: LedgerlySyncWorkerContainer) -> int:
     """Ping Postgres, sync the seeded user, then link detected money fields."""
-    container.ledger_db().ping()
-    user = container.user_store().get_seeded_user()
-    synced_count = container.ledgerly_sync().sync_user(user_id=user.user_id)
-    container.money_query().link_detected_fields(user_id=user.user_id)
+    ledger_db = container.ledger_db()
+    ledger_db.ping()
+    user_store = container.user_store()
+    user = user_store.get_seeded_user()
+    ledgerly_sync = container.ledgerly_sync()
+    synced_count = ledgerly_sync.sync_user(user_id=user.user_id)
+    money_query = container.money_query()
+    money_query.link_detected_fields(user_id=user.user_id)
     return synced_count
 
 

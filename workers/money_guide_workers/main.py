@@ -40,8 +40,10 @@ async def run_worker(
     shutdown: asyncio.Event,
 ) -> None:
     """Poll the chat task queue until the process stops."""
-    activities = TurnActivities(chat_manager=container.chat_manager())
-    temporal_client = await container.temporal_client().get()
+    chat_manager = container.chat_manager()
+    temporal_client_provider = container.temporal_client()
+    activities = TurnActivities(chat_manager=chat_manager)
+    temporal_client = await temporal_client_provider.get()
     task_queue = os.environ.get("TEMPORAL_AGENT_QUEUE", TASK_QUEUE)
     chat_worker = Worker(
         temporal_client,

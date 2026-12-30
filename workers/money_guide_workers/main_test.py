@@ -14,7 +14,8 @@ class WorkerMainTest(unittest.TestCase):
         decoy.when(dynamo_db.ping()).then_return(None)
         container = WorkerContainer()
         container.dynamo_db.override(dynamo_db)
-        container.dynamo_db().ping()
+        dynamo_db = container.dynamo_db()
+        dynamo_db.ping()
         decoy.verify(dynamo_db.ping(), times=1)
 
     def test_prepare_app_builds_worker_container(self) -> None:
@@ -22,8 +23,12 @@ class WorkerMainTest(unittest.TestCase):
         first_db = container.dynamo_db()
         second_db = container.dynamo_db()
         self.assertIs(first_db, second_db)
-        self.assertIs(container.chat_manager(), container.chat_manager())
-        self.assertIs(container.temporal_client(), container.temporal_client())
+        first_chat_manager = container.chat_manager()
+        second_chat_manager = container.chat_manager()
+        self.assertIs(first_chat_manager, second_chat_manager)
+        first_temporal_client = container.temporal_client()
+        second_temporal_client = container.temporal_client()
+        self.assertIs(first_temporal_client, second_temporal_client)
 
     def test_temporal_endpoint_reads_temporal_address(self) -> None:
         host, port = temporal_endpoint()
