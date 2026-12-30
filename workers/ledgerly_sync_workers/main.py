@@ -1,16 +1,6 @@
 """Ledgerly sync worker. Pages Ledgerly into Postgres."""
 
-import os
 import time
-
-os.environ.setdefault(
-    "DJANGO_SETTINGS_MODULE",
-    "workers.ledgerly_sync_workers.settings.django_settings",
-)
-
-import django
-
-django.setup()
 
 from workers.ledgerly_sync_workers.di.container import (
     LedgerlySyncWorkerContainer,

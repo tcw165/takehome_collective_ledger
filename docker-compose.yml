@@ -130,7 +130,6 @@ services:
       POSTGRES_PASSWORD: ledger
       POSTGRES_HOST: postgresdb
       POSTGRES_PORT: "5432"
-      DJANGO_SETTINGS_MODULE: workers.ledgerly_sync_workers.settings.django_settings
       MODELS_DIR: /src/models
       PYTHONPATH: /src
     volumes:
