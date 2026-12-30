@@ -94,6 +94,40 @@ Any executable, process, or binary needs its own `di/container.py` module. That 
 
 The process container shares the lifespan of the host process. It may hold sub-containers, and those sub-containers may hold their own. Wire dependencies through the container. Do not construct clients inside a service that the container already provides.
 
+**Always declare a variable for container getters.**
+
+When code needs a service from a process container, assign the getter result to a local variable named after the getter, then call methods on that variable. Do not chain `container.foo().bar()`.
+
+before:
+```
+def run_once(*, container: LedgerlySyncWorkerContainer) -> int:
+    """Ping Postgres, sync the seeded user, then link detected money fields."""
+    container.ledger_db().ping()
+    user = container.user_store().get_seeded_user()
+    synced_count = container.ledgerly_sync().sync_user(user_id=user.user_id)
+    container.money_query().link_detected_fields(user_id=user.user_id)
+    return synced_count
+```
+
+after:
+```
+def run_once(*, container: LedgerlySyncWorkerContainer) -> int:
+    """Ping Postgres, sync the seeded user, then link detected money fields."""
+    ledger_db = container.ledger_db()
+    ledger_db.ping()
+
+    user_store = container.user_store()
+    ledgerly_sync = container.ledgerly_sync()
+    money_query = container.money_query()
+
+    user = user_store.get_seeded_user()
+    synced_count = ledgerly_sync.sync_user(user_id=user.user_id)
+
+    money_query.link_detected_fields(user_id=user.user_id)
+
+    return synced_count
+```
+
 ### Unit tests
 
 - Tests are Decoy-based. Use Decoy for test doubles in unit tests.
