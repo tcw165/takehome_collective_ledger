@@ -1,16 +1,18 @@
 """An agent user stored in DynamoDB. The id matches the ledger user id."""
 
-from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict
 
 
 SCHEMA_VERSION = 1
 
 
-@dataclass(frozen=True)
-class User:
+class User(BaseModel):
     """One chat user. ``user_id`` is the same value as the ledger user id."""
+
+    model_config = ConfigDict(frozen=True)
 
     user_id: str
     display_name: str

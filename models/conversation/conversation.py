@@ -1,8 +1,9 @@
 """One chat thread owned by a user. Stored in DynamoDB."""
 
-from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict
 
 from models.conversation_status.conversation_status import (
     ConversationStatus,
@@ -13,9 +14,10 @@ from models.conversation_status.conversation_status import (
 SCHEMA_VERSION = 1
 
 
-@dataclass(frozen=True)
-class Conversation:
+class Conversation(BaseModel):
     """One chat thread owned by a user. Stored in DynamoDB."""
+
+    model_config = ConfigDict(frozen=True)
 
     conversation_id: str
     user_id: str

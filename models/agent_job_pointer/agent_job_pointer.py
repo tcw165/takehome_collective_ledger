@@ -1,12 +1,14 @@
 """Pointer from a conversation to its current agent job."""
 
-from dataclasses import dataclass
 from typing import Any
 
+from pydantic import BaseModel, ConfigDict
 
-@dataclass(frozen=True)
-class AgentJobPointer:
+
+class AgentJobPointer(BaseModel):
     """Current job for one conversation, stored in the agent_job table."""
+
+    model_config = ConfigDict(frozen=True)
 
     conversation_id: str
     target_job_id: str
