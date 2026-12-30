@@ -16,7 +16,6 @@ from ledger_api.di.deps import (
 from ledger_api.clients.ledger_db.protocol import LedgerDb
 from ledger_api.clients.ledgerly.protocol import LedgerlyClient
 from ledger_api.money.money_query.protocol import MoneyQuery
-from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
 
 
 class ContainerTest(unittest.TestCase):
@@ -37,7 +36,6 @@ class ContainerTest(unittest.TestCase):
         self.assertIs(first_db, second_db)
         self.assertIsInstance(first_client, LedgerlyClient)
         self.assertIsInstance(first_db, LedgerDb)
-        self.assertIsInstance(container.ledgerly_sync(), LedgerlySync)
         self.assertIsInstance(container.money_query(), MoneyQuery)
 
     def test_django_ready_binds_container(self) -> None:

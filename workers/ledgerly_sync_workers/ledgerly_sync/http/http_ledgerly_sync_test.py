@@ -2,7 +2,8 @@ import os
 import unittest
 from datetime import datetime, timezone
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "ledger_api.config.settings_sqlite"
+os.environ["DJANGO_SETTINGS_MODULE"] = "workers.ledgerly_sync_workers.settings.django_settings"
+os.environ["LEDGERLY_SYNC_SQLITE"] = "1"
 
 import django
 from decoy import Decoy
@@ -19,11 +20,11 @@ from ledger_api.ledger.models import LedgerTransactionRow
 from ledger_api.stores.transaction_store.django.django_transaction_store import (
     DjangoTransactionStore,
 )
-from ledger_api.sync.ledgerly_sync.http.http_ledgerly_sync import (
+from workers.ledgerly_sync_workers.ledgerly_sync.http.http_ledgerly_sync import (
     HttpLedgerlySync,
     provide_http_ledgerly_sync,
 )
-from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
+from workers.ledgerly_sync_workers.ledgerly_sync.protocol import LedgerlySync
 from models.transaction_status.transaction_status import TransactionStatus
 
 

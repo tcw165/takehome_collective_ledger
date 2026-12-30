@@ -87,10 +87,6 @@ class HttpLedgerApi(LedgerApi):
             body={"business_purpose": business_purpose},
         )
 
-    @override
-    def sync(self) -> dict[str, object]:
-        return self._request(method="POST", path="/api/sync")
-
     def _request(
         self,
         *,

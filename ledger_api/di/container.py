@@ -12,7 +12,6 @@ from ledger_api.stores.transaction_store.django.django_transaction_store import 
 )
 from ledger_api.money.money_query.store.store_money_query import provide_store_money_query
 from ledger_api.stores.user_store.django.django_user_store import provide_django_user_store
-from ledger_api.sync.ledgerly_sync.http.http_ledgerly_sync import provide_http_ledgerly_sync
 
 
 class AppContainer(containers.DeclarativeContainer):
@@ -36,11 +35,6 @@ class AppContainer(containers.DeclarativeContainer):
     user_store = providers.Singleton(
         provide_django_user_store,
         ledger_db=ledger_db,
-    )
-    ledgerly_sync = providers.Singleton(
-        provide_http_ledgerly_sync,
-        ledgerly_client=ledgerly_client,
-        transaction_store=transaction_store,
     )
     money_query = providers.Singleton(
         provide_store_money_query,

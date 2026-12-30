@@ -7,7 +7,7 @@ from typing import override
 from ledger_api.clients.ledgerly.protocol import LedgerlyClient
 from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
 from ledger_api.stores.transaction_store.protocol import TransactionStore
-from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
+from workers.ledgerly_sync_workers.ledgerly_sync.protocol import LedgerlySync
 from models.transaction_page.transaction_page import MAX_PAGE_LIMIT
 
 

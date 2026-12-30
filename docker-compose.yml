@@ -95,7 +95,6 @@ services:
       TEMPORAL_NAMESPACE: default
       TEMPORAL_API_KEY: ""
       TEMPORAL_AGENT_QUEUE: agent_run
-      TEMPORAL_SYNC_QUEUE: ledgerly_sync
     volumes:
       - ./workers:/src/workers
       - ./agents_platform:/src/agents_platform
@@ -120,23 +119,30 @@ services:
       temporal:
         condition: service_healthy
 
-  upsert-ledger-sync-scheduler:
+  ledgerly_sync_workers:
     build:
       context: .
-      dockerfile: upsert_ledger_sync_scheduler/Dockerfile
+      dockerfile: workers/ledgerly_sync_workers/Dockerfile
     environment:
+      VENDOR_URL: http://vendor:8080
+      POSTGRES_DB: ledger
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger
+      POSTGRES_HOST: postgresdb
+      POSTGRES_PORT: "5432"
+      DJANGO_SETTINGS_MODULE: workers.ledgerly_sync_workers.settings.django_settings
+      MODELS_DIR: /src/models
       PYTHONPATH: /src
-      TEMPORAL_ADDRESS: temporal:7233
-      TEMPORAL_NAMESPACE: default
-      TEMPORAL_API_KEY: ""
     volumes:
-      - ./upsert_ledger_sync_scheduler:/src/upsert_ledger_sync_scheduler
-      - ./agents_platform:/src/agents_platform
-    restart: "no"
+      - ./workers:/src/workers
+      - ./ledger_api:/src/ledger_api
+      - ./models:/src/models
     depends_on:
-      temporal:
-        condition: service_healthy
-      money_guide_workers:
+      ledger_api:
+        condition: service_started
+      vendor:
+        condition: service_started
+      postgresdb:
         condition: service_healthy
 
   dynamodb:
