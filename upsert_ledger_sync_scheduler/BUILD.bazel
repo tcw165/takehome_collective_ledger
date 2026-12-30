@@ -1,0 +1,27 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+py_library(
+    name = "upsert_ledger_sync_scheduler",
+    srcs = ["main.py"],
+    visibility = ["//:__subpackages__"],
+    deps = ["//upsert_ledger_sync_scheduler/di"],
+)
+
+py_binary(
+    name = "upsert_ledger_sync_scheduler_bin",
+    srcs = ["__main__.py"],
+    main = "__main__.py",
+    visibility = ["//:__subpackages__"],
+    deps = [":upsert_ledger_sync_scheduler"],
+)
+
+py_test(
+    name = "main_test",
+    srcs = ["main_test.py"],
+    deps = [
+        ":upsert_ledger_sync_scheduler",
+        "//agents_platform/clients/ledger_sync_schedule",
+        "//upsert_ledger_sync_scheduler/di",
+        "@pip//decoy",
+    ],
+)

@@ -6,8 +6,10 @@ py_library(
     imports = [".."],
     visibility = ["//:__subpackages__"],
     deps = [
+        "//agents_platform/clients/ledger_sync_schedule/contract",
         "//workers/activities",
         "//workers/di",
+        "//workers/ledger_sync",
         "//workers/workflow",
         "//workers/workflow/contract",
         "@pip//temporalio",

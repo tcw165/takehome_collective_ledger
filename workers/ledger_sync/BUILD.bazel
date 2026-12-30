@@ -1,0 +1,24 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "ledger_sync",
+    srcs = [
+        "activities.py",
+        "workflow.py",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/clients/ledger_api",
+        "@pip//temporalio",
+    ],
+)
+
+py_test(
+    name = "activities_test",
+    srcs = ["activities_test.py"],
+    deps = [
+        ":ledger_sync",
+        "//agents_platform/clients/ledger_api",
+        "@pip//decoy",
+    ],
+)
