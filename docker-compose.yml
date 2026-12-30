@@ -40,7 +40,9 @@ services:
         condition: service_started
 
   web:
-    build: ./web
+    build:
+      context: .
+      dockerfile: web/Dockerfile
     environment:
       API_URL: http://ledger_api:8000
       AGENT_API_URL: http://agent_api:8010
