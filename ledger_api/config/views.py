@@ -204,16 +204,6 @@ def safe_to_spend(request: Request) -> Response:
     return _month_read(request, kind="safe_to_spend")
 
 
-@api_view(["POST"])
-def sync(request: Request) -> Response:
-    del request
-    container = get_app_container()
-    user = container.user_store().get_seeded_user()
-    synced_count = container.ledgerly_sync().sync_user(user_id=user.user_id)
-    container.money_query().link_detected_fields(user_id=user.user_id)
-    return Response({"user_id": user.user_id, "synced_count": synced_count})
-
-
 def _month_read(request: Request, *, kind: str) -> Response:
     container = get_app_container()
     user = container.user_store().get_seeded_user()

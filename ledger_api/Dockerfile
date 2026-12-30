@@ -7,4 +7,4 @@ COPY models/ /src/models/
 ENV PYTHONPATH=/src
 ENV MODELS_DIR=/src/models
 EXPOSE 8000
-CMD ["sh", "-c", "python ledger_api/manage.py migrate --noinput && python ledger_api/manage.py sync_ledgerly && python ledger_api/manage.py runserver 0.0.0.0:8000"]
+CMD ["sh", "-c", "python ledger_api/manage.py migrate --noinput && python ledger_api/manage.py runserver 0.0.0.0:8000"]

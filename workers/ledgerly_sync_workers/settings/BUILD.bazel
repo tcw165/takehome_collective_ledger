@@ -1,7 +1,8 @@
 load("@rules_python//python:defs.bzl", "py_library")
 
 py_library(
-    name = "contract",
-    srcs = ["contract.py"],
+    name = "settings",
+    srcs = ["django_settings.py"],
+    imports = ["../../.."],
     visibility = ["//:__subpackages__"],
 )

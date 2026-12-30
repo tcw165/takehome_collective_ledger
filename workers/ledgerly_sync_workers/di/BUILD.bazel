@@ -1,0 +1,18 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "di",
+    srcs = ["container.py"],
+    imports = ["../../.."],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//ledger_api/clients/ledger_db/django",
+        "//ledger_api/clients/ledgerly/http",
+        "//ledger_api/money/money_query/store",
+        "//ledger_api/stores/account_store/django",
+        "//ledger_api/stores/transaction_store/django",
+        "//ledger_api/stores/user_store/django",
+        "//workers/ledgerly_sync_workers/ledgerly_sync/http",
+        "@pip//dependency_injector",
+    ],
+)

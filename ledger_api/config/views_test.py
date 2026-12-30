@@ -28,7 +28,6 @@ from ledger_api.money.money_query.protocol import MoneyQuery
 from models.month_summary.month_summary import CategorySpend, MonthSummary
 from ledger_api.stores.transaction_store.protocol import TransactionStore
 from ledger_api.stores.user_store.protocol import UserStore
-from ledger_api.sync.ledgerly_sync.protocol import LedgerlySync
 from models.transaction_page.transaction_page import TransactionPage
 from models.transaction_status.transaction_status import TransactionStatus
 
@@ -70,7 +69,6 @@ class ViewsTest(unittest.TestCase):
         self._ledgerly = self._decoy.mock(cls=LedgerlyClient)
         self._db = self._decoy.mock(cls=LedgerDb)
         self._user_store = self._decoy.mock(cls=UserStore)
-        self._ledgerly_sync = self._decoy.mock(cls=LedgerlySync)
         self._transaction_store = self._decoy.mock(cls=TransactionStore)
         self._money_query = self._decoy.mock(cls=MoneyQuery)
         self._decoy.when(self._ledgerly.health()).then_return({"status": "ok"})
@@ -79,7 +77,6 @@ class ViewsTest(unittest.TestCase):
         container.ledgerly_client.override(providers.Object(self._ledgerly))
         container.ledger_db.override(providers.Object(self._db))
         container.user_store.override(providers.Object(self._user_store))
-        container.ledgerly_sync.override(providers.Object(self._ledgerly_sync))
         container.transaction_store.override(providers.Object(self._transaction_store))
         container.money_query.override(providers.Object(self._money_query))
         self._client = Client()
@@ -89,7 +86,6 @@ class ViewsTest(unittest.TestCase):
         container.ledgerly_client.reset_override()
         container.ledger_db.reset_override()
         container.user_store.reset_override()
-        container.ledgerly_sync.reset_override()
         container.transaction_store.reset_override()
         container.money_query.reset_override()
         reset_app_container_for_tests()
@@ -239,18 +235,6 @@ class ViewsTest(unittest.TestCase):
             ),
             times=1,
         )
-
-    def test_sync_uses_container_sync(self) -> None:
-        self._decoy.when(
-            self._ledgerly_sync.sync_user(user_id="user_seed")
-        ).then_return(5)
-        response = self._client.post("/api/sync")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(
-            response.json(),
-            {"user_id": "user_seed", "synced_count": 5},
-        )
-        self._decoy.verify(self._ledgerly_sync.sync_user(user_id="user_seed"), times=1)
 
 
 if __name__ == "__main__":

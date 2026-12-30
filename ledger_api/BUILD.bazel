@@ -7,7 +7,6 @@ py_library(
     visibility = ["//:__subpackages__"],
     deps = [
         "//ledger_api/config",  # keep
-        "//ledger_api/ledger/management/commands",  # keep
         "@pip//django",
     ],
 )
@@ -19,7 +18,6 @@ py_binary(
     visibility = ["//visibility:public"],
     deps = [
         "//ledger_api/config",  # keep
-        "//ledger_api/ledger/management/commands",  # keep
         "@pip//django",
     ],
 )

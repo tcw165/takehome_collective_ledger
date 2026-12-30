@@ -16,8 +16,8 @@ docker compose up --build
 | temporal | localhost:7233 | Temporal gRPC |
 | temporal UI | http://localhost:8233 | Temporal web UI |
 | agent_api | http://localhost:8010/health | FastAPI agent process |
-| money_guide_workers | (no port) | Temporal worker for money-guide chat jobs and Ledgerly sync |
-| upsert-ledger-sync-scheduler | (no port) | One-shot job that creates or updates the ledgerly-sync Temporal Schedule |
+| money_guide_workers | (no port) | Temporal worker for money-guide chat jobs |
+| ledgerly_sync_workers | (no port) | Pages Ledgerly into the Postgres ledger cache |
 
 On Windows, ask your AI assistant to adapt any command for PowerShell.
 

@@ -322,20 +322,6 @@ export function App() {
     }
   }
 
-  async function sync_ledgerly() {
-    set_error(null);
-    set_notice(null);
-    try {
-      const body = (await read_json("/api/sync", { method: "POST" })) as {
-        synced_count: number;
-      };
-      set_notice(`Synced ${body.synced_count} transactions from Ledgerly.`);
-      set_reload_token((value) => value + 1);
-    } catch (caught) {
-      set_error(String(caught));
-    }
-  }
-
   return (
     <main className="page">
       <style>{css}</style>
@@ -369,7 +355,6 @@ export function App() {
               </button>
             ))}
           </nav>
-          <button onClick={() => void sync_ledgerly()}>Sync Ledgerly</button>
         </div>
       </header>
 
