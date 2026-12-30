@@ -87,6 +87,9 @@ def prepare_app() -> WorkerContainer:
         os.environ.get("TEMPORAL_NAMESPACE", "default")
     )
     container.config.temporal_api_key.from_value(os.environ.get("TEMPORAL_API_KEY", ""))
+    container.config.temporal_agent_queue.from_value(
+        os.environ.get("TEMPORAL_AGENT_QUEUE", "agent_run")
+    )
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if api_key:
         container.config.openai_api_key.from_value(api_key)

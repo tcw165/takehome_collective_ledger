@@ -5,7 +5,13 @@ py_library(
     srcs = ["main.py"],
     imports = [".."],
     visibility = ["//:__subpackages__"],
-    deps = ["//workers/di"],
+    deps = [
+        "//workers/activities",
+        "//workers/di",
+        "//workers/workflow",
+        "//workers/workflow/contract",
+        "@pip//temporalio",
+    ],
 )
 
 py_test(
@@ -14,7 +20,6 @@ py_test(
     imports = [".."],
     deps = [
         ":workers",
-        "//agents_platform/chat_manager",
         "//agents_platform/clients/dynamo_db",
         "//workers/di",
         "@pip//decoy",

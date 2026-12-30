@@ -32,9 +32,10 @@ def create_app(*, container: AppContainer | None = None) -> FastAPI:
     app.dependency_overrides[get_app_container] = lambda: bound
 
     @app.get("/health")
-    def health(container: AppContainerDep) -> dict[str, str]:
+    async def health(container: AppContainerDep) -> dict[str, str]:
         container.dynamo_db().ping()
-        return {"dynamodb": "ok"}
+        await container.temporal_client().get()
+        return {"dynamodb": "ok", "temporal": "ok"}
 
     @app.post("/conversations")
     def create_conversation(
@@ -81,7 +82,7 @@ def create_app(*, container: AppContainer | None = None) -> FastAPI:
         }
 
     @app.post("/conversations/{conversation_id}/messages")
-    def post_message(
+    async def post_message(
         conversation_id: str,
         body: PostMessageBody,
         container: AppContainerDep,
@@ -95,6 +96,11 @@ def create_app(*, container: AppContainer | None = None) -> FastAPI:
             )
         except LookupError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
+        await container.agent_job_scheduler().start(
+            user_id=user.user_id,
+            conversation_id=conversation_id,
+            execution_id=job.job_id,
+        )
         return {
             "message": _message_body(message),
             "job": _job_body(job),

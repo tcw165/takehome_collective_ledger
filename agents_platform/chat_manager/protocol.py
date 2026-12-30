@@ -57,3 +57,7 @@ class ChatManager(Protocol):
     def run_queued_jobs(self) -> int:
         """Run every queued job. Returns how many jobs ran."""
         ...
+
+    def run_job(self, *, job_id: str) -> None:
+        """Run one job by id. The Temporal activity calls this."""
+        ...

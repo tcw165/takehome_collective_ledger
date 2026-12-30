@@ -1,0 +1,21 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "activities",
+    srcs = ["turn_activities.py"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/chat_manager",
+        "@pip//temporalio",
+    ],
+)
+
+py_test(
+    name = "turn_activities_test",
+    srcs = ["turn_activities_test.py"],
+    deps = [
+        ":activities",
+        "//agents_platform/chat_manager",
+        "@pip//decoy",
+    ],
+)

@@ -12,6 +12,7 @@ py_library(
         "//agents_platform/agent_tools/ledger_tools",
         "//agents_platform/agents/in_code/money_guide",
         "//agents_platform/chat_manager/store",
+        "//agents_platform/clients/agent_job_scheduler/temporal",
         "//agents_platform/clients/dynamo_db/boto",
         "//agents_platform/clients/ledger_api/http",
         "//agents_platform/clients/openai/http",

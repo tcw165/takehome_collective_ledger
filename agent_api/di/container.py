@@ -10,6 +10,9 @@ from agents_platform.chat_manager.store.store_chat_manager import provide_store_
 from agents_platform.clients.dynamo_db.boto.boto_dynamo_db import provide_boto_dynamo_db
 from agents_platform.clients.ledger_api.http.http_ledger_api import provide_http_ledger_api
 from agents_platform.clients.openai.http.http_openai import provide_http_openai
+from agents_platform.clients.agent_job_scheduler.temporal.temporal_agent_job_scheduler import (
+    provide_temporal_agent_job_scheduler,
+)
 from agents_platform.clients.temporal.sdk.sdk_temporal_client import provide_sdk_temporal_client
 from agents_platform.stores.agent_job_store.ddb.ddb_agent_job_store import provide_ddb_agent_job_store
 from agents_platform.stores.agent_user_store.ddb.ddb_agent_user_store import provide_ddb_agent_user_store
@@ -64,6 +67,11 @@ class AppContainer(containers.DeclarativeContainer):
         namespace=config.temporal_namespace,
         api_key=config.temporal_api_key,
     )
+    agent_job_scheduler = providers.Singleton(
+        provide_temporal_agent_job_scheduler,
+        client=temporal_client,
+        task_queue=config.temporal_agent_queue,
+    )
     agent_runner = providers.Singleton(
         provide_money_guide,
         ledger_tools=ledger_tools,
@@ -91,6 +99,9 @@ def prepare_app() -> AppContainer:
         os.environ.get("TEMPORAL_NAMESPACE", "default")
     )
     container.config.temporal_api_key.from_value(os.environ.get("TEMPORAL_API_KEY", ""))
+    container.config.temporal_agent_queue.from_value(
+        os.environ.get("TEMPORAL_AGENT_QUEUE", "agent_run")
+    )
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if api_key:
         container.config.openai_api_key.from_value(api_key)
