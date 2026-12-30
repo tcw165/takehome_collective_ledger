@@ -1,0 +1,21 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "psycopg",
+    srcs = ["psycopg_ledger_db.py"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//ledger_api/clients/ledger_db",
+        "@pip//psycopg",
+    ],
+)
+
+py_test(
+    name = "psycopg_ledger_db_test",
+    srcs = ["psycopg_ledger_db_test.py"],
+    deps = [
+        ":psycopg",
+        "//ledger_api/clients/ledger_db",
+        "@pip//decoy",
+    ],
+)
