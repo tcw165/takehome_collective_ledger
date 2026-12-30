@@ -12,9 +12,9 @@ from agents_platform.clients.ledger_sync_schedule.contract.contract import (
     TASK_QUEUE as SYNC_TASK_QUEUE,
 )
 from workers.activities.turn_activities import TurnActivities
-from workers.di.container import WorkerContainer, prepare_app
 from workers.ledger_sync.activities import LedgerlySyncActivities
 from workers.ledger_sync.workflow import LedgerlySyncWorkflow
+from workers.money_guide_workers.di.container import WorkerContainer, prepare_app
 from workers.workflow.contract.contract import TASK_QUEUE
 from workers.workflow.workflow import AgentWorkflow
 

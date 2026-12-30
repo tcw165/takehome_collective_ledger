@@ -3,8 +3,8 @@ import unittest
 from decoy import Decoy
 
 from agents_platform.clients.dynamo_db.protocol import DynamoDb
-from workers.di.container import WorkerContainer, prepare_app
-from workers.main import temporal_endpoint
+from workers.money_guide_workers.di.container import WorkerContainer, prepare_app
+from workers.money_guide_workers.main import temporal_endpoint
 
 
 class WorkerMainTest(unittest.TestCase):

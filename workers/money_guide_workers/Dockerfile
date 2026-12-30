@@ -7,4 +7,4 @@ COPY workers/ /src/workers/
 COPY agents_platform/ /src/agents_platform/
 COPY models/ /src/models/
 ENV PYTHONPATH=/src
-CMD ["python", "-m", "workers"]
+CMD ["python", "-m", "workers.money_guide_workers"]
