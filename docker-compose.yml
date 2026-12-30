@@ -132,16 +132,54 @@ services:
       POSTGRES_PORT: "5432"
       MODELS_DIR: /src/models
       PYTHONPATH: /src
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      TEMPORAL_API_KEY: ""
+      TEMPORAL_SYNC_QUEUE: ledgerly_sync
     volumes:
       - ./workers:/src/workers
       - ./ledger_api:/src/ledger_api
+      - ./agents_platform:/src/agents_platform
       - ./models:/src/models
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import pathlib; raise SystemExit(0 if pathlib.Path('/tmp/worker_ready').is_file() else 1)",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
     depends_on:
       ledger_api:
         condition: service_started
       vendor:
         condition: service_started
       postgresdb:
+        condition: service_healthy
+      temporal:
+        condition: service_healthy
+
+  ledger-sync-scheduler:
+    build:
+      context: .
+      dockerfile: ledger_sync_scheduler/Dockerfile
+    environment:
+      PYTHONPATH: /src
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      TEMPORAL_API_KEY: ""
+    volumes:
+      - ./ledger_sync_scheduler:/src/ledger_sync_scheduler
+      - ./agents_platform:/src/agents_platform
+    restart: "no"
+    depends_on:
+      temporal:
+        condition: service_healthy
+      ledgerly_sync_workers:
         condition: service_healthy
 
   dynamodb:
