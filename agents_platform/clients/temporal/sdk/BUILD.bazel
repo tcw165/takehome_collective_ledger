@@ -1,0 +1,17 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "sdk",
+    srcs = ["sdk_temporal_client.py"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/clients/temporal",
+        "@pip//temporalio",
+    ],
+)
+
+py_test(
+    name = "sdk_temporal_client_test",
+    srcs = ["sdk_temporal_client_test.py"],
+    deps = [":sdk"],
+)

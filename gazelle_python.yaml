@@ -18,11 +18,13 @@ manifest:
     dependency_injector: dependency_injector
     django: Django
     fastapi: fastapi
+    google.protobuf: protobuf
     h11: h11
     httpcore: httpcore
     httpx: httpx
     idna: idna
     jmespath: jmespath
+    nexusrpc: nexus_rpc
     psycopg: psycopg
     psycopg_binary: psycopg_binary
     pydantic: pydantic
@@ -32,6 +34,7 @@ manifest:
     six: six
     sqlparse: sqlparse
     starlette: starlette
+    temporalio: temporalio
     tutorial: djangorestframework
     typing_extensions: typing_extensions
     typing_inspection: typing_inspection
@@ -39,4 +42,4 @@ manifest:
     uvicorn: uvicorn
   pip_repository:
     name: pip
-integrity: b02f50947e41abf3eb784a2ff237f7084fcead9cbe062993e354f2a7a53f0394
+integrity: c288917b14b408ca83d7e8b0f1c4bde5638c99858f70c4bdd3efe3a7f8b712e2

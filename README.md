@@ -13,6 +13,8 @@ docker compose up --build
 | vendor | http://localhost:8080/v1/transactions | Ledgerly (do not edit) |
 | postgresdb | localhost:5433 | Postgres 16, user/password/db `ledger` |
 | dynamodb | localhost:8002 | DynamoDB Local for the Agent Database |
+| temporal | localhost:7233 | Temporal gRPC |
+| temporal UI | http://localhost:8233 | Temporal web UI |
 | agent_api | http://localhost:8010/health | FastAPI agent process |
 | workers | (no port) | Runs queued money-guide jobs |
 

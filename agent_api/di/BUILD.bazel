@@ -15,6 +15,7 @@ py_library(
         "//agents_platform/clients/dynamo_db/boto",
         "//agents_platform/clients/ledger_api/http",
         "//agents_platform/clients/openai/http",
+        "//agents_platform/clients/temporal/sdk",
         "//agents_platform/stores/agent_job_store/ddb",
         "//agents_platform/stores/agent_user_store/ddb",
         "//agents_platform/stores/messaging_store/ddb",
