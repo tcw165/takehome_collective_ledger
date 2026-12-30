@@ -42,4 +42,4 @@ manifest:
     uvicorn: uvicorn
   pip_repository:
     name: pip
-integrity: c288917b14b408ca83d7e8b0f1c4bde5638c99858f70c4bdd3efe3a7f8b712e2
+integrity: 31742eb19f02768bb43d5a3bb8f5c9321e8e4e8876b7a4c2ebe41bd7505e0d63
