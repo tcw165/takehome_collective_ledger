@@ -1,0 +1,21 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "temporal",
+    srcs = ["temporal_agent_job_scheduler.py"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/clients/agent_job_scheduler",
+        "//agents_platform/clients/temporal",
+        "@pip//temporalio",
+    ],
+)
+
+py_test(
+    name = "temporal_agent_job_scheduler_test",
+    srcs = ["temporal_agent_job_scheduler_test.py"],
+    deps = [
+        ":temporal",
+        "//agents_platform/clients/temporal",
+    ],
+)

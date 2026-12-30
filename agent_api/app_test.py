@@ -11,7 +11,31 @@ from agent_api.app import create_app
 from agent_api.di.container import AppContainer
 from models.agent_job.agent_job import AgentJob, AgentJobStatus
 from agents_platform.chat_manager.protocol import ChatManager
+from agents_platform.clients.agent_job_scheduler.protocol import AgentJobScheduler
 from agents_platform.clients.dynamo_db.protocol import DynamoDb
+from agents_platform.clients.temporal.protocol import TemporalClient
+
+
+class _FakeTemporalClient(TemporalClient):
+    async def get(self) -> object:
+        return object()
+
+
+class _RecordingScheduler(AgentJobScheduler):
+    def __init__(self) -> None:
+        self.started: list[tuple[str, str, str]] = []
+
+    async def start(
+        self,
+        *,
+        user_id: str,
+        conversation_id: str,
+        execution_id: str,
+    ) -> None:
+        self.started.append((user_id, conversation_id, execution_id))
+
+    async def cancel(self, *, execution_id: str) -> None:
+        del execution_id
 from models.conversation.conversation import Conversation
 from models.conversation_status.conversation_status import ConversationStatus
 from models.message.message import Message, MessageRole
@@ -35,10 +59,11 @@ class AppTest(unittest.TestCase):
         container = AppContainer()
         container.dynamo_db.override(dynamo_db)
         container.agent_user_store.override(user_store)
+        container.temporal_client.override(_FakeTemporalClient())
         client = TestClient(create_app(container=container))
         response = client.get("/health")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"dynamodb": "ok"})
+        self.assertEqual(response.json(), {"dynamodb": "ok", "temporal": "ok"})
         decoy.verify(dynamo_db.ping(), times=1)
 
     def test_create_conversation_and_queue_a_turn(self) -> None:
@@ -46,6 +71,7 @@ class AppTest(unittest.TestCase):
         dynamo_db = decoy.mock(cls=DynamoDb)
         user_store = decoy.mock(cls=AgentUserStore)
         chat_manager = decoy.mock(cls=ChatManager)
+        agent_job_scheduler = _RecordingScheduler()
         user = User(
             user_id="user_seed",
             display_name="Seed user",
@@ -91,6 +117,7 @@ class AppTest(unittest.TestCase):
         container.dynamo_db.override(dynamo_db)
         container.agent_user_store.override(user_store)
         container.chat_manager.override(chat_manager)
+        container.agent_job_scheduler.override(agent_job_scheduler)
         client = TestClient(create_app(container=container))
         created = client.post("/conversations", json={"title": "Money"})
         self.assertEqual(created.status_code, 200)
@@ -104,6 +131,10 @@ class AppTest(unittest.TestCase):
         decoy.verify(
             chat_manager.create_conversation(user_id="user_seed", title="Money"),
             times=1,
+        )
+        self.assertEqual(
+            agent_job_scheduler.started,
+            [("user_seed", "conv_1", "job_1")],
         )
 
 

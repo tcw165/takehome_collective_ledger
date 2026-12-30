@@ -141,6 +141,13 @@ class StoreChatManager(ChatManager):
             ran += 1
         return ran
 
+    @override
+    def run_job(self, *, job_id: str) -> None:
+        job = self._agent_job_store.get_job(job_id=job_id)
+        if job is None:
+            raise LookupError(job_id)
+        self._run_job(job)
+
     def _run_job(self, job: AgentJob) -> None:
         running = AgentJob(
             job_id=job.job_id,

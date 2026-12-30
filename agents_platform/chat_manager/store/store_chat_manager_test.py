@@ -113,8 +113,12 @@ class StoreChatManagerTest(unittest.TestCase):
             conversation_id=conversation.conversation_id,
             text="What is my October summary?",
         )
-        ran = manager.run_queued_jobs()
-        self.assertEqual(ran, 1)
+        job = manager.get_job_by_conversation(
+            conversation_id=conversation.conversation_id,
+        )
+        self.assertIsNotNone(job)
+        assert job is not None
+        manager.run_job(job_id=job.job_id)
         page = manager.list_messages(
             user_id="user_seed",
             conversation_id=conversation.conversation_id,

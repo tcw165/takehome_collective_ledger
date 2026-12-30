@@ -16,7 +16,7 @@ docker compose up --build
 | temporal | localhost:7233 | Temporal gRPC |
 | temporal UI | http://localhost:8233 | Temporal web UI |
 | agent_api | http://localhost:8010/health | FastAPI agent process |
-| workers | (no port) | Runs queued money-guide jobs |
+| workers | (no port) | Temporal worker for money-guide chat jobs |
 
 On Windows, ask your AI assistant to adapt any command for PowerShell.
 
