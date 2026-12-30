@@ -1,15 +1,17 @@
 """Conversation and message store protocol."""
 
-from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
+
+from pydantic import BaseModel, ConfigDict
 
 from models.conversation.conversation import Conversation
 from models.message.message import Message
 
 
-@dataclass(frozen=True)
-class MessagePage:
+class MessagePage(BaseModel):
     """One page of messages, oldest first."""
+
+    model_config = ConfigDict(frozen=True)
 
     messages: list[Message]
     next_cursor: str | None
