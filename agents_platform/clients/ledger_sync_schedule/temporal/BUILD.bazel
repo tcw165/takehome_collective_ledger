@@ -1,0 +1,24 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "temporal",
+    srcs = ["temporal_ledger_sync_schedule.py"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//agents_platform/clients/ledger_sync_schedule",
+        "//agents_platform/clients/ledger_sync_schedule/contract",
+        "//agents_platform/clients/temporal",
+        "@pip//temporalio",
+    ],
+)
+
+py_test(
+    name = "temporal_ledger_sync_schedule_test",
+    srcs = ["temporal_ledger_sync_schedule_test.py"],
+    deps = [
+        ":temporal",
+        "//agents_platform/clients/ledger_sync_schedule/contract",
+        "//agents_platform/clients/temporal",
+        "@pip//temporalio",
+    ],
+)
