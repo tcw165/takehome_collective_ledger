@@ -2,11 +2,18 @@ load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
 
 py_library(
     name = "ledgerly_sync_workers",
-    srcs = ["main.py"],
+    srcs = [
+        "activities.py",
+        "main.py",
+        "run_once.py",
+        "workflow.py",
+    ],
     imports = ["../.."],
     visibility = ["//:__subpackages__"],
     deps = [
+        "//agents_platform/clients/ledger_sync_schedule/contract",
         "//workers/ledgerly_sync_workers/di",
+        "@pip//temporalio",
     ],
 )
 
@@ -32,4 +39,19 @@ py_binary(
     main = "__main__.py",
     visibility = ["//:__subpackages__"],
     deps = [":ledgerly_sync_workers"],
+)
+
+py_test(
+    name = "activities_test",
+    srcs = ["activities_test.py"],
+    deps = [
+        ":ledgerly_sync_workers",
+        "//ledger_api/clients/ledger_db",
+        "//ledger_api/money/money_query",
+        "//ledger_api/stores/user_store",
+        "//models/ledger_user",
+        "//workers/ledgerly_sync_workers/di",
+        "//workers/ledgerly_sync_workers/ledgerly_sync",
+        "@pip//decoy",
+    ],
 )
