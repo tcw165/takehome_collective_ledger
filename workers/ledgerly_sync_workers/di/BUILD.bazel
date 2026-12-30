@@ -6,6 +6,7 @@ py_library(
     imports = ["../../.."],
     visibility = ["//:__subpackages__"],
     deps = [
+        "//agents_platform/clients/temporal/sdk",
         "//ledger_api/clients/ledger_db/psycopg",
         "//ledger_api/clients/ledgerly/http",
         "//ledger_api/money/money_query/store",

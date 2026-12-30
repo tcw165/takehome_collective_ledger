@@ -12,7 +12,7 @@ from workers.ledgerly_sync_workers.di.container import (
     prepare_app,
 )
 from workers.ledgerly_sync_workers.ledgerly_sync.protocol import LedgerlySync
-from workers.ledgerly_sync_workers.main import run_once
+from workers.ledgerly_sync_workers.main import run_once, temporal_endpoint
 
 
 def _user() -> LedgerUser:
@@ -28,7 +28,10 @@ class LedgerlySyncWorkerMainTest(unittest.TestCase):
         container = prepare_app()
         first_ledgerly_client = container.ledgerly_client()
         second_ledgerly_client = container.ledgerly_client()
+        first_temporal_client = container.temporal_client()
+        second_temporal_client = container.temporal_client()
         self.assertIs(first_ledgerly_client, second_ledgerly_client)
+        self.assertIs(first_temporal_client, second_temporal_client)
 
     def test_run_once_syncs_seeded_user(self) -> None:
         decoy = Decoy()
@@ -53,6 +56,11 @@ class LedgerlySyncWorkerMainTest(unittest.TestCase):
         decoy.verify(user_store.get_seeded_user(), times=1)
         decoy.verify(ledgerly_sync.sync_user(user_id="user_seed"), times=1)
         decoy.verify(money_query.link_detected_fields(user_id="user_seed"), times=1)
+
+    def test_temporal_endpoint_reads_temporal_address(self) -> None:
+        host, port = temporal_endpoint()
+        self.assertEqual(host, "localhost")
+        self.assertEqual(port, 7233)
 
 
 if __name__ == "__main__":

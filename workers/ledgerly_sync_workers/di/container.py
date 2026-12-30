@@ -8,6 +8,9 @@ import os
 
 from dependency_injector import containers, providers
 
+from agents_platform.clients.temporal.sdk.sdk_temporal_client import (
+    provide_sdk_temporal_client,
+)
 from ledger_api.clients.ledger_db.psycopg.psycopg_ledger_db import (
     provide_psycopg_connection,
     provide_psycopg_ledger_db,
@@ -64,6 +67,12 @@ class LedgerlySyncWorkerContainer(containers.DeclarativeContainer):
         transaction_store=transaction_store,
         account_store=account_store,
     )
+    temporal_client = providers.Singleton(
+        provide_sdk_temporal_client,
+        address=config.temporal_address,
+        namespace=config.temporal_namespace,
+        api_key=config.temporal_api_key,
+    )
 
 
 def prepare_app() -> LedgerlySyncWorkerContainer:
@@ -72,5 +81,10 @@ def prepare_app() -> LedgerlySyncWorkerContainer:
     container.config.vendor_url.from_value(
         os.environ.get("VENDOR_URL", "http://vendor:8080")
     )
+    container.config.temporal_address.from_value(os.environ.get("TEMPORAL_ADDRESS", ""))
+    container.config.temporal_namespace.from_value(
+        os.environ.get("TEMPORAL_NAMESPACE", "default")
+    )
+    container.config.temporal_api_key.from_value(os.environ.get("TEMPORAL_API_KEY", ""))
     container.check_dependencies()
     return container
