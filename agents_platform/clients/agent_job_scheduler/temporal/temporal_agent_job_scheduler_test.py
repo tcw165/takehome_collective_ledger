@@ -1,5 +1,8 @@
 import asyncio
 import unittest
+from typing import cast
+
+from temporalio.client import Client
 
 from agents_platform.clients.agent_job_scheduler.temporal.temporal_agent_job_scheduler import (
     TemporalAgentJobScheduler,
@@ -19,8 +22,8 @@ class _FakeTemporalClient(TemporalClient):
     def __init__(self, sdk_client: _RecordingSdkClient) -> None:
         self._sdk_client = sdk_client
 
-    async def get(self) -> _RecordingSdkClient:
-        return self._sdk_client
+    async def get(self) -> Client:
+        return cast(Client, self._sdk_client)
 
 
 class TemporalAgentJobSchedulerTest(unittest.TestCase):

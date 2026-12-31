@@ -2,13 +2,13 @@
 
 import asyncio
 from collections.abc import Awaitable, Callable
-from typing import Any, override
+from typing import override
 
 from temporalio.client import Client
 
 from agents_platform.clients.temporal.protocol import TemporalClient
 
-ConnectFn = Callable[..., Awaitable[Any]]
+ConnectFn = Callable[..., Awaitable[Client]]
 
 
 class SdkTemporalClient(TemporalClient):
@@ -26,11 +26,11 @@ class SdkTemporalClient(TemporalClient):
         self._namespace = namespace or "default"
         self._api_key = api_key or ""
         self._connect = connect or Client.connect
-        self._client: Any | None = None
+        self._client: Client | None = None
         self._lock = asyncio.Lock()
 
     @override
-    async def get(self) -> Any:
+    async def get(self) -> Client:
         """Connect on the first call. Later calls return the same client."""
         if self._client is not None:
             return self._client
@@ -43,7 +43,10 @@ class SdkTemporalClient(TemporalClient):
                     api_key=api_key,
                     tls=api_key is not None,
                 )
-        return self._client
+        connected_client = self._client
+        if connected_client is None:
+            raise RuntimeError("Temporal client is not connected")
+        return connected_client
 
 
 def provide_sdk_temporal_client(

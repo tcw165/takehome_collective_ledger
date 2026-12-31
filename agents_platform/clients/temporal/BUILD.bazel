@@ -4,6 +4,7 @@ py_library(
     name = "temporal",
     srcs = ["protocol.py"],
     visibility = ["//:__subpackages__"],
+    deps = ["@pip//temporalio"],
 )
 
 py_test(

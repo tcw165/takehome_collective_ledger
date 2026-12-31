@@ -1,7 +1,13 @@
 import asyncio
 import unittest
+from typing import cast
 
-from agents_platform.clients.temporal.sdk.sdk_temporal_client import SdkTemporalClient
+from temporalio.client import Client
+
+from agents_platform.clients.temporal.sdk.sdk_temporal_client import (
+    ConnectFn,
+    SdkTemporalClient,
+)
 
 
 class _RecordingConnect:
@@ -21,7 +27,7 @@ class SdkTemporalClientTest(unittest.TestCase):
             address="localhost:7233",
             namespace="default",
             api_key="",
-            connect=connect,
+            connect=cast(ConnectFn, connect),
         )
         first, second = asyncio.run(_get_twice(client))
         self.assertIs(first, second)
@@ -46,7 +52,7 @@ class SdkTemporalClientTest(unittest.TestCase):
             address="temporal.example:7233",
             namespace="default",
             api_key="key",
-            connect=connect,
+            connect=cast(ConnectFn, connect),
         )
         first, second = asyncio.run(_get_twice(client))
         self.assertIs(first, second)
@@ -65,7 +71,7 @@ class SdkTemporalClientTest(unittest.TestCase):
         )
 
 
-async def _get_twice(client: SdkTemporalClient) -> tuple[object, object]:
+async def _get_twice(client: SdkTemporalClient) -> tuple[Client, Client]:
     first = await client.get()
     second = await client.get()
     return first, second

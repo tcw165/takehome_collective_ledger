@@ -1,11 +1,13 @@
 import os
 import unittest
 from datetime import datetime, timezone
+from typing import cast
 
 os.environ.setdefault("DYNAMODB_ENDPOINT_URL", "http://127.0.0.1:8002")
 
 from decoy import Decoy
 from fastapi.testclient import TestClient
+from temporalio.client import Client
 
 from agent_api.app import create_app
 from agent_api.di.container import AppContainer
@@ -17,8 +19,8 @@ from agents_platform.clients.temporal.protocol import TemporalClient
 
 
 class _FakeTemporalClient(TemporalClient):
-    async def get(self) -> object:
-        return object()
+    async def get(self) -> Client:
+        return cast(Client, object())
 
 
 class _RecordingScheduler(AgentJobScheduler):
