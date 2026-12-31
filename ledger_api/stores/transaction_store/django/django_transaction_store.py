@@ -5,6 +5,7 @@ from typing import override
 
 from models.business_purpose.business_purpose import BusinessPurpose, parse_business_purpose
 from models.category.category import Category, parse_category
+from models.category_filter.category_filter import CategoryFilterOptions
 from ledger_api.clients.ledger_db.protocol import LedgerDb
 from models.direction.direction import parse_direction
 from models.ledger_transaction.ledger_transaction import LedgerTransaction
@@ -102,7 +103,8 @@ class DjangoTransactionStore(TransactionStore):
         user_id: str,
         limit: int,
         cursor: str | None,
-        category: Category | None,
+        categories: list[Category],
+        include_uncategorized: bool,
         posted_from: date | None,
         posted_to: date | None,
         account_id: str | None,
@@ -113,8 +115,15 @@ class DjangoTransactionStore(TransactionStore):
 
         page_limit = _clamp_limit(limit)
         query = LedgerTransactionRow.objects.filter(user_id=user_id)
-        if category is not None:
-            query = query.filter(category=category.value)
+        if categories or include_uncategorized:
+            category_query = Q()
+            if categories:
+                category_query |= Q(
+                    category__in=[item.value for item in categories]
+                )
+            if include_uncategorized:
+                category_query |= Q(category__isnull=True)
+            query = query.filter(category_query)
         if posted_from is not None:
             query = query.filter(posted_on__gte=posted_from)
         if posted_to is not None:
@@ -143,6 +152,31 @@ class DjangoTransactionStore(TransactionStore):
         return TransactionPage(
             transactions=[_to_model(row) for row in page_rows],
             next_cursor=next_cursor,
+        )
+
+    @override
+    def list_categories(
+        self,
+        *,
+        user_id: str,
+    ) -> CategoryFilterOptions:
+        from ledger_api.ledger.models import LedgerTransactionRow
+
+        rows = LedgerTransactionRow.objects.filter(user_id=user_id)
+        categories = sorted(
+            {
+                category
+                for category in rows.exclude(category__isnull=True).values_list(
+                    "category",
+                    flat=True,
+                )
+                if category
+            }
+        )
+        has_uncategorized = rows.filter(category__isnull=True).exists()
+        return CategoryFilterOptions(
+            categories=categories,
+            has_uncategorized=has_uncategorized,
         )
 
     @override

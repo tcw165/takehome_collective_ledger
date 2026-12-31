@@ -6,6 +6,7 @@ from typing import override
 from ledger_api.stores.transaction_store.protocol import TransactionStore
 from models.business_purpose.business_purpose import BusinessPurpose, parse_business_purpose
 from models.category.category import Category, parse_category
+from models.category_filter.category_filter import CategoryFilterOptions
 from models.direction.direction import parse_direction
 from models.ledger_transaction.ledger_transaction import LedgerTransaction
 from models.transaction_cursor.transaction_cursor import (
@@ -147,7 +148,8 @@ class PsycopgTransactionStore(TransactionStore):
         user_id: str,
         limit: int,
         cursor: str | None,
-        category: Category | None,
+        categories: list[Category],
+        include_uncategorized: bool,
         posted_from: date | None,
         posted_to: date | None,
         account_id: str | None,
@@ -156,9 +158,15 @@ class PsycopgTransactionStore(TransactionStore):
         page_limit = _clamp_limit(limit)
         clauses = ["user_id = %s"]
         params: list[object] = [user_id]
-        if category is not None:
-            clauses.append("category = %s")
-            params.append(category.value)
+        if categories or include_uncategorized:
+            category_clauses: list[str] = []
+            if categories:
+                placeholders = ", ".join(["%s"] * len(categories))
+                category_clauses.append(f"category IN ({placeholders})")
+                params.extend(item.value for item in categories)
+            if include_uncategorized:
+                category_clauses.append("category IS NULL")
+            clauses.append("(" + " OR ".join(category_clauses) + ")")
         if posted_from is not None:
             clauses.append("posted_on >= %s")
             params.append(posted_from)
@@ -201,6 +209,38 @@ class PsycopgTransactionStore(TransactionStore):
         return TransactionPage(
             transactions=[_to_model(row) for row in page_rows],
             next_cursor=next_cursor,
+        )
+
+    @override
+    def list_categories(
+        self,
+        *,
+        user_id: str,
+    ) -> CategoryFilterOptions:
+        with self._connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT DISTINCT category
+                FROM ledger_transaction
+                WHERE user_id = %s AND category IS NOT NULL
+                ORDER BY category
+                """,
+                (user_id,),
+            )
+            categories = [str(row[0]) for row in cursor.fetchall()]
+            cursor.execute(
+                """
+                SELECT 1
+                FROM ledger_transaction
+                WHERE user_id = %s AND category IS NULL
+                LIMIT 1
+                """,
+                (user_id,),
+            )
+            has_uncategorized = cursor.fetchone() is not None
+        return CategoryFilterOptions(
+            categories=categories,
+            has_uncategorized=has_uncategorized,
         )
 
     @override

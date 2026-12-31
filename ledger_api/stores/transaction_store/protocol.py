@@ -9,6 +9,7 @@ from typing import Protocol, runtime_checkable
 
 from models.business_purpose.business_purpose import BusinessPurpose
 from models.category.category import Category
+from models.category_filter.category_filter import CategoryFilterOptions
 from models.ledger_transaction.ledger_transaction import LedgerTransaction
 from models.transaction_page.transaction_page import TransactionPage
 from models.transaction_status.transaction_status import TransactionStatus
@@ -42,7 +43,8 @@ class TransactionStore(Protocol):
         user_id: str,
         limit: int,
         cursor: str | None,
-        category: Category | None,
+        categories: list[Category],
+        include_uncategorized: bool,
         posted_from: date | None,
         posted_to: date | None,
         account_id: str | None,
@@ -51,8 +53,18 @@ class TransactionStore(Protocol):
         """Return one page.
 
         ``cursor`` is the previous ``next_cursor``, or None for the first page.
-        ``next_cursor`` is None on the last page.
+        ``next_cursor`` is None on the last page. Empty ``categories`` and
+        ``include_uncategorized`` False means no category filter. Otherwise
+        rows match any selected category, including uncategorized.
         """
+        ...
+
+    def list_categories(
+        self,
+        *,
+        user_id: str,
+    ) -> CategoryFilterOptions:
+        """Return distinct categories registered for the user."""
         ...
 
     def list_all_for_user(

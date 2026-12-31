@@ -8,10 +8,14 @@ from rest_framework.response import Response
 
 from models.business_purpose.business_purpose import parse_business_purpose
 from models.category.category import parse_category
+from models.category_filter.category_filter import parse_category_filters
 from ledger_api.di.deps import get_app_container
 from models.ledger_transaction.ledger_transaction import parse_ledgerly_transaction
 from models.month_summary.month_summary import parse_month
-from models.transaction_page.transaction_page import DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT
+from models.transaction_page.transaction_page import (
+    DEFAULT_PAGE_LIMIT,
+    PAGE_SIZE_OPTIONS,
+)
 from models.transaction_status.transaction_status import parse_transaction_status
 
 
@@ -34,7 +38,9 @@ def transactions(request: Request) -> Response:
     user = user_store.get_seeded_user()
     try:
         limit = _parse_limit(request.query_params.get("limit"))
-        category = _parse_optional_category(request.query_params.get("category"))
+        categories, include_uncategorized = parse_category_filters(
+            request.query_params.getlist("category")
+        )
         posted_from = _parse_optional_date(request.query_params.get("posted_from"))
         posted_to = _parse_optional_date(request.query_params.get("posted_to"))
         status = _parse_optional_status(request.query_params.get("status"))
@@ -47,12 +53,14 @@ def transactions(request: Request) -> Response:
             user_id=user.user_id,
             limit=limit,
             cursor=cursor,
-            category=category,
+            categories=categories,
+            include_uncategorized=include_uncategorized,
             posted_from=posted_from,
             posted_to=posted_to,
             account_id=account_id,
             status=status,
         )
+        category_options = transaction_store.list_categories(user_id=user.user_id)
     except ValueError as error:
         return Response({"error": str(error)}, status=400)
     return Response(
@@ -60,6 +68,8 @@ def transactions(request: Request) -> Response:
             "user_id": user.user_id,
             "transactions": [row.to_api() for row in page.transactions],
             "next_cursor": page.next_cursor,
+            "page_size_options": list(PAGE_SIZE_OPTIONS),
+            "categories": category_options.chip_values(),
         }
     )
 
@@ -79,19 +89,24 @@ def transaction_detail(request: Request, transaction_id: str) -> Response:
         if row is None:
             return Response({"error": "not found"}, status=404)
         return Response(row.to_api())
+    has_category = "category" in request.data
     category_value = request.data.get("category", None)
     description = request.data.get("description", None)
-    if category_value is None and description is None:
+    if not has_category and description is None:
         return Response({"error": "category or description is required"}, status=400)
     category_text = None
-    if category_value is not None:
-        if not isinstance(category_value, str):
+    clear_category = False
+    if has_category:
+        if category_value is None:
+            clear_category = True
+        elif not isinstance(category_value, str):
             return Response({"error": "category must be a string"}, status=400)
-        try:
-            parse_category(category_value)
-        except ValueError:
-            return Response({"error": "unknown category"}, status=400)
-        category_text = category_value
+        else:
+            try:
+                parse_category(category_value)
+            except ValueError:
+                return Response({"error": "unknown category"}, status=400)
+            category_text = category_value
     if description is not None and not isinstance(description, str):
         return Response({"error": "description must be a string"}, status=400)
     try:
@@ -99,6 +114,7 @@ def transaction_detail(request: Request, transaction_id: str) -> Response:
             transaction_id=transaction_id,
             category=category_text,
             description=description,
+            clear_category=clear_category,
         )
     except RuntimeError as error:
         return Response({"error": str(error)}, status=502)
@@ -252,15 +268,9 @@ def _parse_limit(value: str | None) -> int:
         limit = int(value)
     except ValueError as error:
         raise ValueError("limit must be an integer") from error
-    if limit < 1 or limit > MAX_PAGE_LIMIT:
-        raise ValueError("limit must be between 1 and 100")
+    if limit not in PAGE_SIZE_OPTIONS:
+        raise ValueError("limit must be 25, 50, 75, or 100")
     return limit
-
-
-def _parse_optional_category(value: str | None):
-    if value is None or value == "":
-        return None
-    return parse_category(value)
 
 
 def _parse_optional_date(value: str | None) -> date | None:

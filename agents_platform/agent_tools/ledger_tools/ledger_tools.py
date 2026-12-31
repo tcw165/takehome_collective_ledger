@@ -27,10 +27,13 @@ class LedgerTools:
         Pass ``limit`` and ``cursor``. Filter by category, posted dates,
         account, or status when the user asks for a slice of the ledger.
         """
+        categories = [] if category is None or category == "uncategorized" else [category]
+        include_uncategorized = category == "uncategorized"
         page = self._ledger_api.list_transactions(
             limit=limit,
             cursor=cursor,
-            category=category,
+            categories=categories,
+            include_uncategorized=include_uncategorized,
             posted_from=posted_from,
             posted_to=posted_to,
             account_id=account_id,
@@ -47,7 +50,7 @@ class LedgerTools:
         return json.dumps(self._ledger_api.month_summary(month=month))
 
     def unsettled_inbox(self, *, limit: int = 100, cursor: str | None = None) -> str:
-        """List pending, uncategorized, or unknown-purpose rows.
+        """List pending or uncategorized rows.
 
         Pass ``limit`` and ``cursor``. These rows stay visible and stay out
         of trusted month totals until the user settles them.
@@ -55,7 +58,8 @@ class LedgerTools:
         page = self._ledger_api.list_transactions(
             limit=limit,
             cursor=cursor,
-            category=None,
+            categories=[],
+            include_uncategorized=False,
             posted_from=None,
             posted_to=None,
             account_id=None,
@@ -68,11 +72,7 @@ class LedgerTools:
             row
             for row in rows
             if isinstance(row, dict)
-            and (
-                row.get("status") == "pending"
-                or row.get("category") is None
-                or row.get("business_purpose") == "unknown"
-            )
+            and (row.get("status") == "pending" or row.get("category") is None)
         ]
         return json.dumps(
             {
@@ -81,10 +81,11 @@ class LedgerTools:
             }
         )
 
-    def recategorize(self, *, transaction_id: str, category: str) -> str:
+    def recategorize(self, *, transaction_id: str, category: str | None) -> str:
         """Set a transaction category through the ledger API.
 
         The ledger API writes Ledgerly, then stores the updated row.
+        ``None`` clears the category back to uncategorized.
         """
         return json.dumps(
             self._ledger_api.recategorize(
@@ -192,7 +193,11 @@ class LedgerTools:
         if name == "recategorize":
             return self.recategorize(
                 transaction_id=str(arguments["transaction_id"]),
-                category=str(arguments["category"]),
+                category=(
+                    None
+                    if arguments.get("category") in (None, "", "uncategorized")
+                    else str(arguments["category"])
+                ),
             )
         if name == "set_business_purpose":
             return self.set_business_purpose(

@@ -18,6 +18,7 @@ py_library(
         "//ledger_api/ledger",  # keep
         "//models/business_purpose",
         "//models/category",
+        "//models/category_filter",
         "//models/ledger_transaction",
         "//models/month_summary",
         "//models/transaction_page",
@@ -53,6 +54,7 @@ py_test(
         "//ledger_api/stores/user_store",
         "//models/business_purpose",
         "//models/category",
+        "//models/category_filter",
         "//models/direction",
         "//models/ledger_transaction",
         "//models/ledger_user",

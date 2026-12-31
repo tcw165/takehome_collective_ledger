@@ -45,9 +45,12 @@ class LedgerlyClient(Protocol):
         transaction_id: str,
         category: str | None,
         description: str | None,
+        clear_category: bool,
     ) -> dict[str, object]:
         """Change category and/or description.
 
-        ``None`` leaves that field unchanged. Returns the updated transaction.
+        ``None`` leaves that field unchanged unless ``clear_category`` is
+        True, in which case Ledgerly stores a null category. Returns the
+        updated transaction.
         """
         ...
