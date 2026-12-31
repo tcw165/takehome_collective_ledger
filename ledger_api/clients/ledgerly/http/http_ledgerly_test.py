@@ -112,9 +112,17 @@ class HttpLedgerlyTest(unittest.TestCase):
             transaction_id="txn_000001",
             category="travel",
             description=None,
+            clear_category=False,
         )
         self.assertEqual(updated["category"], "travel")
         self.assertEqual(updated["description"], "Client coffee")
+        cleared = self._client.update_transaction(
+            transaction_id="txn_000001",
+            category=None,
+            description=None,
+            clear_category=True,
+        )
+        self.assertIsNone(cleared["category"])
 
 
 if __name__ == "__main__":

@@ -85,7 +85,8 @@ class DjangoTransactionStoreTest(unittest.TestCase):
             user_id="user_seed",
             limit=2,
             cursor=None,
-            category=None,
+            categories=[],
+            include_uncategorized=False,
             posted_from=None,
             posted_to=None,
             account_id=None,
@@ -100,7 +101,8 @@ class DjangoTransactionStoreTest(unittest.TestCase):
             user_id="user_seed",
             limit=2,
             cursor=first.next_cursor,
-            category=None,
+            categories=[],
+            include_uncategorized=False,
             posted_from=None,
             posted_to=None,
             account_id=None,
@@ -114,7 +116,8 @@ class DjangoTransactionStoreTest(unittest.TestCase):
             user_id="user_seed",
             limit=2,
             cursor=second.next_cursor,
-            category=None,
+            categories=[],
+            include_uncategorized=False,
             posted_from=None,
             posted_to=None,
             account_id=None,
@@ -149,7 +152,8 @@ class DjangoTransactionStoreTest(unittest.TestCase):
             user_id="user_seed",
             limit=2,
             cursor=None,
-            category=Category.meals,
+            categories=[Category.meals],
+            include_uncategorized=False,
             posted_from=None,
             posted_to=None,
             account_id=None,
@@ -160,7 +164,8 @@ class DjangoTransactionStoreTest(unittest.TestCase):
             user_id="user_seed",
             limit=2,
             cursor=first.next_cursor,
-            category=Category.meals,
+            categories=[Category.meals],
+            include_uncategorized=False,
             posted_from=None,
             posted_to=None,
             account_id=None,
@@ -192,6 +197,87 @@ class DjangoTransactionStoreTest(unittest.TestCase):
         assert stored is not None
         self.assertEqual(stored.category, Category.travel)
         self.assertEqual(stored.business_purpose, BusinessPurpose.business)
+
+    def test_date_range_is_inclusive(self) -> None:
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(transaction_id="txn_early", posted_on=date(2026, 10, 10)),
+        )
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(transaction_id="txn_mid", posted_on=date(2026, 10, 14)),
+        )
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(transaction_id="txn_late", posted_on=date(2026, 10, 28)),
+        )
+        page = self._store.list_transactions(
+            user_id="user_seed",
+            limit=50,
+            cursor=None,
+            categories=[],
+            include_uncategorized=False,
+            posted_from=date(2026, 10, 14),
+            posted_to=date(2026, 10, 28),
+            account_id=None,
+            status=None,
+        )
+        self.assertEqual(
+            [row.transaction_id for row in page.transactions],
+            ["txn_late", "txn_mid"],
+        )
+
+    def test_multi_category_and_uncategorized_filter(self) -> None:
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(
+                transaction_id="txn_meals",
+                posted_on=date(2026, 10, 20),
+                category=Category.meals,
+            ),
+        )
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(
+                transaction_id="txn_travel",
+                posted_on=date(2026, 10, 19),
+                category=Category.travel,
+            ),
+        )
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(
+                transaction_id="txn_none",
+                posted_on=date(2026, 10, 18),
+                category=None,
+            ),
+        )
+        self._store.upsert_from_ledgerly(
+            user_id="user_seed",
+            row=_row(
+                transaction_id="txn_soft",
+                posted_on=date(2026, 10, 17),
+                category=Category.software,
+            ),
+        )
+        page = self._store.list_transactions(
+            user_id="user_seed",
+            limit=50,
+            cursor=None,
+            categories=[Category.meals, Category.travel],
+            include_uncategorized=True,
+            posted_from=None,
+            posted_to=None,
+            account_id=None,
+            status=None,
+        )
+        self.assertEqual(
+            [row.transaction_id for row in page.transactions],
+            ["txn_meals", "txn_travel", "txn_none"],
+        )
+        options = self._store.list_categories(user_id="user_seed")
+        self.assertEqual(options.categories, ["meals", "software", "travel"])
+        self.assertTrue(options.has_uncategorized)
 
 
 if __name__ == "__main__":

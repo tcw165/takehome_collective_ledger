@@ -63,9 +63,12 @@ class HttpLedgerly(LedgerlyClient):
         transaction_id: str,
         category: str | None,
         description: str | None,
+        clear_category: bool,
     ) -> dict[str, object]:
         body: dict[str, object] = {}
-        if category is not None:
+        if clear_category:
+            body["category"] = None
+        elif category is not None:
             body["category"] = category
         if description is not None:
             body["description"] = description

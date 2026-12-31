@@ -27,25 +27,28 @@ class HttpLedgerApi(LedgerApi):
         *,
         limit: int,
         cursor: str | None,
-        category: str | None,
+        categories: list[str],
+        include_uncategorized: bool,
         posted_from: str | None,
         posted_to: str | None,
         account_id: str | None,
         status: str | None,
     ) -> dict[str, object]:
-        query: dict[str, str] = {"limit": str(limit)}
+        query: list[tuple[str, str]] = [("limit", str(limit))]
         if cursor is not None:
-            query["cursor"] = cursor
-        if category is not None:
-            query["category"] = category
+            query.append(("cursor", cursor))
+        for category in categories:
+            query.append(("category", category))
+        if include_uncategorized:
+            query.append(("category", "uncategorized"))
         if posted_from is not None:
-            query["posted_from"] = posted_from
+            query.append(("posted_from", posted_from))
         if posted_to is not None:
-            query["posted_to"] = posted_to
+            query.append(("posted_to", posted_to))
         if account_id is not None:
-            query["account_id"] = account_id
+            query.append(("account_id", account_id))
         if status is not None:
-            query["status"] = status
+            query.append(("status", status))
         encoded = urllib.parse.urlencode(query)
         return self._request(method="GET", path=f"/api/transactions?{encoded}")
 
@@ -64,7 +67,7 @@ class HttpLedgerApi(LedgerApi):
         self,
         *,
         transaction_id: str,
-        category: str,
+        category: str | None,
     ) -> dict[str, object]:
         encoded_id = urllib.parse.quote(transaction_id, safe="")
         return self._request(

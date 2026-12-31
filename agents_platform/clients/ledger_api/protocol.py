@@ -12,7 +12,8 @@ class LedgerApi(Protocol):
         *,
         limit: int,
         cursor: str | None,
-        category: str | None,
+        categories: list[str],
+        include_uncategorized: bool,
         posted_from: str | None,
         posted_to: str | None,
         account_id: str | None,
@@ -33,9 +34,12 @@ class LedgerApi(Protocol):
         self,
         *,
         transaction_id: str,
-        category: str,
+        category: str | None,
     ) -> dict[str, object]:
-        """Write category through the ledger API so Ledgerly stays in sync."""
+        """Write category through the ledger API so Ledgerly stays in sync.
+
+        ``None`` clears the category back to uncategorized.
+        """
         ...
 
     def set_business_purpose(

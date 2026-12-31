@@ -143,6 +143,32 @@ class StoreMoneyQueryTest(unittest.TestCase):
         self.assertEqual(summary.pending_count, 1)
         self.assertEqual(summary.uncategorized_count, 1)
 
+    def test_posted_uncategorized_spend_counts_in_totals(self) -> None:
+        rows = list(_SEED) + [
+            _row(
+                transaction_id="txn_000006",
+                posted_on=date(2026, 10, 10),
+                amount_cents=1200,
+                direction=Direction.debit,
+                category=None,
+            )
+        ]
+        self._decoy.when(
+            self._transactions.list_all_for_user(user_id="user_seed")
+        ).then_return(rows)
+        summary = self._query.month_summary(user_id="user_seed", month="2026-10")
+        by_category = {row.category: row.spend_cents for row in summary.spend_by_category}
+        self.assertEqual(by_category["uncategorized"], 1200)
+        self.assertEqual(summary.spend_cents, 5799)
+
+    def test_october_seed_safe_to_spend_skips_posted_figma_repeat(self) -> None:
+        safe = self._query.safe_to_spend(user_id="user_seed", month="2026-10")
+        self.assertEqual(safe.income_cents, 850000)
+        self.assertEqual(safe.spend_cents, 4599)
+        self.assertEqual(safe.pending_out_cents, 31275)
+        self.assertEqual(safe.repeat_cents, 0)
+        self.assertEqual(safe.safe_to_spend_cents, 814126)
+
     def test_repeats_detect_figma_monthly_seat(self) -> None:
         series = self._query.repeats(user_id="user_seed")
         self.assertEqual(len(series), 1)

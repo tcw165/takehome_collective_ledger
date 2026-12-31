@@ -15,7 +15,8 @@ class LedgerToolsTest(unittest.TestCase):
             ledger_api.list_transactions(
                 limit=2,
                 cursor="abc",
-                category="meals",
+                categories=["meals"],
+                include_uncategorized=False,
                 posted_from=None,
                 posted_to=None,
                 account_id=None,
@@ -31,7 +32,8 @@ class LedgerToolsTest(unittest.TestCase):
             ledger_api.list_transactions(
                 limit=2,
                 cursor="abc",
-                category="meals",
+                categories=["meals"],
+                include_uncategorized=False,
                 posted_from=None,
                 posted_to=None,
                 account_id=None,
@@ -47,7 +49,8 @@ class LedgerToolsTest(unittest.TestCase):
             ledger_api.list_transactions(
                 limit=100,
                 cursor=None,
-                category=None,
+                categories=[],
+                include_uncategorized=False,
                 posted_from=None,
                 posted_to=None,
                 account_id=None,

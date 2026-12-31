@@ -1,0 +1,22 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "category_filter",
+    srcs = ["category_filter.py"],
+    imports = ["../.."],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//models/category",
+        "@pip//pydantic",
+    ],
+)
+
+py_test(
+    name = "category_filter_test",
+    srcs = ["category_filter_test.py"],
+    imports = ["../.."],
+    deps = [
+        ":category_filter",
+        "//models/category",
+    ],
+)

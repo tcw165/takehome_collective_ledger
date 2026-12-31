@@ -8,6 +8,7 @@ py_library(
     deps = [
         "//models/business_purpose",
         "//models/category",
+        "//models/category_filter",
         "//models/ledger_transaction",
         "//models/transaction_page",
         "//models/transaction_status",

@@ -11,6 +11,7 @@ py_library(
         "//ledger_api/stores/transaction_store",
         "//models/business_purpose",
         "//models/category",
+        "//models/category_filter",
         "//models/direction",
         "//models/ledger_transaction",
         "//models/transaction_cursor",

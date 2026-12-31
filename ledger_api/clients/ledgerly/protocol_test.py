@@ -30,8 +30,9 @@ class _FullClient:
         transaction_id: str,
         category: str | None,
         description: str | None,
+        clear_category: bool,
     ) -> dict[str, object]:
-        del transaction_id, category, description
+        del transaction_id, category, description, clear_category
         return {}
 
 

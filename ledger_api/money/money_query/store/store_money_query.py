@@ -116,7 +116,20 @@ class StoreMoneyQuery(MoneyQuery):
             if row.status is TransactionStatus.pending
             and row.direction is Direction.debit
         )
-        repeat_cents = sum(series.amount_cents for series in self.repeats(user_id=user_id))
+        posted_debit_ids = {
+            row.transaction_id
+            for row in rows
+            if row.status is TransactionStatus.posted
+            and row.direction is Direction.debit
+        }
+        repeat_cents = sum(
+            series.amount_cents
+            for series in self.repeats(user_id=user_id)
+            if not any(
+                transaction_id in posted_debit_ids
+                for transaction_id in series.transaction_ids
+            )
+        )
         meals_half_hint_cents = 0
         for row in rows:
             if (
@@ -200,14 +213,17 @@ def _spend_by_category(posted: list[LedgerTransaction]) -> list[CategorySpend]:
     totals: dict[str, int] = {}
     meals_business_cents = 0
     for row in posted:
-        if row.category is None or row.category is Category.income:
+        if row.category is Category.income:
             continue
         signed = (
             row.amount_cents
             if row.direction is Direction.debit
             else -row.amount_cents
         )
-        totals[row.category.value] = totals.get(row.category.value, 0) + signed
+        category_key = (
+            "uncategorized" if row.category is None else row.category.value
+        )
+        totals[category_key] = totals.get(category_key, 0) + signed
         if (
             row.category is Category.meals
             and row.direction is Direction.debit
