@@ -71,7 +71,14 @@ type SafeToSpend = {
 };
 
 const CATEGORIES = ["meals", "income", "software", "travel"];
-const PAGE_LIMIT = "2";
+const DEFAULT_PAGE_SIZE_OPTIONS = [25, 50, 75, 100];
+const ERROR_COPY = "oops, something is wrong. plz try again";
+
+function current_browser_month(): string {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  return `${now.getFullYear()}-${month}`;
+}
 
 function money(cents: number): string {
   const sign = cents < 0 ? "-" : "";
@@ -99,8 +106,13 @@ async function read_json(path: string, init?: RequestInit): Promise<unknown> {
 
 export function App() {
   const [page, set_page] = useState<Page>("transactions");
-  const [month, set_month] = useState("2026-10");
-  const [category, set_category] = useState("");
+  const [month, set_month] = useState(current_browser_month);
+  const [selected_categories, set_selected_categories] = useState<string[]>([]);
+  const [category_chips, set_category_chips] = useState<string[]>([]);
+  const [page_limit, set_page_limit] = useState("50");
+  const [page_size_options, set_page_size_options] = useState<number[]>(
+    DEFAULT_PAGE_SIZE_OPTIONS,
+  );
   const [posted_from, set_posted_from] = useState("");
   const [posted_to, set_posted_to] = useState("");
   const [account_id, set_account_id] = useState("");
@@ -117,7 +129,9 @@ export function App() {
   const [error, set_error] = useState<string | null>(null);
   const [notice, set_notice] = useState<string | null>(null);
   const [loading, set_loading] = useState(false);
+  const [month_error, set_month_error] = useState(false);
   const [reload_token, set_reload_token] = useState(0);
+  const [chat_stale, set_chat_stale] = useState(false);
   const [conversation_id, set_conversation_id] = useState<string | null>(null);
   const [chat_messages, set_chat_messages] = useState<ChatMessage[]>([]);
   const [chat_text, set_chat_text] = useState("");
@@ -125,15 +139,25 @@ export function App() {
 
   const query = useMemo(() => {
     const params = new URLSearchParams();
-    params.set("limit", PAGE_LIMIT);
+    params.set("limit", page_limit);
     if (cursor) params.set("cursor", cursor);
-    if (category) params.set("category", category);
+    for (const category of selected_categories) {
+      params.append("category", category);
+    }
     if (posted_from) params.set("posted_from", posted_from);
     if (posted_to) params.set("posted_to", posted_to);
     if (account_id) params.set("account_id", account_id);
     if (status) params.set("status", status);
     return params.toString();
-  }, [cursor, category, posted_from, posted_to, account_id, status]);
+  }, [
+    cursor,
+    page_limit,
+    selected_categories,
+    posted_from,
+    posted_to,
+    account_id,
+    status,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -145,9 +169,15 @@ export function App() {
         const page_body = body as {
           transactions: Transaction[];
           next_cursor: string | null;
+          categories?: string[];
+          page_size_options?: number[];
         };
         set_rows(page_body.transactions);
         set_next_cursor(page_body.next_cursor);
+        if (page_body.categories) set_category_chips(page_body.categories);
+        if (page_body.page_size_options) {
+          set_page_size_options(page_body.page_size_options);
+        }
       })
       .catch((caught: unknown) => {
         if (!cancelled) set_error(String(caught));
@@ -162,6 +192,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
+    set_month_error(false);
     Promise.all([
       read_json(`/api/summary?month=${month}`),
       read_json(`/api/accounts?month=${month}`),
@@ -178,15 +209,16 @@ export function App() {
         const all_rows = (all_body as { transactions: Transaction[] }).transactions;
         set_inbox_rows(
           all_rows.filter(
-            (row) =>
-              row.status === "pending" ||
-              row.category === null ||
-              row.business_purpose === "unknown",
+            (row) => row.status === "pending" || row.category === null,
           ),
         );
       })
-      .catch((caught: unknown) => {
-        if (!cancelled) set_error(String(caught));
+      .catch(() => {
+        if (!cancelled) {
+          set_month_error(true);
+          set_summary(null);
+          set_safe(null);
+        }
       });
     return () => {
       cancelled = true;
@@ -194,22 +226,35 @@ export function App() {
   }, [month, reload_token]);
 
   function reset_filters(next: {
-    category?: string;
     posted_from?: string;
     posted_to?: string;
     account_id?: string;
     status?: string;
+    page_limit?: string;
   }) {
     set_cursor(null);
     set_cursor_stack([]);
-    if (next.category !== undefined) set_category(next.category);
     if (next.posted_from !== undefined) set_posted_from(next.posted_from);
     if (next.posted_to !== undefined) set_posted_to(next.posted_to);
     if (next.account_id !== undefined) set_account_id(next.account_id);
     if (next.status !== undefined) set_status(next.status);
+    if (next.page_limit !== undefined) set_page_limit(next.page_limit);
   }
 
-  async function recategorize(transaction_id: string, next_category: string) {
+  function toggle_category(category: string) {
+    set_cursor(null);
+    set_cursor_stack([]);
+    set_selected_categories((current) =>
+      current.includes(category)
+        ? current.filter((value) => value !== category)
+        : [...current, category],
+    );
+  }
+
+  async function recategorize(
+    transaction_id: string,
+    next_category: string | null,
+  ) {
     set_error(null);
     set_notice(null);
     try {
@@ -220,6 +265,14 @@ export function App() {
       });
       set_notice("Category saved to Ledgerly.");
       set_reload_token((value) => value + 1);
+      set_chat_stale(true);
+      if (conversation_id) {
+        try {
+          await refresh_chat(conversation_id);
+        } catch {
+          // Chat refresh is best-effort after a ledger change.
+        }
+      }
     } catch (caught) {
       set_error(String(caught));
     }
@@ -239,6 +292,7 @@ export function App() {
       });
       set_notice("Business purpose saved.");
       set_reload_token((value) => value + 1);
+      set_chat_stale(true);
     } catch (caught) {
       set_error(String(caught));
     }
@@ -255,6 +309,7 @@ export function App() {
       });
       set_notice("Refund link confirmed.");
       set_reload_token((value) => value + 1);
+      set_chat_stale(true);
     } catch (caught) {
       set_error(String(caught));
     }
@@ -314,6 +369,7 @@ export function App() {
         }
       }
       await refresh_chat(conversation_id);
+      set_chat_stale(false);
       set_reload_token((value) => value + 1);
     } catch (caught) {
       set_error(String(caught));
@@ -364,20 +420,30 @@ export function App() {
       {page === "transactions" ? (
         <section>
           <div className="filters">
-            <label>
-              Category
-              <select
-                value={category}
-                onChange={(event) => reset_filters({ category: event.target.value })}
+            <div className="chips">
+              <span>Category</span>
+              <button
+                className={selected_categories.length === 0 ? "chip active" : "chip"}
+                onClick={() => {
+                  set_cursor(null);
+                  set_cursor_stack([]);
+                  set_selected_categories([]);
+                }}
               >
-                <option value="">All</option>
-                {CATEGORIES.map((value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </select>
-            </label>
+                All
+              </button>
+              {category_chips.map((value) => (
+                <button
+                  key={value}
+                  className={
+                    selected_categories.includes(value) ? "chip active" : "chip"
+                  }
+                  onClick={() => toggle_category(value)}
+                >
+                  {value}
+                </button>
+              ))}
+            </div>
             <label>
               From
               <input
@@ -418,6 +484,21 @@ export function App() {
                 <option value="">All</option>
                 <option value="posted">posted</option>
                 <option value="pending">pending</option>
+              </select>
+            </label>
+            <label>
+              Page size
+              <select
+                value={page_limit}
+                onChange={(event) =>
+                  reset_filters({ page_limit: event.target.value })
+                }
+              >
+                {page_size_options.map((value) => (
+                  <option key={value} value={String(value)}>
+                    {value}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
@@ -462,6 +543,14 @@ export function App() {
       ) : null}
 
       {page === "month" ? (
+        month_error ? (
+          <section className="card">
+            <p>{ERROR_COPY}</p>
+            <button onClick={() => set_reload_token((value) => value + 1)}>
+              Try again
+            </button>
+          </section>
+        ) : (
         <section className="grid">
           <article className="card">
             <h2>Month totals</h2>
@@ -477,6 +566,9 @@ export function App() {
               <>
                 <p>Income {money(summary.income_cents)}</p>
                 <p>Spend {money(summary.spend_cents)}</p>
+                <p>
+                  Pending rows stay out of trusted totals until they post.
+                </p>
                 <p>
                   Unsettled: {summary.unsettled.pending_count} pending,{" "}
                   {summary.unsettled.uncategorized_count} uncategorized,{" "}
@@ -513,14 +605,15 @@ export function App() {
             </ul>
           </article>
         </section>
+        )
       ) : null}
 
       {page === "inbox" ? (
         <section>
           <h2>Unsettled</h2>
           <p>
-            Pending, uncategorized, and unknown-purpose rows stay out of trusted
-            totals until you settle them.
+            Pending and uncategorized rows stay out of trusted totals until you
+            settle them. Purpose affects the meals deductible hint.
           </p>
           {inbox_rows.length === 0 ? (
             <p className="empty">Nothing unsettled.</p>
@@ -541,6 +634,14 @@ export function App() {
       ) : null}
 
       {page === "safe" ? (
+        month_error ? (
+          <section className="card">
+            <p>{ERROR_COPY}</p>
+            <button onClick={() => set_reload_token((value) => value + 1)}>
+              Try again
+            </button>
+          </section>
+        ) : (
         <section className="grid">
           <article className="card">
             <h2>Safe to spend</h2>
@@ -586,6 +687,7 @@ export function App() {
             )}
           </article>
         </section>
+        )
       ) : null}
 
       {page === "chat" ? (
@@ -595,6 +697,9 @@ export function App() {
             Ask what is safe to spend, what is unsettled, or recategorize a row
             such as <code>Recategorize txn_000004 as travel</code>.
           </p>
+          {chat_stale ? (
+            <p className="banner">Ledger updated. Ask again for a fresh answer.</p>
+          ) : null}
           {chat_messages.length === 0 ? (
             <p className="empty">No messages yet. Ask for the October summary.</p>
           ) : (
@@ -636,7 +741,7 @@ export function App() {
 
 function TransactionCard(props: {
   row: Transaction;
-  on_category: (transaction_id: string, category: string) => void;
+  on_category: (transaction_id: string, category: string | null) => void;
   on_purpose: (
     transaction_id: string,
     purpose: Transaction["business_purpose"],
@@ -675,11 +780,14 @@ function TransactionCard(props: {
           Category
           <select
             value={row.category ?? ""}
-            onChange={(event) => props.on_category(row.id, event.target.value)}
+            onChange={(event) =>
+              props.on_category(
+                row.id,
+                event.target.value === "" ? null : event.target.value,
+              )
+            }
           >
-            <option value="" disabled>
-              Choose
-            </option>
+            <option value="">uncategorized</option>
             {CATEGORIES.map((value) => (
               <option key={value} value={value}>
                 {value}
@@ -720,6 +828,9 @@ const css = `
   .tab.active { background: #1b1b1b; color: white; }
   button:disabled { opacity: 0.45; cursor: default; }
   .filters, .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip { border-radius: 999px; }
+  .chip.active { background: #1b1b1b; color: white; }
   label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
   .list { list-style: none; padding: 0; display: grid; gap: 12px; }
   .txn, .card { background: white; border: 1px solid #d7d0c4; padding: 16px; }
