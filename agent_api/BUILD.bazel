@@ -36,5 +36,6 @@ py_test(
         "@pip//decoy",
         "@pip//fastapi",
         "@pip//httpx",  # keep
+        "@pip//temporalio",
     ],
 )

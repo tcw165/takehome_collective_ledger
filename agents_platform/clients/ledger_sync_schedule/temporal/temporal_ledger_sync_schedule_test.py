@@ -1,8 +1,9 @@
 import asyncio
 import unittest
 from datetime import timedelta
+from typing import cast
 
-from temporalio.client import ScheduleAlreadyRunningError
+from temporalio.client import Client, ScheduleAlreadyRunningError
 
 from agents_platform.clients.ledger_sync_schedule.contract.contract import (
     INTERVAL,
@@ -46,8 +47,8 @@ class _FakeTemporalClient(TemporalClient):
     def __init__(self, sdk_client: _RecordingSdkClient) -> None:
         self._sdk_client = sdk_client
 
-    async def get(self) -> _RecordingSdkClient:
-        return self._sdk_client
+    async def get(self) -> Client:
+        return cast(Client, self._sdk_client)
 
 
 class TemporalLedgerSyncScheduleTest(unittest.TestCase):

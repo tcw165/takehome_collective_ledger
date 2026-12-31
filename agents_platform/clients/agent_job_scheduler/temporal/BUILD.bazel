@@ -17,5 +17,6 @@ py_test(
     deps = [
         ":temporal",
         "//agents_platform/clients/temporal",
+        "@pip//temporalio",
     ],
 )
