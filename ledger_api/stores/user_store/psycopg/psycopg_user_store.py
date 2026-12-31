@@ -3,6 +3,8 @@
 from datetime import timezone
 from typing import override
 
+from psycopg import Connection
+
 from ledger_api.stores.user_store.protocol import UserStore
 from models.ledger_user.ledger_user import SEEDED_USER_ID, LedgerUser
 
@@ -13,7 +15,7 @@ class PsycopgUserStore(UserStore):
     def __init__(
         self,
         *,
-        db_connection: object,
+        db_connection: Connection,
     ) -> None:
         self._connection = db_connection
 
@@ -47,7 +49,7 @@ class PsycopgUserStore(UserStore):
 
 def provide_psycopg_user_store(
     *,
-    db_connection: object,
+    db_connection: Connection,
 ) -> UserStore:
     """A user store on a psycopg Postgres connection."""
     return PsycopgUserStore(db_connection=db_connection)

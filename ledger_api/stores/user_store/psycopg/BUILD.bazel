@@ -7,6 +7,7 @@ py_library(
     deps = [
         "//ledger_api/stores/user_store",
         "//models/ledger_user",
+        "@pip//psycopg",
     ],
 )
 
@@ -18,5 +19,6 @@ py_test(
         "//ledger_api/stores/user_store",
         "//models/ledger_user",
         "@pip//decoy",
+        "@pip//psycopg",
     ],
 )
