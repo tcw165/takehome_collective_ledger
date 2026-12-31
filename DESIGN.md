@@ -2,7 +2,7 @@
 
 Collective members are self-employed. They connect banks through Ledgerly and open this app to understand their money. The starter can list five transactions. That is not enough to run a one-person business.
 
-This note captures the product gap against five questions a solo owner actually asks. Implementation has not started.
+This note captures the product gap against five questions a solo owner actually asks. The shipped extra idea is safe to spend: one number for a chosen month, with pending charges, repeats, refunds, and missing balances called out.
 
 ## Who this is for
 
