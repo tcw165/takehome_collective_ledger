@@ -4,8 +4,8 @@ import unittest
 from decoy import Decoy
 
 from agents_platform.clients.ledger_sync_schedule.protocol import LedgerSyncSchedule
-from ledger_sync_scheduler.di.container import LedgerSyncSchedulerContainer, prepare_app
-from ledger_sync_scheduler.main import upsert_once
+from schedulers.ledger_sync_scheduler.di.container import LedgerSyncSchedulerContainer, prepare_app
+from schedulers.ledger_sync_scheduler.main import upsert_once
 
 
 class _FakeSchedule(LedgerSyncSchedule):

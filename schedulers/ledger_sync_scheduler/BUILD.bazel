@@ -3,8 +3,9 @@ load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
 py_library(
     name = "ledger_sync_scheduler",
     srcs = ["main.py"],
+    imports = ["../.."],
     visibility = ["//:__subpackages__"],
-    deps = ["//ledger_sync_scheduler/di"],
+    deps = ["//schedulers/ledger_sync_scheduler/di"],
 )
 
 py_binary(
@@ -18,10 +19,11 @@ py_binary(
 py_test(
     name = "main_test",
     srcs = ["main_test.py"],
+    imports = ["../.."],
     deps = [
         ":ledger_sync_scheduler",
         "//agents_platform/clients/ledger_sync_schedule",
-        "//ledger_sync_scheduler/di",
+        "//schedulers/ledger_sync_scheduler/di",
         "@pip//decoy",
     ],
 )

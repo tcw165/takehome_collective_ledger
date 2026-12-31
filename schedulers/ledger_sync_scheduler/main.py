@@ -2,7 +2,7 @@
 
 import asyncio
 
-from ledger_sync_scheduler.di.container import LedgerSyncSchedulerContainer, prepare_app
+from schedulers.ledger_sync_scheduler.di.container import LedgerSyncSchedulerContainer, prepare_app
 
 _ATTEMPTS = 20
 _DELAY_SECONDS = 1

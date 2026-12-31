@@ -166,14 +166,14 @@ services:
   ledger-sync-scheduler:
     build:
       context: .
-      dockerfile: ledger_sync_scheduler/Dockerfile
+      dockerfile: schedulers/ledger_sync_scheduler/Dockerfile
     environment:
       PYTHONPATH: /src
       TEMPORAL_ADDRESS: temporal:7233
       TEMPORAL_NAMESPACE: default
       TEMPORAL_API_KEY: ""
     volumes:
-      - ./ledger_sync_scheduler:/src/ledger_sync_scheduler
+      - ./schedulers:/src/schedulers
       - ./agents_platform:/src/agents_platform
     restart: "no"
     depends_on:
