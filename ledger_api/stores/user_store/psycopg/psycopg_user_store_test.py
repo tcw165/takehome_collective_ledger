@@ -1,7 +1,9 @@
 import unittest
 from datetime import datetime, timezone
+from typing import cast
 
 from decoy import Decoy
+from psycopg import Connection
 
 from ledger_api.stores.user_store.protocol import UserStore
 from ledger_api.stores.user_store.psycopg.psycopg_user_store import (
@@ -18,7 +20,9 @@ class PsycopgUserStoreTest(unittest.TestCase):
         self._connection = self._decoy.mock(name="db_connection")
         self._decoy.when(self._connection.cursor()).then_return(self._cursor)
         self._decoy.when(self._cursor.__enter__()).then_return(self._cursor)
-        self._store = PsycopgUserStore(db_connection=self._connection)
+        self._store = PsycopgUserStore(
+            db_connection=cast(Connection, self._connection),
+        )
 
     def tearDown(self) -> None:
         self._decoy.reset()
@@ -26,7 +30,9 @@ class PsycopgUserStoreTest(unittest.TestCase):
     def test_store_matches_protocol(self) -> None:
         self.assertIsInstance(self._store, UserStore)
         self.assertIsInstance(
-            provide_psycopg_user_store(db_connection=self._connection),
+            provide_psycopg_user_store(
+                db_connection=cast(Connection, self._connection),
+            ),
             UserStore,
         )
 
